@@ -9,7 +9,7 @@
 <meta property="og:description" content="Target roles, location, stack, proof links and contact for Dmitri Dmitriev, product engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -18,28 +18,70 @@
 <nav aria-label="Main"><a href="../work/">Work</a><a href="../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../hire/" aria-current="page" class="nav-cta">Hire me</a></nav>
 </div></header>
 <main>
-<div class="wrap"><div class="page">
+<div class="wrap"><div class="page-shell">
+<div class="page-head">
+<p class="eyebrow">Availability &amp; brief</p>
 <h1>For recruiters and hiring managers</h1>
 <p class="lede">Everything you need in one minute.</p>
+</div>
+<div class="hire-layout">
+<div>
 <dl class="kv">
 <dt>Looking for</dt><dd>Product Engineer, AI Solutions Engineer, Forward Deployed Engineer, AI Automation / Internal Tools Engineer</dd>
 <dt>Location</dt><dd>Ramat Gan, Israel. On-site, Hybrid, Remote.</dd>
 <dt>Languages</dt><dd>Russian (native), English (full working proficiency), Hebrew (full working proficiency), Czech (B1)</dd>
 <dt>Core stack</dt><dd>TypeScript, Node.js, Python, React, PostgreSQL, MCP servers, LLM workflows and evals, Docker, CI/CD</dd>
-<dt>Available</dt><dd>Now</dd>
+<dt>Available</dt><dd><span class="status-dot" aria-hidden="true"></span>Now</dd>
 </dl>
+
 <h2>Proof in three links</h2>
-<ul class="plain">
-<li><a href="../work/autoscout/">AutoScout case study</a>: a system in nightly production with a real user and measured results.</li>
-<li><a href="https://github.com/chillyweather/as-snapshot">AutoScout code snapshot</a>: about 14,600 tests and the decision records.</li>
-<li><a href="../work/tidy-ds-toolbox/">Tidy DS Toolbox</a>: internal tools and enterprise client delivery at Kido.</li>
-</ul>
-<h2 id="contact">Contact</h2>
+<div class="proof-links">
+<a class="proof-link" href="../work/autoscout/">
+<div><b>AutoScout case study</b><span>A system in nightly production with a real user and measured results.</span></div>
+<span class="arrow">→</span>
+</a>
+<a class="proof-link" href="https://github.com/chillyweather/as-snapshot">
+<div><b>AutoScout code snapshot</b><span>About 14,600 offline tests and 21 architecture decision records.</span></div>
+<span class="arrow">↗</span>
+</a>
+<a class="proof-link" href="../work/tidy-ds-toolbox/">
+<div><b>Tidy DS Toolbox</b><span>Internal tools and enterprise client delivery at Kido.</span></div>
+<span class="arrow">→</span>
+</a>
+</div>
+</div>
+
+<aside class="hire-aside">
+<div class="panel" id="contact">
+<h2>Contact</h2>
 <p>The fastest way is a message on <a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a> (linkedin.com/in/dmitridmitriev). My CV is available on request.</p>
-<div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/dmitridmitriev/">Message me on LinkedIn</a><a class="btn" href="https://github.com/chillyweather">GitHub</a></div>
+<div class="cta">
+<a class="btn primary" href="https://www.linkedin.com/in/dmitridmitriev/">Message on LinkedIn</a>
+<a class="btn" href="https://github.com/chillyweather">GitHub</a>
+</div>
+</div>
+
+<div class="panel">
 <h2>Referring me to someone?</h2>
-<p>Copy this:</p>
-<div class="copybox">Dmitri Dmitriev is a product engineer in Ramat Gan who builds AI agent workflows and internal tools. His book scouting system AutoScout runs nightly for an acquisitions editor: 44 of her 209 rights requests since July 2026 were for books it surfaced first. Before that he built internal tools and Figma plugins at Kido for clients such as Palo Alto Networks. TypeScript, Node.js, Python. Portfolio: dmdz.dev</div>
+<p>Ready-to-paste intro:</p>
+<div class="copybox" id="referral-blurb">Dmitri Dmitriev is a product engineer in Ramat Gan who builds AI agent workflows and internal tools. His book scouting system AutoScout runs nightly for an acquisitions editor: 44 of her 209 rights requests since July 2026 were for books it surfaced first. Before that he built internal tools and Figma plugins at Kido for clients such as Palo Alto Networks. TypeScript, Node.js, Python. Portfolio: dmdz.dev</div>
+<button type="button" class="btn" id="copy-blurb">Copy blurb</button>
+</div>
+</aside>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('copy-blurb');
+  var box = document.getElementById('referral-blurb');
+  if (!btn || !box || !navigator.clipboard) return;
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(box.textContent.trim()).then(function(){
+      btn.textContent = 'Copied';
+      setTimeout(function(){ btn.textContent = 'Copy blurb'; }, 2000);
+    });
+  });
+})();
+</script>
 </div></div>
 </main>
 <div class="wrap">

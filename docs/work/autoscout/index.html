@@ -9,7 +9,7 @@
 <meta property="og:description" content="AutoScout: an agent-operated nightly book scouting system. Problem, decisions, evals and results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
@@ -18,25 +18,26 @@
 <nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/" class="nav-cta">Hire me</a></nav>
 </div></header>
 <main>
-<div class="wrap"><div class="page">
+<div class="wrap"><div class="page-shell">
+<div class="page-head">
+<a class="crumb" href="../">← All work</a>
 <p class="eyebrow">Case study · May 2026 - present · In production, runs nightly</p>
 <h1>AutoScout: a nightly book scout for an acquisitions editor</h1>
-<p class="lede">An agent-operated system that finds promising nonfiction across markets and gives one editor
-a single report to review, with evidence for every book.</p>
-<div class="meta-row"><a href="https://github.com/chillyweather/as-snapshot">Code</a><a href="https://chillyweather.github.io/autoscout-structure-graph/">Architecture</a><a href="https://blog.dmdz.dev/posts/autoscout/">Case study</a><a href="https://blog.dmdz.dev/posts/autoscout-scoring/">Scoring write-up</a></div>
+<p class="lede">An agent-operated system that finds promising nonfiction across markets and gives one editor a single report to review, with evidence for every book.</p>
+<div class="meta-row"><a href="https://github.com/chillyweather/as-snapshot">Code ↗</a><a href="https://chillyweather.github.io/autoscout-structure-graph/">Architecture ↗</a><a href="https://blog.dmdz.dev/posts/autoscout/">Case study ↗</a><a href="https://blog.dmdz.dev/posts/autoscout-scoring/">Scoring write-up ↗</a></div>
+</div>
+
 <div class="facts">
 <div><b>44 of 209</b><span>of the editor's rights requests since July 2026 were for books AutoScout surfaced first</span></div>
 <div><b>0.61 → 0.75</b><span>within-run AUC after the fit model, measured over 14 production runs</span></div>
 <div><b>35</b><span>sources in nine languages, scanned every night</span></div>
 <div><b>~14,600</b><span>offline tests and 21 recorded architecture decisions</span></div>
 </div>
-<dl class="kv">
-<dt>My role</dt><dd>Creator and engineer, early-stage product (publishing). I did the discovery with the editor, designed the system, directed the coding agents and checked the results.</dd>
-<dt>Built with</dt><dd><a href="https://www.linkedin.com/in/irgus/">Irina Gusinskaya</a>, who acquires adult nonfiction for a publishing house.</dd>
-<dt>Stack</dt><dd>Python, LLM workflows with structured output, SQLite, REST, WireGuard. Development with Claude Code and Codex.</dd>
-</dl>
 
-<h2>The problem</h2>
+<div class="case-layout">
+<article class="case-main prose">
+
+<h2 id="problem">The problem</h2>
 <p>Irina's search for books was neither systematic nor regular. Most of it was whatever arrived in her inbox.
 When her usual channels dried up she had to look in markets she knew less well, where it is hard to tell a book
 that is doing well from one a literary agent is promoting loudly.</p>
@@ -45,7 +46,7 @@ And there's the constant FOMO that someone else will find a book you missed just
 <footer>Irina Gusinskaya</footer></blockquote>
 <p>She wanted a regular selection she could review in one place.</p>
 
-<h2>What it does</h2>
+<h2 id="what-it-does">What it does</h2>
 <p>Every night AutoScout collects books from award lists, bestseller and reader charts, curated media lists,
 audiobook rankings and rights announcements. It merges mentions of the same book across markets, applies her
 editorial rules, writes a description for each title with its sources attached, orders the list by likely fit
@@ -53,7 +54,7 @@ and produces a report. It remembers her decisions, so a rejected book does not r
 unless something meaningful has changed.</p>
 <p>The <a href="https://chillyweather.github.io/autoscout-structure-graph/">architecture site</a> shows how the parts connect.</p>
 
-<h2>Decisions and trade-offs</h2>
+<h2 id="decisions">Decisions and trade-offs</h2>
 <h3>Descriptions must be checkable, even if some stay empty</h3>
 <p>Irina often decides from one paragraph. Early on the model sometimes had only a title and a category and
 invented the rest. I added a research stage, and then a separate check in code: every cited page is fetched again
@@ -74,25 +75,42 @@ Only the search adapter had to stay available with its key in one place, so that
 <p>The Amazon Best Sellers tracker keeps a time series in SQLite and matches books by print ISBN.
 If a match is uncertain, the card shows nothing rather than a guess.</p>
 
-<h2>Results</h2>
+<h2 id="results">Results</h2>
 <p>Since July 2026, 44 of the editor's 209 foreign rights requests, about one in five, were for books AutoScout had surfaced to her first.
 The figure comes from the publisher's rights database and is matched by title and date, so it is an estimate. I do not claim any deal from it.</p>
 <blockquote>"The biggest change is that all the sources are now in one place, which gives me a much wider range of books to choose from.
 I can review them much faster, with descriptions and links to the original sources right there, instead of constantly switching between dozens of tabs."
 <footer>Irina Gusinskaya</footer></blockquote>
 
-<h2>What is still manual, and what I would change</h2>
-<ul class="plain">
+<h2 id="changes">What is still manual, and what I would change</h2>
+<ul>
 <li>Checking whether a book already has a Russian edition is manual. The automated check was not reliable enough, so I removed it.</li>
 <li>I start and watch the run and send her the report. That suits one editor. A second user would need a hosted version.</li>
 <li>Her feedback comes back as structured Markdown with an import preview. It works, but a review screen inside the report would remove a step.</li>
 <li>The 44-of-209 figure is matched by title and date. I would add an explicit "came from AutoScout" mark at the moment she files a request.</li>
 </ul>
 
-<h2>Code</h2>
+<h2 id="code">Code</h2>
 <p>The working repository is private because it holds the editor's notes. A public snapshot with the code and tests is at
 <a href="https://github.com/chillyweather/as-snapshot">github.com/chillyweather/as-snapshot</a>. The earlier, longer write-up is
 <a href="https://blog.dmdz.dev/posts/autoscout/">on the blog</a>.</p>
+
+</article>
+<aside class="case-aside">
+<div class="aside-box">
+<h3>Project details</h3>
+<dl class="aside-kv">
+<dt>My role</dt><dd>Creator and engineer, early-stage product (publishing). Discovery with the editor, system design, directing coding agents, and verifying results.</dd><dt>Built with</dt><dd><a href="https://www.linkedin.com/in/irgus/">Irina Gusinskaya</a>, acquisitions editor (adult nonfiction).</dd><dt>Status</dt><dd>In production, runs nightly</dd>
+<dt>Stack</dt><dd><ul class="tags"><li>Python</li><li>LLM workflows</li><li>SQLite</li><li>REST</li><li>WireGuard</li><li>Claude Code</li><li>Codex</li></ul></dd>
+</dl>
+</div>
+<div class="aside-box"><h3>On this page</h3><ul class="toc"><li><a href="#problem">The problem</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#results">Results</a></li><li><a href="#changes">What I would change</a></li><li><a href="#code">Code</a></li></ul></div>
+</aside>
+</div>
+<nav class="case-nav" aria-label="Case study navigation">
+<a href="../">← All work</a>
+<a href="../tidy-ds-toolbox/">Next: Tidy DS Toolbox (Kido) →</a>
+</nav>
 </div></div>
 </main>
 <div class="wrap">

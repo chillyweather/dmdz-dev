@@ -9,7 +9,7 @@
 <meta property="og:description" content="Editorial memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
@@ -18,21 +18,45 @@
 <nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/" class="nav-cta">Hire me</a></nav>
 </div></header>
 <main>
-<div class="wrap"><div class="page">
+<div class="wrap"><div class="page-shell">
+<div class="page-head">
+<a class="crumb" href="../">← All work</a>
 <p class="eyebrow">In progress · Nov 2026 - present</p>
-<h1>Editorial memory: retrieval over an editor's past decisions</h1>
-<p class="lede">A RAG component for AutoScout that answers "have we seen something like this, and what did she decide?"</p>
-<div class="meta-row"><a href="https://github.com/chillyweather/editorial-memory">Code</a></div>
-<h2>Why</h2>
+<h1>Editorial memory: retrieval over an editor&#x27;s past decisions</h1>
+<p class="lede">A RAG component for AutoScout that answers &quot;have we seen something like this, and what did she decide?&quot;</p>
+<div class="meta-row"><a href="https://github.com/chillyweather/editorial-memory">Code ↗</a></div>
+</div>
+
+<div class="case-layout">
+<article class="case-main prose">
+
+<h2 id="why">Why</h2>
 <p>AutoScout stores every decision the editor makes. A new book is easier to judge next to the similar ones she already accepted or rejected, with her reasons.</p>
-<h2>Approach</h2>
-<ul class="plain">
+<h2 id="approach">Approach</h2>
+<ul>
 <li><b>Benchmark first.</b> A frozen set of questions with known relevant records, scored with recall@5 and MRR, exists before any retrieval is tuned.</li>
 <li><b>Written by hand.</b> I type the core code myself with LangChain, LangGraph and LangSmith, so I can defend every line of it.</li>
 <li><b>Private data stays private.</b> The editor's notes never go into the public repository. Public examples are invented.</li>
 </ul>
-<h2>Status</h2>
+<h2 id="status">Status</h2>
 <p>The metrics, the benchmark harness and their tests are written. Results will be published here with the numbers when the comparison of retrieval methods is done.</p>
+
+</article>
+<aside class="case-aside">
+<div class="aside-box">
+<h3>Project details</h3>
+<dl class="aside-kv">
+<dt>My role</dt><dd>Sole author, learning track built by hand</dd><dt>Status</dt><dd>In progress</dd>
+<dt>Stack</dt><dd><ul class="tags"><li>Python</li><li>LangChain</li><li>LangGraph</li><li>LangSmith</li></ul></dd>
+</dl>
+</div>
+<div class="aside-box"><h3>On this page</h3><ul class="toc"><li><a href="#why">Why</a></li><li><a href="#approach">Approach</a></li><li><a href="#status">Status</a></li></ul></div>
+</aside>
+</div>
+<nav class="case-nav" aria-label="Case study navigation">
+<a href="../">← All work</a>
+<a href="../builder-kit/">Next: Builder Kit →</a>
+</nav>
 </div></div>
 </main>
 <div class="wrap">

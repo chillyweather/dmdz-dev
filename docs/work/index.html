@@ -9,7 +9,7 @@
 <meta property="og:description" content="Case studies: AutoScout, Tidy DS Toolbox, editorial memory and Builder Kit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -18,19 +18,47 @@
 <nav aria-label="Main"><a href="../work/" aria-current="page">Work</a><a href="../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../hire/" class="nav-cta">Hire me</a></nav>
 </div></header>
 <main>
-<div class="wrap"><div class="page">
-<div class="page-head"><h1>Work</h1>
-<p class="lede">Four projects, each with its code, its decisions and what I would change.</p></div>
-<div class="grid" style="margin:2rem 0 3rem">
-<a class="card feature" href="../work/autoscout/"><div class="meta">In production, runs nightly</div><h3>AutoScout</h3><p>Agent-operated book scouting system built with an acquisitions editor at a publishing house.</p><span class="more">Read the case study →</span></a>
-<a class="card" href="../work/tidy-ds-toolbox/"><div class="meta">Used daily at Kido, 2022 to 2026</div><h3>Tidy DS Toolbox (Kido)</h3><p>TypeScript/React suite of 12 Figma modules that removed manual work from a design-system studio&#x27;s workflow.</p><span class="more">Read the case study →</span></a>
-<a class="card" href="../work/editorial-memory/"><div class="meta">In progress</div><h3>Editorial memory (RAG for AutoScout)</h3><p>Retrieval over the editor&#x27;s past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.</p><span class="more">Read the case study →</span></a>
-<a class="card" href="../work/builder-kit/"><div class="meta">Deployed, used from Claude Code</div><h3>Builder Kit</h3><p>Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p><span class="more">Read the case study →</span></a>
+<div class="wrap"><div class="page-shell">
+<div class="page-head">
+<p class="eyebrow">Portfolio</p>
+<h1>Work</h1>
+<p class="lede">Four projects, each with its code, its decisions and what I would change.</p>
 </div>
-<div class="prose">
-<h2>Smaller projects</h2>
-<p><a href="https://github.com/chillyweather/figma-site-mapper">Site Mapper</a>: Figma plugin and Node.js backend that crawls a website and builds mapping pages in Figma, with an agent proposing component candidates.</p>
-<p><a href="https://blog.dmdz.dev/posts/field-guide/">Field Guide</a>: Vision-model pipeline that classifies interface components in screenshots with confidence scores for designer review.</p>
+<a class="feature-card" href="../work/autoscout/">
+<div class="feature-main">
+<div class="meta">In production, runs nightly</div>
+<h3>AutoScout</h3>
+<p>Agent-operated book scouting system built with an acquisitions editor at a publishing house.</p>
+<ul class="tags"><li>Python</li><li>LLM workflows</li><li>SQLite</li><li>REST</li><li>WireGuard</li></ul>
+<span class="more">Read the case study →</span>
+</div>
+<div class="feature-metrics" aria-label="Key metrics">
+<div><b>44 / 209</b><span>rights requests surfaced first</span></div>
+<div><b>0.61 → 0.75</b><span>ranking AUC in shadow eval</span></div>
+<div><b>35 sources</b><span>in 9 languages, nightly</span></div>
+<div><b>~14,600</b><span>offline tests &amp; 21 ADRs</span></div>
+</div>
+</a>
+<div class="grid three">
+<a class="card" href="../work/tidy-ds-toolbox/"><div class="meta">Used daily at Kido, 2022 to 2026</div><h3>Tidy DS Toolbox (Kido)</h3><p>TypeScript/React suite of 12 Figma modules that removed manual work from a design-system studio&#x27;s workflow.</p><ul class="tags"><li>TypeScript</li><li>React</li><li>Node.js</li><li>Express</li></ul><span class="more">Read the case study →</span></a>
+<a class="card" href="../work/editorial-memory/"><div class="meta">In progress</div><h3>Editorial memory (RAG for AutoScout)</h3><p>Retrieval over the editor&#x27;s past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.</p><ul class="tags"><li>Python</li><li>LangChain</li><li>LangGraph</li><li>LangSmith</li></ul><span class="more">Read the case study →</span></a>
+<a class="card" href="../work/builder-kit/"><div class="meta">Deployed, used from Claude Code</div><h3>Builder Kit</h3><p>Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p><ul class="tags"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>R2</li></ul><span class="more">Read the case study →</span></a>
+</div>
+<div class="sub-section">
+<div class="section-head"><h2>Smaller projects</h2></div>
+<div class="mini-grid">
+<div class="mini-card">
+<div class="mini-card-head"><h3>Site Mapper</h3><span class="meta">2025 - 2026</span></div>
+<p>Figma plugin and Node.js backend that crawls a website and builds mapping pages in Figma, with an agent proposing component candidates.</p>
+<ul class="tags"><li>React</li><li>Fastify</li><li>BullMQ/Redis</li><li>Playwright/Crawlee</li><li>SQLite/Drizzle</li></ul>
+<div class="mini-links"><a href="https://github.com/chillyweather/figma-site-mapper">Code ↗</a></div>
+</div>
+<div class="mini-card">
+<div class="mini-card-head"><h3>Field Guide</h3><span class="meta">2026</span></div>
+<p>Vision-model pipeline that classifies interface components in screenshots with confidence scores for designer review.</p>
+<div class="mini-links"><a href="https://blog.dmdz.dev/posts/field-guide/">Article ↗</a><a href="https://github.com/chillyweather/field-guide">Code ↗</a></div>
+</div>
+</div>
 </div>
 </div></div>
 </main>
