@@ -1,0 +1,6 @@
+brag/inbox/
+portfolio.private.json
+preview/
+__pycache__/
+.DS_Store
+*.pdf

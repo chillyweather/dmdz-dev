@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoScout case study | Dmitri Dmitriev</title>
+<meta name="description" content="AutoScout: an agent-operated nightly book scouting system. Problem, decisions, evals and results.">
+<meta property="og:title" content="AutoScout case study | Dmitri Dmitriev">
+<meta property="og:description" content="AutoScout: an agent-operated nightly book scouting system. Problem, decisions, evals and results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><div class="mast">
+<a class="wordmark" href="../../">dmitri dmitriev</a>
+<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/">Hire me</a><a href="../../hire/#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Case study · May 2026 - present · In production, runs nightly</p>
+<h1>AutoScout: a nightly book scout for an acquisitions editor</h1>
+<p class="lede">An agent-operated system that finds promising nonfiction across markets and gives one editor
+a single report to review, with evidence for every book.</p>
+<div class="meta-row"><span><a href="https://github.com/chillyweather/as-snapshot">Code</a></span><span><a href="https://chillyweather.github.io/autoscout-structure-graph/">Architecture</a></span><span><a href="https://blog.dmdz.dev/posts/autoscout/">Case study</a></span><span><a href="https://blog.dmdz.dev/posts/autoscout-scoring/">Scoring write-up</a></span></div>
+<div class="facts">
+<div><b>44 of 209</b><span>of the editor's rights requests since July 2026 were for books AutoScout surfaced first</span></div>
+<div><b>0.61 → 0.75</b><span>within-run AUC after the fit model, measured over 14 production runs</span></div>
+<div><b>35</b><span>sources in nine languages, scanned every night</span></div>
+<div><b>~14,600</b><span>offline tests and 21 recorded architecture decisions</span></div>
+</div>
+<dl class="kv">
+<dt>My role</dt><dd>Creator and engineer, early-stage product (publishing). I did the discovery with the editor, designed the system, directed the coding agents and checked the results.</dd>
+<dt>Built with</dt><dd><a href="https://www.linkedin.com/in/irgus/">Irina Gusinskaya</a>, who acquires adult nonfiction for a publishing house.</dd>
+<dt>Stack</dt><dd>Python, LLM workflows with structured output, SQLite, REST, WireGuard. Development with Claude Code and Codex.</dd>
+</dl>
+
+<h2>The problem</h2>
+<p>Irina's search for books was neither systematic nor regular. Most of it was whatever arrived in her inbox.
+When her usual channels dried up she had to look in markets she knew less well, where it is hard to tell a book
+that is doing well from one a literary agent is promoting loudly.</p>
+<blockquote>"What you used to look through for three hours once a week suddenly turned out to be a sea of information.
+And there's the constant FOMO that someone else will find a book you missed just because it never came into your field of view."
+<footer>Irina Gusinskaya</footer></blockquote>
+<p>She wanted a regular selection she could review in one place.</p>
+
+<h2>What it does</h2>
+<p>Every night AutoScout collects books from award lists, bestseller and reader charts, curated media lists,
+audiobook rankings and rights announcements. It merges mentions of the same book across markets, applies her
+editorial rules, writes a description for each title with its sources attached, orders the list by likely fit
+and produces a report. It remembers her decisions, so a rejected book does not return as a new discovery
+unless something meaningful has changed.</p>
+<p>The <a href="https://chillyweather.github.io/autoscout-structure-graph/">architecture site</a> shows how the parts connect.</p>
+
+<h2>Decisions and trade-offs</h2>
+<h3>Descriptions must be checkable, even if some stay empty</h3>
+<p>Irina often decides from one paragraph. Early on the model sometimes had only a title and a category and
+invented the rest. I added a research stage, and then a separate check in code: every cited page is fetched again
+and must refer to the right book. Agreement between sources with different owners counts for more, and the report
+marks descriptions that rest on a single source. The trade-off is that a book can appear with thin evidence, but she always sees that it is thin.</p>
+<h3>Evaluate the ranking in shadow mode before it touches the report</h3>
+<p>The fit model scores each book against a rubric of her preferences. It ran silently beside the old ordering
+for 14 production runs and was compared with the decisions she actually made. Within-run AUC rose from 0.61 to 0.75
+and Recall@40% by 22 points, and only then did it start ordering her review list.
+<a href="https://blog.dmdz.dev/posts/autoscout-scoring/">How the scoring works</a>.</p>
+<h3>Read-only access to the publisher's system, enforced in code</h3>
+<p>To measure real outcomes, the nightly run reads the publisher's rights and catalog system, about 16,000 rights requests,
+over a WireGuard tunnel that is opened on demand. The client can only read. That limit is in the code, not in a policy document.</p>
+<h3>Only one part needed a server</h3>
+<p>I considered moving the whole workflow to a server. That would have made it harder to debug while it was changing so often.
+Only the search adapter had to stay available with its key in one place, so that part moved behind a private network and the rest stayed where I could see it.</p>
+<h3>Fail closed on outside data</h3>
+<p>The Amazon Best Sellers tracker keeps a time series in SQLite and matches books by print ISBN.
+If a match is uncertain, the card shows nothing rather than a guess.</p>
+
+<h2>Results</h2>
+<p>Since July 2026, 44 of the editor's 209 foreign rights requests, about one in five, were for books AutoScout had surfaced to her first.
+The figure comes from the publisher's rights database and is matched by title and date, so it is an estimate. I do not claim any deal from it.</p>
+<blockquote>"The biggest change is that all the sources are now in one place, which gives me a much wider range of books to choose from.
+I can review them much faster, with descriptions and links to the original sources right there, instead of constantly switching between dozens of tabs."
+<footer>Irina Gusinskaya</footer></blockquote>
+
+<h2>What is still manual, and what I would change</h2>
+<ul class="plain">
+<li>Checking whether a book already has a Russian edition is manual. The automated check was not reliable enough, so I removed it.</li>
+<li>I start and watch the run and send her the report. That suits one editor. A second user would need a hosted version.</li>
+<li>Her feedback comes back as structured Markdown with an import preview. It works, but a review screen inside the report would remove a step.</li>
+<li>The 44-of-209 figure is matched by title and date. I would add an explicit "came from AutoScout" mark at the moment she files a request.</li>
+</ul>
+
+<h2>Code</h2>
+<p>The working repository is private because it holds the editor's notes. A public snapshot with the code and tests is at
+<a href="https://github.com/chillyweather/as-snapshot">github.com/chillyweather/as-snapshot</a>. The earlier, longer write-up is
+<a href="https://blog.dmdz.dev/posts/autoscout/">on the blog</a>.</p>
+
+</main>
+<footer class="site">
+<span>Dmitri Dmitriev · Ramat Gan, Israel</span>
+<a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a>
+<a href="https://github.com/chillyweather">GitHub</a>
+<a href="https://blog.dmdz.dev/">Blog</a>
+<a href="../../portfolio.json">portfolio.json</a>
+</footer>
+</div>
+</body>
+</html>

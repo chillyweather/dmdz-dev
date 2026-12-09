@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build | Dmitri Dmitriev</title>
+<meta name="description" content="How Dmitri Dmitriev builds with coding agents: specs, deterministic checks, offline tests, shadow-mode evals and review.">
+<meta property="og:title" content="How I build | Dmitri Dmitriev">
+<meta property="og:description" content="How Dmitri Dmitriev builds with coding agents: specs, deterministic checks, offline tests, shadow-mode evals and review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><div class="mast">
+<a class="wordmark" href="../">dmitri dmitriev</a>
+<nav aria-label="Main"><a href="../work/">Work</a><a href="../how-i-build/" aria-current="page">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../hire/">Hire me</a><a href="../hire/#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<h1>How I build</h1>
+<p class="lede">Coding agents write most of my code. These are the rules that make the result dependable.</p>
+<h2>1. Start with the person, not the tool</h2>
+<p>I watch the work being done and ask where it hurts. AutoScout started from an editor's voice notes, and the Toolbox from sitting beside designers.
+The first version is the smallest thing that removes one real step.</p>
+<h2>2. Write it down before building</h2>
+<p>Each piece of work starts as a written issue: what changes, why, and how we will know it worked.
+Decisions that shape the system go into architecture decision records. AutoScout has 21.</p>
+<h2>3. Decide what must be deterministic</h2>
+<p>A model writes descriptions and scores fit. Code does everything that has to be right every time:
+schema validation of model output, re-fetching cited pages, matching by ISBN, importing decisions.
+When a check cannot be sure, it fails closed and shows nothing.</p>
+<h2>4. Prove it offline</h2>
+<p>AutoScout has about 14,600 tests that run without network access, plus a check that two runs on the same fixtures produce identical output.
+That is what lets agents change the code quickly without breaking the nightly run.</p>
+<h2>5. Measure model changes before they go live</h2>
+<p>A new model or prompt runs in shadow mode beside the current one and is compared against real decisions.
+The fit model went live only after 14 runs showed AUC moving from 0.61 to 0.75.</p>
+<h2>6. Two agents, one human</h2>
+<p>One agent takes an issue, works in an isolated directory, runs the checks and opens a pull request.
+A different agent reviews it independently. Agreed findings are fixed and reviewed again.
+Clean pull requests merge on their own, and unresolved findings and product decisions come back to me.</p>
+<h2>7. Keep the user in charge</h2>
+<p>The editor makes every editorial choice. The system shows its evidence, marks what is weak and records what she decided.</p>
+<p><a href="../work/autoscout/">See these rules at work in AutoScout</a></p>
+
+</main>
+<footer class="site">
+<span>Dmitri Dmitriev · Ramat Gan, Israel</span>
+<a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a>
+<a href="https://github.com/chillyweather">GitHub</a>
+<a href="https://blog.dmdz.dev/">Blog</a>
+<a href="../portfolio.json">portfolio.json</a>
+</footer>
+</div>
+</body>
+</html>

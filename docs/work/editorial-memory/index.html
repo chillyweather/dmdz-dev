@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial memory | Dmitri Dmitriev</title>
+<meta name="description" content="Editorial memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.">
+<meta property="og:title" content="Editorial memory | Dmitri Dmitriev">
+<meta property="og:description" content="Editorial memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><div class="mast">
+<a class="wordmark" href="../../">dmitri dmitriev</a>
+<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/">Hire me</a><a href="../../hire/#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">In progress · Nov 2026 - present</p>
+<h1>Editorial memory: retrieval over an editor's past decisions</h1>
+<p class="lede">A RAG component for AutoScout that answers "have we seen something like this, and what did she decide?"</p>
+<div class="meta-row"><span><a href="https://github.com/chillyweather/editorial-memory">Code</a></span></div>
+<h2>Why</h2>
+<p>AutoScout stores every decision the editor makes. A new book is easier to judge next to the similar ones she already accepted or rejected, with her reasons.</p>
+<h2>Approach</h2>
+<ul class="plain">
+<li><b>Benchmark first.</b> A frozen set of questions with known relevant records, scored with recall@5 and MRR, exists before any retrieval is tuned.</li>
+<li><b>Written by hand.</b> I type the core code myself with LangChain, LangGraph and LangSmith, so I can defend every line of it.</li>
+<li><b>Private data stays private.</b> The editor's notes never go into the public repository. Public examples are invented.</li>
+</ul>
+<h2>Status</h2>
+<p>The metrics, the benchmark harness and their tests are written. Results will be published here with the numbers when the comparison of retrieval methods is done.</p>
+
+</main>
+<footer class="site">
+<span>Dmitri Dmitriev · Ramat Gan, Israel</span>
+<a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a>
+<a href="https://github.com/chillyweather">GitHub</a>
+<a href="https://blog.dmdz.dev/">Blog</a>
+<a href="../../portfolio.json">portfolio.json</a>
+</footer>
+</div>
+</body>
+</html>

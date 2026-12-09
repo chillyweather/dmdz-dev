@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder Kit | Dmitri Dmitriev</title>
+<meta name="description" content="Builder Kit: a remote MCP server on Cloudflare Workers with OAuth, per-user isolation and CI/CD.">
+<meta property="og:title" content="Builder Kit | Dmitri Dmitriev">
+<meta property="og:description" content="Builder Kit: a remote MCP server on Cloudflare Workers with OAuth, per-user isolation and CI/CD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><div class="mast">
+<a class="wordmark" href="../../">dmitri dmitriev</a>
+<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/">Hire me</a><a href="../../hire/#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Learning project · Nov 2026 · Deployed, used from Claude Code</p>
+<h1>Builder Kit: a remote MCP server on Cloudflare Workers</h1>
+<p class="lede">Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p>
+<div class="meta-row"><span><a href="https://github.com/chillyweather/cloudflare-preparation">Code</a></span></div>
+<h2>What it is</h2>
+<p>Six tools behind one MCP endpoint over Streamable HTTP: list and fetch app templates from R2, register, list and delete apps in D1, and a feature flag in KV.
+I built it in two days to learn the Cloudflare platform properly, and I use it from Claude Code.</p>
+<h2>Decisions</h2>
+<ul class="plain">
+<li><b>Sign-in through Cloudflare Access with OAuth and PKCE,</b> and the Worker verifies the Access JWT itself instead of trusting the edge.</li>
+<li><b>Every query is scoped to its owner.</b> A test tries to delete another user's app and must fail.</li>
+<li><b>Zod schemas on every tool input.</b></li>
+<li><b>19 integration tests run in the Workers runtime,</b> and GitHub Actions type-checks, lints, tests and deploys on merge, including D1 migrations with a scoped API token.</li>
+</ul>
+<h2>What I would add before calling it production</h2>
+<p>An audit log, rate limiting with Durable Objects in place of the simple KV counter, a staging environment and alerts.</p>
+
+</main>
+<footer class="site">
+<span>Dmitri Dmitriev · Ramat Gan, Israel</span>
+<a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a>
+<a href="https://github.com/chillyweather">GitHub</a>
+<a href="https://blog.dmdz.dev/">Blog</a>
+<a href="../../portfolio.json">portfolio.json</a>
+</footer>
+</div>
+</body>
+</html>

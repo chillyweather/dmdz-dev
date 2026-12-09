@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy DS Toolbox case study | Dmitri Dmitriev</title>
+<meta name="description" content="Tidy DS Toolbox: 12 Figma tools, an MCP server and client plugins built at Kido.">
+<meta property="og:title" content="Tidy DS Toolbox case study | Dmitri Dmitriev">
+<meta property="og:description" content="Tidy DS Toolbox: 12 Figma tools, an MCP server and client plugins built at Kido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><div class="mast">
+<a class="wordmark" href="../../">dmitri dmitriev</a>
+<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/">Hire me</a><a href="../../hire/#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Case study · Kido · Jun 2022 - Sep 2026</p>
+<h1>Tidy DS Toolbox: internal tools for a design-system studio</h1>
+<p class="lede">A TypeScript and React suite of 12 Figma modules that the studio's designers used every day.</p>
+<div class="meta-row"><span><a href="https://github.com/tidy-dev-team/tidy-ds-toolbox">Code</a></span><span><a href="https://blog.dmdz.dev/posts/tidy-guide/">Case study</a></span></div>
+<dl class="kv">
+<dt>My role</dt><dd>Full-stack developer at Kido (Matter Design Ltd.). I joined as a UI/UX designer and moved into engineering after an early automation project succeeded. I owned architecture, backend and releases, working alongside a UI engineer.</dd>
+<dt>Clients</dt><dd>Palo Alto Networks, Prisma, AppsFlyer, Atera</dd>
+<dt>Stack</dt><dd>TypeScript, React, Node.js, Express, PostgreSQL, MongoDB, Figma API, MCP</dd>
+</dl>
+<h2>The problem</h2>
+<p>Design-system work is full of repeated manual steps: documenting components, tagging spacing, writing release notes, auditing files.
+Each one is small, and together they took the designers hours a week.</p>
+<h2>What I built</h2>
+<ul class="plain">
+<li><b>The Toolbox.</b> Twelve modules in one plugin, each fixing one manual step I had watched a designer do.</li>
+<li><b>A release-notes plugin for Palo Alto Networks.</b> I worked through the release process with the client's design-system lead first. The plugin was still in use in spring 2026.</li>
+<li><b>An MCP server and Figma bridge.</b> Twelve typed, individually tested operations that let coding agents read and change design files, with timeouts, response-size limits and network restrictions.</li>
+<li><b>An analytics service.</b> Node.js and Express on PostgreSQL, with event validation, access controls, migrations and SQL views, built to measure which modules were really used.</li>
+</ul>
+<h2>A decision I am glad about</h2>
+<p>Tidy Guide began as a full documentation platform: Figma plugins, a React viewer and an Express and MongoDB backend that I owned.
+Watching how it was used showed that people needed a small part of it. I cut it down to a Lite version, and that is the one the studio adopted.
+The full story is in <a href="https://blog.dmdz.dev/posts/tidy-guide/">The plugin that could have been</a>.</p>
+<h2>What I would change</h2>
+<p>I built the analytics service late. Had it shipped with the first modules, the decision to simplify Tidy Guide would have come months earlier and with numbers behind it.</p>
+
+</main>
+<footer class="site">
+<span>Dmitri Dmitriev · Ramat Gan, Israel</span>
+<a href="https://www.linkedin.com/in/dmitridmitriev/">LinkedIn</a>
+<a href="https://github.com/chillyweather">GitHub</a>
+<a href="https://blog.dmdz.dev/">Blog</a>
+<a href="../../portfolio.json">portfolio.json</a>
+</footer>
+</div>
+</body>
+</html>

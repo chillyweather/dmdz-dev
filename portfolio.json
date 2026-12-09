@@ -1,0 +1,315 @@
+{
+  "_about": "Single source of truth for the portfolio site, GitHub profile and LinkedIn. Fix a fact here first, then rebuild.",
+  "updated": "2026-12-09",
+  "person": {
+    "name": "Dmitri Dmitriev",
+    "location": "Ramat Gan, Israel",
+    "headline": "Product Engineer | AI Agents & Workflow Automation",
+    "subheadline": "Agent workflows in production, internal tools and API integrations",
+    "summary": "Product engineer specializing in production AI agents, workflow automation and internal products. Partners directly with domain experts to turn slow, judgment-heavy manual processes into tools they rely on every day, combining workflow discovery with strict engineering guardrails: schema validation, evidence verification and deterministic offline test suites.",
+    "target_roles": [
+      "Product Engineer",
+      "AI Solutions Engineer",
+      "Forward Deployed Engineer",
+      "AI Automation / Internal Tools Engineer"
+    ],
+    "work_modes": [
+      "On-site",
+      "Hybrid",
+      "Remote"
+    ],
+    "languages": {
+      "Russian": "native",
+      "English": "full working proficiency",
+      "Hebrew": "full working proficiency",
+      "Czech": "B1"
+    },
+    "links": {
+      "site": "https://dmdz.dev/",
+      "blog": "https://blog.dmdz.dev/",
+      "github": "https://github.com/chillyweather",
+      "linkedin": "https://www.linkedin.com/in/dmitridmitriev/",
+      "photography": "https://the.fotoapp.co/dmdz"
+    }
+  },
+  "projects": [
+    {
+      "id": "autoscout",
+      "name": "AutoScout",
+      "role": "Creator and engineer, early-stage product (publishing)",
+      "dates": "May 2026 - present",
+      "status": "In production, runs nightly",
+      "depth": 4,
+      "one_line": "Agent-operated book scouting system built with an acquisitions editor at a publishing house.",
+      "partner": {
+        "name": "Irina Gusinskaya",
+        "role": "acquisitions editor, adult nonfiction",
+        "linkedin": "https://www.linkedin.com/in/irgus/"
+      },
+      "what_it_does": "Scans awards, bestseller lists, media reviews and rights deals across markets every night, merges mentions of the same book, writes a sourced description for each title, ranks by editorial fit and remembers the editor's decisions.",
+      "results": [
+        {
+          "claim": "44 of the editor's 209 foreign rights requests since July 2026 (about 1 in 5) were for books AutoScout surfaced to her first",
+          "proof": "publisher's internal rights database, requests report of 5 Dec 2026",
+          "caveat": "matched by title and date; no deals claimed"
+        },
+        {
+          "claim": "Fit model raised within-run AUC from 0.61 to 0.75 and Recall@40% by 22 points across 14 production runs, then went live",
+          "proof": "shadow-mode eval harness against held-out editor decisions"
+        },
+        {
+          "claim": "35 sources in nine languages (first version had about eight)",
+          "proof": "case study, Nov 2026"
+        },
+        {
+          "claim": "About 14,600 offline tests across 304 files, 21 architecture decision records, deterministic fixture parity checks",
+          "proof": "as-snapshot README"
+        },
+        {
+          "claim": "About 1,300 commits and 200 merged pull requests written by coding agents (as of Nov 2026)",
+          "proof": "case study, Nov 2026; refresh before reuse"
+        }
+      ],
+      "highlights": [
+        "LLM editorial-fit scoring rubric (Jev) with shadow-mode evaluation before promotion to live ordering",
+        "Read-only REST integration with the publisher's rights and catalog system (Enni, about 16,000 rights requests) over an on-demand WireGuard tunnel",
+        "Fail-closed Amazon Best Sellers time-series tracker in SQLite, matched by print ISBN",
+        "Structured output validation, cited-URL verification against fetched pages, persistent decision history, reversible versioned state"
+      ],
+      "stack": [
+        "Python",
+        "LLM workflows",
+        "SQLite",
+        "REST",
+        "WireGuard",
+        "Claude Code",
+        "Codex"
+      ],
+      "links": {
+        "code": "https://github.com/chillyweather/as-snapshot",
+        "architecture": "https://chillyweather.github.io/autoscout-structure-graph/",
+        "case_study": "https://blog.dmdz.dev/posts/autoscout/",
+        "scoring_post": "https://blog.dmdz.dev/posts/autoscout-scoring/",
+        "video": null
+      }
+    },
+    {
+      "id": "tidy-ds-toolbox",
+      "name": "Tidy DS Toolbox (Kido)",
+      "role": "Full-Stack Developer, Internal Tools and Design Automation at Kido (Matter Design Ltd.)",
+      "dates": "Jun 2022 - Sep 2026",
+      "status": "Used daily by the studio's designers during that period",
+      "depth": 4,
+      "one_line": "TypeScript/React suite of 12 Figma modules that removed manual work from a design-system studio's workflow.",
+      "results": [
+        {
+          "claim": "12 modules used daily across the studio; owned architecture, backend and releases alongside a UI engineer",
+          "proof": "reference: Kido co-founder and co-CEO"
+        },
+        {
+          "claim": "Figma release-notes plugin built with the design system lead at Palo Alto Networks, still in use in spring 2026",
+          "proof": "reference"
+        },
+        {
+          "claim": "Tidy Guide documentation platform simplified into a Lite version the studio adopted",
+          "proof": "https://blog.dmdz.dev/posts/tidy-guide/"
+        },
+        {
+          "claim": "TypeScript MCP server and Figma bridge with 12 typed, individually tested operations, with timeouts, response limits and network restrictions",
+          "proof": "repo"
+        },
+        {
+          "claim": "Node.js/Express analytics service on PostgreSQL with event validation, access controls, migrations and SQL views",
+          "proof": "repo",
+          "caveat": "built late; do not claim usage findings from it"
+        }
+      ],
+      "clients": [
+        "Palo Alto Networks",
+        "Prisma",
+        "AppsFlyer",
+        "Atera"
+      ],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "MongoDB",
+        "Figma API",
+        "MCP"
+      ],
+      "links": {
+        "code": "https://github.com/tidy-dev-team/tidy-ds-toolbox",
+        "case_study": "https://blog.dmdz.dev/posts/tidy-guide/"
+      }
+    },
+    {
+      "id": "editorial-memory",
+      "name": "Editorial memory (RAG for AutoScout)",
+      "role": "Sole author, learning track built by hand",
+      "dates": "Nov 2026 - present",
+      "status": "In progress",
+      "depth": 3,
+      "one_line": "Retrieval over the editor's past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.",
+      "results": [],
+      "stack": [
+        "Python",
+        "LangChain",
+        "LangGraph",
+        "LangSmith"
+      ],
+      "links": {
+        "code": "https://github.com/chillyweather/editorial-memory"
+      }
+    },
+    {
+      "id": "builder-kit",
+      "name": "Builder Kit",
+      "role": "Learning project, sole author",
+      "dates": "Nov 2026",
+      "status": "Deployed, used from Claude Code",
+      "depth": 3,
+      "one_line": "Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.",
+      "results": [
+        {
+          "claim": "OAuth/PKCE sign-in through Cloudflare Access with Worker-level JWT verification and per-user query isolation, tested against cross-user deletion",
+          "proof": "repo tests"
+        },
+        {
+          "claim": "19 integration tests in the Workers runtime, GitHub Actions CI/CD with automated D1 migrations",
+          "proof": "repo"
+        }
+      ],
+      "stack": [
+        "TypeScript",
+        "Cloudflare Workers",
+        "D1",
+        "R2",
+        "KV",
+        "Zod",
+        "GitHub Actions"
+      ],
+      "links": {
+        "code": "https://github.com/chillyweather/cloudflare-preparation"
+      }
+    },
+    {
+      "id": "site-mapper",
+      "name": "Site Mapper",
+      "role": "Side project, sole author",
+      "dates": "2025 - 2026",
+      "depth": 2,
+      "one_line": "Figma plugin and Node.js backend that crawls a website and builds mapping pages in Figma, with an agent proposing component candidates.",
+      "stack": [
+        "React",
+        "Fastify",
+        "BullMQ/Redis",
+        "Playwright/Crawlee",
+        "SQLite/Drizzle"
+      ],
+      "links": {
+        "code": "https://github.com/chillyweather/figma-site-mapper"
+      }
+    },
+    {
+      "id": "field-guide",
+      "name": "Field Guide",
+      "role": "Proof of concept, sole author",
+      "dates": "2026",
+      "depth": 2,
+      "one_line": "Vision-model pipeline that classifies interface components in screenshots with confidence scores for designer review.",
+      "links": {
+        "code": "https://github.com/chillyweather/field-guide",
+        "article": "https://blog.dmdz.dev/posts/field-guide/",
+        "linkedin_article": "https://www.linkedin.com/pulse/ui-component-identification-jev-alone-dmitri-dmitriev-ntgxf/"
+      }
+    }
+  ],
+  "skills": {
+    "Workflow implementation": [
+      "Discovery with non-technical domain experts",
+      "process mapping",
+      "internal tool rollout",
+      "documentation",
+      "iteration from user feedback"
+    ],
+    "AI agents and automation": [
+      "LLM workflows",
+      "prompt and context design",
+      "shadow-mode evals (AUC/Recall)",
+      "tool calling",
+      "MCP servers",
+      "typed tool contracts",
+      "structured output validation",
+      "golden/offline tests",
+      "human-in-the-loop review",
+      "Claude Code",
+      "Codex"
+    ],
+    "Development and integrations": [
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Python",
+      "React",
+      "Express",
+      "Fastify",
+      "REST APIs",
+      "Docker",
+      "CI and release management"
+    ],
+    "Cloud and security": [
+      "Cloudflare Workers, D1, R2, KV, Access",
+      "GitHub Actions CI/CD",
+      "OAuth/JWT",
+      "per-user authorization",
+      "secrets handling"
+    ],
+    "Data and queues": [
+      "PostgreSQL",
+      "MongoDB",
+      "SQLite/Drizzle",
+      "BullMQ/Redis"
+    ]
+  },
+  "education": [
+    {
+      "name": "Practicum by Yandex",
+      "what": "Web Development Professional Training",
+      "detail": "740 hours"
+    },
+    {
+      "name": "Netcraft Academy",
+      "what": "UX/UI Design Course",
+      "detail": "104 hours"
+    },
+    {
+      "name": "Belarusian State University",
+      "what": "M.Sc. in Geography"
+    }
+  ],
+  "writing": [
+    {
+      "title": "Scoring books with Jev: how AutoScout puts the likely picks first",
+      "date": "2026-11-20",
+      "url": "https://blog.dmdz.dev/posts/autoscout-scoring/"
+    },
+    {
+      "title": "AutoScout: a book scout for a nonfiction acquisitions editor, built entirely by coding agents",
+      "date": "2026-11-02",
+      "url": "https://blog.dmdz.dev/posts/autoscout/"
+    },
+    {
+      "title": "Jev, Figma and a pile of screenshots",
+      "date": "2026-09-26",
+      "url": "https://blog.dmdz.dev/posts/field-guide/"
+    },
+    {
+      "title": "The plugin that could have been",
+      "date": "2026-09-15",
+      "url": "https://blog.dmdz.dev/posts/tidy-guide/"
+    }
+  ]
+}
