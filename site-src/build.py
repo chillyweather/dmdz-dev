@@ -19,18 +19,20 @@ PROJ = {p["id"]: p for p in DATA["projects"]}
 L = P["links"]
 e = html.escape
 
-NAV = [("Work", "work/"), ("How I build", "how-i-build/"), ("Writing", L["blog"]),
-       ("Hire me", "hire/"), ("Contact", "hire/#contact")]
+NAV = [("Work", "work/"), ("How I build", "how-i-build/"), ("Writing", L["blog"]), ("Hire me", "hire/")]
 
 
-def page(path, title, body, desc, current=""):
+def page(path, title, body, desc, current="", full=False):
     depth = len(path.split("/")) if path else 0
     root = "../" * depth
     nav = []
     for label, href in NAV:
         url = href if href.startswith("http") else root + href
         cur = ' aria-current="page"' if href == current else ""
-        nav.append(f'<a href="{url}"{cur}>{label}</a>')
+        cls = ' class="nav-cta"' if href == "hire/" else ""
+        nav.append(f'<a href="{url}"{cur}{cls}>{label}</a>')
+    if not full:
+        body = f'<div class="wrap"><div class="page">{body}</div></div>'
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,18 +44,18 @@ def page(path, title, body, desc, current=""):
 <meta property="og:description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<div class="wrap">
-<header class="site"><div class="mast">
-<a class="wordmark" href="{root or './'}">dmitri dmitriev</a>
+<header class="site"><div class="wrap mast">
+<a class="wordmark" href="{root or './'}">Dmitri Dmitriev</a>
 <nav aria-label="Main">{''.join(nav)}</nav>
 </div></header>
 <main>
 {body}
 </main>
+<div class="wrap">
 <footer class="site">
 <span>{e(P['name'])} · {e(P['location'])}</span>
 <a href="{L['linkedin']}">LinkedIn</a>
@@ -78,55 +80,89 @@ def links_row(p, root):
     names = {"code": "Code", "architecture": "Architecture", "case_study": "Case study",
              "scoring_post": "Scoring write-up", "article": "Article", "video": "Video"}
     out = [f'<a href="{u}">{names[k]}</a>' for k, u in p.get("links", {}).items() if u and k in names]
-    return '<div class="meta-row">' + "".join(f"<span>{x}</span>" for x in out) + "</div>"
+    return '<div class="meta-row">' + "".join(out) + "</div>"
 
 
-def card(pid, root, blurb):
+def card(pid, root, blurb, feature=False):
     p = PROJ[pid]
-    return (f'<a class="card" href="{root}work/{pid}/"><div class="meta">{e(p["dates"])} · {e(p.get("status", ""))}</div>'
-            f'<h3>{e(p["name"])}</h3><p>{blurb}</p></a>')
+    cls = "card feature" if feature else "card"
+    return (f'<a class="{cls}" href="{root}work/{pid}/"><div class="meta">{e(p.get("status", p["dates"]))}</div>'
+            f'<h3>{e(p["name"])}</h3><p>{blurb}</p><span class="more">Read the case study →</span></a>')
 
 
 # ---------------------------------------------------------------- home
 auto = PROJ["autoscout"]
 home = f"""
-<p class="eyebrow">{e(P['headline'])}</p>
-<h1>I build AI agent workflows and internal tools that people use every working day.</h1>
-<p class="lede">AutoScout, the book scouting system I built with an acquisitions editor, runs every night.
-Since July 2026, 44 of her 209 foreign rights requests were for books it showed her first.</p>
+<div class="wrap">
+<div class="hero">
+<div>
+<p class="eyebrow">Product Engineer · AI Agents & Workflow Automation</p>
+<h1>AI agent workflows and internal tools that people use every working day.</h1>
+<p class="lede" style="margin-top:1.5rem">I work with the person doing the job, find where the process breaks, and ship a tool they can depend on.</p>
 <div class="cta">
 <a class="btn primary" href="hire/">Hiring? Start here</a>
-<a class="btn" href="work/autoscout/">Read the AutoScout case study</a>
+<a class="btn" href="work/autoscout/">See the AutoScout case study</a>
 </div>
-<p class="note">Open to these roles in Israel, on-site, hybrid or remote:</p>
-{roles()}
+</div>
+<aside class="proof" aria-label="Headline result">
+<div class="big">44<small>of 209</small></div>
+<p>foreign rights requests an editor filed since July 2026 were for books my system showed her first.</p>
+<div class="src">AutoScout, in nightly production since May 2026. <a href="work/autoscout/">How it works</a></div>
+</aside>
+</div>
+</div>
 
-<h2>Selected work</h2>
-{card('autoscout', '', 'Agent-operated book scouting across 35 sources in nine languages, with sourced descriptions, an evaluated ranking model and about 14,600 offline tests.')}
-{card('tidy-ds-toolbox', '', 'A suite of 12 Figma tools a design-system studio used daily, plus an MCP server so coding agents could work on design files within limits.')}
-{card('editorial-memory', '', 'Retrieval over an editor\'s past decisions, built benchmark first with LangChain, LangGraph and LangSmith.')}
-{card('builder-kit', '', 'A remote MCP server on Cloudflare Workers with OAuth sign-in, per-user isolation and CI/CD. A learning project, deployed.')}
+<div class="band"><div class="wrap"><div class="stats">
+<div><b>Nightly</b><span>AutoScout runs in production for a working acquisitions editor</span></div>
+<div><b>0.61 → 0.75</b><span>ranking AUC, measured in shadow mode before the model went live</span></div>
+<div><b>~14,600</b><span>offline tests that keep agent-written code safe to ship</span></div>
+<div><b>12</b><span>Figma tools a design studio used daily, built at Kido</span></div>
+</div></div></div>
 
-<h2>How I work</h2>
-<p>I sit with the person doing the job, find where the process breaks, and ship the smallest thing that fixes it.
-Then I make it dependable: schema validation, evidence checks, evals and offline tests.
-Coding agents write most of my code, and I stay responsible for the design, the checks and the result.</p>
-<p><a href="how-i-build/">How I build, in detail</a></p>
+<section><div class="wrap">
+<div class="section-head"><h2>Selected work</h2><a href="work/">All work →</a></div>
+<div class="grid">
+{card('autoscout', '', 'A book scouting system built with an acquisitions editor. It scans 35 sources in nine languages every night, writes a sourced description for each book and orders the list with an evaluated fit model.', feature=True)}
+{card('tidy-ds-toolbox', '', 'Internal tools for a design-system studio, client plugins for Palo Alto Networks, and an MCP server so coding agents could work on design files within limits.')}
+{card('builder-kit', '', 'A remote MCP server on Cloudflare Workers with OAuth sign-in, per-user isolation and CI/CD.')}
+</div>
+</div></section>
+
+<section class="tight"><div class="wrap">
+<div class="section-head"><h2>How I work</h2><a href="how-i-build/">The full method →</a></div>
+<div class="steps">
+<div><h3>Start with the person</h3><p>I watch the work being done and ask where it hurts. The first version removes one real step.</p></div>
+<div><h3>Make it dependable</h3><p>Schema validation and evidence checks around every model call, with offline tests behind them.</p></div>
+<div><h3>Measure before shipping</h3><p>New models run in shadow mode against real decisions and go live only when the numbers hold.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="closing">
+<div><h2>Looking for a product engineer who ships AI workflows?</h2>
+{roles()}</div>
+<div class="cta"><a class="btn primary" href="hire/">Start here</a><a class="btn" href="{L['linkedin']}">LinkedIn</a></div>
+</div>
+</div></section>
 """
 page("", "Dmitri Dmitriev, Product Engineer", home,
-     "Product engineer in Israel building AI agent workflows, internal tools and integrations. Case studies with code, evals and results.")
+     "Product engineer in Israel building AI agent workflows, internal tools and integrations. Case studies with code, evals and results.", full=True)
 
 # ---------------------------------------------------------------- work index
 work = f"""
-<h1>Work</h1>
-<p class="lede">Four projects, each with its code, its decisions and what I would change.</p>
-{card('autoscout', '../', e(auto['one_line']))}
+<div class="page-head"><h1>Work</h1>
+<p class="lede">Four projects, each with its code, its decisions and what I would change.</p></div>
+<div class="grid" style="margin:2rem 0 3rem">
+{card('autoscout', '../', e(auto['one_line']), feature=True)}
 {card('tidy-ds-toolbox', '../', e(PROJ['tidy-ds-toolbox']['one_line']))}
 {card('editorial-memory', '../', e(PROJ['editorial-memory']['one_line']))}
 {card('builder-kit', '../', e(PROJ['builder-kit']['one_line']))}
+</div>
+<div class="prose">
 <h2>Smaller projects</h2>
 <p><a href="{PROJ['site-mapper']['links']['code']}">Site Mapper</a>: {e(PROJ['site-mapper']['one_line'])}</p>
 <p><a href="{PROJ['field-guide']['links']['article']}">Field Guide</a>: {e(PROJ['field-guide']['one_line'])}</p>
+</div>
 """
 page("work", "Work | Dmitri Dmitriev", work, "Case studies: AutoScout, Tidy DS Toolbox, editorial memory and Builder Kit.", "work/")
 
