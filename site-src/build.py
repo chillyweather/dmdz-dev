@@ -45,6 +45,7 @@ def page(path, title, body, desc, current="", full=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -578,7 +579,8 @@ hire = f"""
 page("hire", "Hire me | Dmitri Dmitriev", hire,
      "Target roles, location, stack, proof links and contact for Dmitri Dmitriev, product engineer.", "hire/")
 
-shutil.copy(HERE / "style.css", OUT / "style.css")
+for asset in ("style.css", "favicon.svg"):
+    shutil.copy(HERE / asset, OUT / asset)
 public = json.loads(json.dumps({k: v for k, v in DATA.items() if k != "_about"}))
 for _p in public["projects"]:
     for _r in _p.get("results", []):
