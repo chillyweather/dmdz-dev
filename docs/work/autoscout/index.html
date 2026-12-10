@@ -31,8 +31,8 @@
 <div class="facts">
 <div><b>44 of 209</b><span>of the editor's rights requests since July 2026 were for books AutoScout surfaced first</span></div>
 <div><b>0.61 → 0.75</b><span>within-run AUC after the fit model, measured over 14 production runs</span></div>
-<div><b>35</b><span>sources in nine languages, scanned every night</span></div>
-<div><b>~14,600</b><span>offline tests and 21 recorded architecture decisions</span></div>
+<div><b>40</b><span>sources in ten languages, scanned every night</span></div>
+<div><b>16,000+</b><span>offline tests and 28 recorded architecture decisions</span></div>
 </div>
 
 <div class="case-layout">
@@ -51,7 +51,7 @@ And there's the constant FOMO that someone else will find a book you missed just
 <p>Every night AutoScout collects books from award lists, bestseller and reader charts, curated media lists,
 audiobook rankings and rights announcements. It merges mentions of the same book across markets, applies her
 editorial rules, writes a description for each title with its sources attached, orders the list by likely fit
-and produces a report. It remembers her decisions, so a rejected book does not return as a new discovery
+and produces a review page. The run starts from a timer on a small home server at one in the morning, and the page is waiting for her behind a password when she starts work. It remembers her decisions, so a rejected book does not return as a new discovery
 unless something meaningful has changed.</p>
 <p>The <a href="https://chillyweather.github.io/autoscout-structure-graph/">architecture site</a> shows how the parts connect.</p>
 
@@ -69,9 +69,13 @@ and Recall@40% by 22 points, and only then did it start ordering her review list
 <h3>Read-only access to the publisher's system, enforced in code</h3>
 <p>To measure real outcomes, the nightly run reads the publisher's rights and catalog system, about 16,000 rights requests,
 over a WireGuard tunnel that is opened on demand. The client can only read. That limit is in the code, not in a policy document.</p>
-<h3>Only one part needed a server</h3>
-<p>I considered moving the whole workflow to a server. That would have made it harder to debug while it was changing so often.
-Only the search adapter had to stay available with its key in one place, so that part moved behind a private network and the rest stayed where I could see it.</p>
+<h3>Move to a server in two steps</h3>
+<p>While the workflow was changing every week I kept it on my own machine, where it was easy to debug, and moved only the search adapter
+behind a private network so its key lived in one place. Once the run was stable, the whole thing moved to a small home server with a nightly timer.
+I no longer start anything by hand, and the editor can ask her agent for an extra run.</p>
+<h3>Mark a Russian edition, never hide the book</h3>
+<p>An earlier automated check for existing Russian editions was not reliable, so I removed it. The current one searches again,
+and when it finds an edition it puts a mark on the card with the evidence. It never removes a book, because a wrong match would hide a title she might want.</p>
 <h3>Fail closed on outside data</h3>
 <p>The Amazon Best Sellers tracker keeps a time series in SQLite and matches books by print ISBN.
 If a match is uncertain, the card shows nothing rather than a guess.</p>
@@ -83,12 +87,10 @@ The figure comes from the publisher's rights database and is matched by title an
 I can review them much faster, with descriptions and links to the original sources right there, instead of constantly switching between dozens of tabs."
 <footer>Irina Gusinskaya</footer></blockquote>
 
-<h2 id="changes">What is still manual, and what I would change</h2>
+<h2 id="changes">What I would change</h2>
 <ul>
-<li>Checking whether a book already has a Russian edition is manual. The automated check was not reliable enough, so I removed it.</li>
-<li>I start and watch the run and send her the report. That suits one editor. A second user would need a hosted version.</li>
-<li>Her feedback comes back as structured Markdown with an import preview. It works, but a review screen inside the report would remove a step.</li>
 <li>The 44-of-209 figure is matched by title and date. I would add an explicit "came from AutoScout" mark at the moment she files a request.</li>
+<li>It serves one editor on one server. A second user would need a hosted version with separate data for each person.</li>
 </ul>
 
 <h2 id="code">Code</h2>

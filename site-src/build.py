@@ -103,8 +103,8 @@ def feature_autoscout(root, blurb):
 <div class="feature-metrics" aria-label="Key metrics">
 <div><b>44 / 209</b><span>rights requests surfaced first</span></div>
 <div><b>0.61 → 0.75</b><span>ranking AUC in shadow eval</span></div>
-<div><b>35 sources</b><span>in 9 languages, nightly</span></div>
-<div><b>~14,600</b><span>offline tests &amp; 21 ADRs</span></div>
+<div><b>40 sources</b><span>in 10 languages, nightly</span></div>
+<div><b>16,000+</b><span>offline tests &amp; 28 ADRs</span></div>
 </div>
 </a>"""
 
@@ -187,13 +187,13 @@ home = f"""
 <div class="band"><div class="wrap"><div class="stats">
 <div><b>Nightly</b><span>AutoScout runs in production for a working acquisitions editor</span></div>
 <div><b>0.61 → 0.75</b><span>ranking AUC, measured in shadow mode before the model went live</span></div>
-<div><b>~14,600</b><span>offline tests that keep agent-written code safe to ship</span></div>
+<div><b>16,000+</b><span>offline tests that keep agent-written code safe to ship</span></div>
 <div><b>12</b><span>Figma tools a design studio used daily, built at Kido</span></div>
 </div></div></div>
 
 <section><div class="wrap">
 <div class="section-head"><h2>Selected work</h2><a href="work/">All work →</a></div>
-{feature_autoscout('', 'A book scouting system built with an acquisitions editor. It scans 35 sources in nine languages every night, writes a sourced description for each book and orders the list with an evaluated fit model.')}
+{feature_autoscout('', 'A book scouting system built with an acquisitions editor. It scans 40 sources in ten languages every night, writes a sourced description for each book and orders the list with an evaluated fit model.')}
 <div class="grid">
 {card('tidy-ds-toolbox', '', 'Internal tools for a design-system studio, client plugins for Palo Alto Networks, and an MCP server so coding agents could work on design files within limits.')}
 {card('builder-kit', '', 'A remote MCP server on Cloudflare Workers with OAuth sign-in, per-user isolation and CI/CD.')}
@@ -262,8 +262,8 @@ autoscout_facts = """
 <div class="facts">
 <div><b>44 of 209</b><span>of the editor's rights requests since July 2026 were for books AutoScout surfaced first</span></div>
 <div><b>0.61 → 0.75</b><span>within-run AUC after the fit model, measured over 14 production runs</span></div>
-<div><b>35</b><span>sources in nine languages, scanned every night</span></div>
-<div><b>~14,600</b><span>offline tests and 21 recorded architecture decisions</span></div>
+<div><b>40</b><span>sources in ten languages, scanned every night</span></div>
+<div><b>16,000+</b><span>offline tests and 28 recorded architecture decisions</span></div>
 </div>
 """
 autoscout_main = f"""
@@ -280,7 +280,7 @@ And there's the constant FOMO that someone else will find a book you missed just
 <p>Every night AutoScout collects books from award lists, bestseller and reader charts, curated media lists,
 audiobook rankings and rights announcements. It merges mentions of the same book across markets, applies her
 editorial rules, writes a description for each title with its sources attached, orders the list by likely fit
-and produces a report. It remembers her decisions, so a rejected book does not return as a new discovery
+and produces a review page. The run starts from a timer on a small home server at one in the morning, and the page is waiting for her behind a password when she starts work. It remembers her decisions, so a rejected book does not return as a new discovery
 unless something meaningful has changed.</p>
 <p>The <a href="{auto['links']['architecture']}">architecture site</a> shows how the parts connect.</p>
 
@@ -298,9 +298,13 @@ and Recall@40% by 22 points, and only then did it start ordering her review list
 <h3>Read-only access to the publisher's system, enforced in code</h3>
 <p>To measure real outcomes, the nightly run reads the publisher's rights and catalog system, about 16,000 rights requests,
 over a WireGuard tunnel that is opened on demand. The client can only read. That limit is in the code, not in a policy document.</p>
-<h3>Only one part needed a server</h3>
-<p>I considered moving the whole workflow to a server. That would have made it harder to debug while it was changing so often.
-Only the search adapter had to stay available with its key in one place, so that part moved behind a private network and the rest stayed where I could see it.</p>
+<h3>Move to a server in two steps</h3>
+<p>While the workflow was changing every week I kept it on my own machine, where it was easy to debug, and moved only the search adapter
+behind a private network so its key lived in one place. Once the run was stable, the whole thing moved to a small home server with a nightly timer.
+I no longer start anything by hand, and the editor can ask her agent for an extra run.</p>
+<h3>Mark a Russian edition, never hide the book</h3>
+<p>An earlier automated check for existing Russian editions was not reliable, so I removed it. The current one searches again,
+and when it finds an edition it puts a mark on the card with the evidence. It never removes a book, because a wrong match would hide a title she might want.</p>
 <h3>Fail closed on outside data</h3>
 <p>The Amazon Best Sellers tracker keeps a time series in SQLite and matches books by print ISBN.
 If a match is uncertain, the card shows nothing rather than a guess.</p>
@@ -312,12 +316,10 @@ The figure comes from the publisher's rights database and is matched by title an
 I can review them much faster, with descriptions and links to the original sources right there, instead of constantly switching between dozens of tabs."
 <footer>{e(partner['name'])}</footer></blockquote>
 
-<h2 id="changes">What is still manual, and what I would change</h2>
+<h2 id="changes">What I would change</h2>
 <ul>
-<li>Checking whether a book already has a Russian edition is manual. The automated check was not reliable enough, so I removed it.</li>
-<li>I start and watch the run and send her the report. That suits one editor. A second user would need a hosted version.</li>
-<li>Her feedback comes back as structured Markdown with an import preview. It works, but a review screen inside the report would remove a step.</li>
 <li>The 44-of-209 figure is matched by title and date. I would add an explicit "came from AutoScout" mark at the moment she files a request.</li>
+<li>It serves one editor on one server. A second user would need a hosted version with separate data for each person.</li>
 </ul>
 
 <h2 id="code">Code</h2>
@@ -471,7 +473,7 @@ PRINCIPLES = [
     ("Decide what must be deterministic",
      "A model writes descriptions and scores fit. Code does everything that has to be right every time: schema validation of model output, re-fetching cited pages, matching by ISBN, importing decisions. When a check cannot be sure, it fails closed and shows nothing."),
     ("Prove it offline",
-     "AutoScout has about 14,600 tests that run without network access, plus a check that two runs on the same fixtures produce identical output. That is what lets agents change the code quickly without breaking the nightly run."),
+     "AutoScout has more than 16,000 tests that run without network access, plus a check that two runs on the same fixtures produce identical output. That is what lets agents change the code quickly without breaking the nightly run."),
     ("Measure model changes before they go live",
      "A new model or prompt runs in shadow mode beside the current one and is compared against real decisions. The fit model went live only after 14 runs showed AUC moving from 0.61 to 0.75."),
     ("Two agents, one human",
@@ -534,7 +536,7 @@ hire = f"""
 <span class="arrow">→</span>
 </a>
 <a class="proof-link" href="{auto['links']['code']}">
-<div><b>AutoScout code snapshot</b><span>About 14,600 offline tests and 21 architecture decision records.</span></div>
+<div><b>AutoScout code snapshot</b><span>The code, the offline tests and the architecture decision records.</span></div>
 <span class="arrow">↗</span>
 </a>
 <a class="proof-link" href="../work/tidy-ds-toolbox/">

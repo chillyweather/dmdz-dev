@@ -56,16 +56,16 @@
           "proof": "shadow-mode eval harness against held-out editor decisions"
         },
         {
-          "claim": "35 sources in nine languages (first version had about eight)",
-          "proof": "case study, Nov 2026"
+          "claim": "40 sources in ten languages (first version had about eight)",
+          "proof": "private repo source registry, checked 10 Dec 2026"
         },
         {
-          "claim": "About 14,600 offline tests across 304 files, 21 architecture decision records, deterministic fixture parity checks",
-          "proof": "as-snapshot README"
+          "claim": "More than 16,000 offline tests, 28 architecture decision records, deterministic fixture parity checks",
+          "proof": "private repo, pytest collection and docs/adr, checked 10 Dec 2026 (the public snapshot of 23 Nov shows about 14,600 tests and 21 records)"
         },
         {
-          "claim": "About 1,300 commits and 200 merged pull requests written by coding agents (as of Nov 2026)",
-          "proof": "case study, Nov 2026; refresh before reuse"
+          "claim": "About 2,900 commits and more than 550 merged pull requests written by coding agents (as of 10 Dec 2026)",
+          "proof": "private repo history, checked 10 Dec 2026; refresh before reuse"
         }
       ],
       "highlights": [
