@@ -22,15 +22,29 @@ e = html.escape
 NAV = [("Work", "work/"), ("How I build", "how-i-build/"), ("Writing", L["blog"]), ("Hire me", "hire/")]
 
 
+def arrow(direction="right"):
+    return (f'<svg class="arrow-icon {direction}" width="20" height="20" viewBox="0 0 24 24" '
+            'aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>')
+
+
+GITHUB = """<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>"""
+LINKEDIN = """<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8v10.5h3.2V9zm1.6-5.1a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8ZM10 9v10.5h3.3v-5.2c0-1.5.4-2.7 2-2.7 1.6 0 1.7 1.4 1.7 2.8v5.1h3.3v-5.8c0-2.9-.6-4.9-3.9-4.9-1.6 0-2.6.9-3.1 1.7V9Z"/></svg>"""
+
+
 def page(path, title, body, desc, current="", full=False):
     depth = len(path.split("/")) if path else 0
     root = "../" * depth
+    canonical = L["site"] + (path + "/" if path else "")
     nav = []
     for label, href in NAV:
         url = href if href.startswith("http") else root + href
         cur = ' aria-current="page"' if href == current else ""
         cls = ' class="nav-cta"' if href == "hire/" else ""
-        nav.append(f'<a href="{url}"{cur}{cls}>{label}</a>')
+        icon = arrow("up-right") if href in ("hire/", L["blog"]) else ""
+        nav.append(f'<a href="{url}"{cur}{cls}>{label}{icon}</a>')
     if not full:
         body = f'<div class="wrap"><div class="page-shell">{body}</div></div>'
     doc = f"""<!DOCTYPE html>
@@ -40,20 +54,27 @@ def page(path, title, body, desc, current="", full=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{L['site']}assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitri Dmitriev, product engineer building AI agents and internal tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{root}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
-<a class="wordmark" href="{root or './'}">Dmitri Dmitriev</a>
+<a class="wordmark" href="{root or './'}"><img src="{root}favicon.svg" alt="" width="40" height="34">{e(P['name'])}</a>
 <nav aria-label="Main">{''.join(nav)}</nav>
 </div></header>
-<main>
+<main id="content">
 {body}
 </main>
 <div class="wrap">
@@ -73,10 +94,6 @@ def page(path, title, body, desc, current="", full=False):
     target.write_text(doc)
 
 
-def roles():
-    return '<ul class="roles">' + "".join(f"<li>{e(r)}</li>" for r in P["target_roles"]) + "</ul>"
-
-
 def tags(items):
     if not items:
         return ""
@@ -90,33 +107,36 @@ def links_row(p):
     return '<div class="meta-row">' + "".join(out) + "</div>" if out else ""
 
 
-def feature_autoscout(root, blurb):
-    p = PROJ["autoscout"]
-    return f"""<a class="feature-card" href="{root}work/autoscout/">
-<div class="feature-main">
-<div class="meta">{e(p.get("status", p["dates"]))}</div>
-<h3>{e(p["name"])}</h3>
-<p>{blurb}</p>
-{tags(p.get("stack", [])[:5])}
-<span class="more">Read the case study →</span>
-</div>
-<div class="feature-metrics" aria-label="Key metrics">
-<div><b>44 / 209</b><span>rights requests surfaced first</span></div>
-<div><b>0.61 → 0.75</b><span>ranking AUC in shadow eval</span></div>
-<div><b>40 sources</b><span>in 10 languages, nightly</span></div>
-<div><b>16,000+</b><span>offline tests &amp; 28 ADRs</span></div>
-</div>
-</a>"""
+FEATURED = {
+    "autoscout": ("books",
+        "I built a nightly book scout with an acquisitions editor. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first."),
+    "tidy-ds-toolbox": ("tools",
+        "I built <strong>12 Figma tools</strong> that designers at Kido used every day to document components, tag spacing and audit files. I also built a release notes plugin for Palo Alto Networks."),
+}
 
 
-def card(pid, root, blurb):
+def featured(root, heading="h3"):
+    cards = []
+    for pid, (art, summary) in FEATURED.items():
+        title = PROJ[pid]["name"].split(" (")[0]
+        cards.append(f"""
+<a class="project" href="{root}work/{pid}/">
+<div class="cover {art}">
+<{heading}>{e(title)}{arrow("up-right")}</{heading}>
+<img class="line-art" src="{root}assets/{art}.webp" alt="" width="960" height="640">
+</div>
+<p>{summary}</p>
+<span class="read">Read case study {arrow()}</span>
+</a>""")
+    return '<div class="project-grid">' + "".join(cards) + '</div>'
+
+
+def project_row(pid, root, heading="h3"):
     p = PROJ[pid]
-    return (f'<a class="card" href="{root}work/{pid}/">'
-            f'<div class="meta">{e(p.get("status", p["dates"]))}</div>'
-            f'<h3>{e(p["name"])}</h3>'
-            f'<p>{blurb}</p>'
-            f'{tags(p.get("stack", [])[:4])}'
-            f'<span class="more">Read the case study →</span></a>')
+    return f"""<a class="row" href="{root}work/{pid}/">
+<{heading}>{e(p['name'].split(' (')[0])}</{heading}>
+<p>{e(p['one_line'])}</p>{arrow("up-right")}
+</a>"""
 
 
 def case_study(p, eyebrow, title, lede, main_html, kv_items, facts_html="", toc=None, next_proj=None):
@@ -125,33 +145,40 @@ def case_study(p, eyebrow, title, lede, main_html, kv_items, facts_html="", toc=
     toc_box = ""
     if toc:
         items = "".join(f'<li><a href="#{anchor}">{e(label)}</a></li>' for anchor, label in toc)
-        toc_box = f'<div class="aside-box"><h3>On this page</h3><ul class="toc">{items}</ul></div>'
+        toc_box = f'<details class="aside-box contents" open><summary>On this page</summary><ul class="toc">{items}</ul></details>'
     next_link = ""
     if next_proj:
         np = PROJ[next_proj]
         next_link = f'<a href="../{next_proj}/">Next: {e(np["name"])} →</a>'
+    illustration = ""
+    if p["id"] in FEATURED:
+        art = FEATURED[p["id"]][0]
+        illustration = f'<img class="case-art line-art" src="../../assets/{art}.webp" width="960" height="640" alt="">'
     return f"""
-<div class="page-head">
+<div class="page-head case-head">
+<div>
 <a class="crumb" href="../">← All work</a>
 <p class="eyebrow">{e(eyebrow)}</p>
 <h1>{e(title)}</h1>
 <p class="lede">{e(lede)}</p>
 {links_row(p)}
 </div>
+{illustration}
+</div>
 {facts_html}
 <div class="case-layout">
+{toc_box}
 <article class="case-main prose">
 {main_html}
 </article>
 <aside class="case-aside">
 <div class="aside-box">
-<h3>Project details</h3>
+<h2>Project details</h2>
 <dl class="aside-kv">
 {kv_rows}
 {stack_html}
 </dl>
 </div>
-{toc_box}
 </aside>
 </div>
 <nav class="case-nav" aria-label="Case study navigation">
@@ -166,58 +193,37 @@ auto = PROJ["autoscout"]
 home = f"""
 <div class="wrap">
 <div class="hero">
-<div>
-<p class="eyebrow">Product Engineer · AI Agents &amp; Workflow Automation</p>
-<h1>AI agent workflows and internal tools that people use every working day.</h1>
-<p class="lede">I work with the person doing the job, find where the process breaks, and ship a tool they can depend on.</p>
+<div class="intro">
+<a class="available" href="hire/"><span class="status-dot"></span>Available for work</a>
+<h1>I build AI agents<br>&amp; <span>internal tools<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true">
+<path d="M3 16Q137 -3 314 4Q384 7 417 13Q421 14 418 16Q248 5 87 16L5 21Q-2 20 3 16Z"/></svg></span>.</h1>
+<p>I’m Dmitri, a product engineer in Israel. I work with editors and designers to automate the repetitive parts of their day.</p>
 <div class="cta">
-<a class="btn primary" href="hire/">Hiring? Start here</a>
-<a class="btn" href="work/autoscout/">See the AutoScout case study</a>
+<a class="btn primary" href="#work">View my work {arrow("down")}</a>
+<a class="social" aria-label="GitHub" href="{L['github']}">{GITHUB} GitHub</a>
+<a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a>
 </div>
 </div>
-<aside class="proof" aria-label="Headline result">
-<div class="proof-label">Production outcome</div>
-<div class="big">44<small>of 209</small></div>
-<p>foreign rights requests an editor filed since July 2026 were for books my system showed her first.</p>
-<div class="src"><span>AutoScout · nightly since May 2026</span><a href="work/autoscout/">How it works →</a></div>
-</aside>
+<img class="computer line-art" src="assets/hero.webp" width="1100" height="881" alt="Line drawing of a retro computer with a pixelated smile" fetchpriority="high">
 </div>
+<section id="work">
+<div class="section-head"><h2>Selected work</h2><a href="work/">All work {arrow()}</a></div>
+{featured('')}
+{project_row("builder-kit", "")}
+</section>
+<section>
+<div class="section-head"><h2>How I work</h2><a href="how-i-build/">The full method {arrow()}</a></div>
+<ol class="steps">
+<li><h3>Start with the person</h3><p>I watch the work being done and ask where it hurts. The first version removes one real step.</p></li>
+<li><h3>Make it dependable</h3><p>Schema validation and evidence checks around every model call, with offline tests behind them.</p></li>
+<li><h3>Measure before shipping</h3><p>New models run in shadow mode against real decisions and go live only when the numbers hold.</p></li>
+</ol>
+</section>
+<section class="closing">
+<div><h2>Let’s work together.</h2><p>I’m looking for a product engineering role in AI and automation.</p></div>
+<div class="cta"><a class="btn primary" href="hire/">Hiring details {arrow()}</a><a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a></div>
+</section>
 </div>
-
-<div class="band"><div class="wrap"><div class="stats">
-<div><b>Nightly</b><span>AutoScout runs in production for a working acquisitions editor</span></div>
-<div><b>0.61 → 0.75</b><span>ranking AUC, measured in shadow mode before the model went live</span></div>
-<div><b>16,000+</b><span>offline tests that keep agent-written code safe to ship</span></div>
-<div><b>12</b><span>Figma tools a design studio used daily, built at Kido</span></div>
-</div></div></div>
-
-<section><div class="wrap">
-<div class="section-head"><h2>Selected work</h2><a href="work/">All work →</a></div>
-{feature_autoscout('', 'A book scouting system built with an acquisitions editor. It scans 40 sources in ten languages every night, writes a sourced description for each book and orders the list with an evaluated fit model.')}
-<div class="grid">
-{card('tidy-ds-toolbox', '', 'Internal tools for a design-system studio, client plugins for Palo Alto Networks, and an MCP server so coding agents could work on design files within limits.')}
-{card('builder-kit', '', 'A remote MCP server on Cloudflare Workers with OAuth sign-in, per-user isolation and CI/CD.')}
-</div>
-</div></section>
-
-<section class="tight"><div class="wrap">
-<div class="section-head"><h2>How I work</h2><a href="how-i-build/">The full method →</a></div>
-<div class="steps">
-<div><h3>Start with the person</h3><p>I watch the work being done and ask where it hurts. The first version removes one real step.</p></div>
-<div><h3>Make it dependable</h3><p>Schema validation and evidence checks around every model call, with offline tests behind them.</p></div>
-<div><h3>Measure before shipping</h3><p>New models run in shadow mode against real decisions and go live only when the numbers hold.</p></div>
-</div>
-</div></section>
-
-<section><div class="wrap">
-<div class="closing">
-<div>
-<h2>Looking for a product engineer who ships AI workflows?</h2>
-{roles()}
-</div>
-<div class="cta"><a class="btn primary" href="hire/">Start here</a><a class="btn" href="{L['linkedin']}">LinkedIn</a></div>
-</div>
-</div></section>
 """
 page("", "Dmitri Dmitriev, Product Engineer", home,
      "Product engineer in Israel building AI agent workflows, internal tools and integrations. Case studies with code, evals and results.", full=True)
@@ -227,16 +233,12 @@ sm = PROJ["site-mapper"]
 fg = PROJ["field-guide"]
 work = f"""
 <div class="page-head">
-<p class="eyebrow">Portfolio</p>
 <h1>Work</h1>
-<p class="lede">Four projects, each with its code, its decisions and what I would change.</p>
+<p class="lede">What I built, the decisions behind it and what I’d change.</p>
 </div>
-{feature_autoscout('../', e(auto['one_line']))}
-<div class="grid three">
-{card('tidy-ds-toolbox', '../', e(PROJ['tidy-ds-toolbox']['one_line']))}
-{card('editorial-memory', '../', e(PROJ['editorial-memory']['one_line']))}
-{card('builder-kit', '../', e(PROJ['builder-kit']['one_line']))}
-</div>
+{featured('../', 'h2')}
+{project_row('editorial-memory', '../', 'h2')}
+{project_row('builder-kit', '../', 'h2')}
 <div class="sub-section">
 <div class="section-head"><h2>Smaller projects</h2></div>
 <div class="mini-grid">
@@ -330,8 +332,8 @@ I can review them much faster, with descriptions and links to the original sourc
 autoscout = case_study(
     auto,
     f"Case study · {auto['dates']} · {auto['status']}",
-    "AutoScout: a nightly book scout for an acquisitions editor",
-    "An agent-operated system that finds promising nonfiction across markets and gives one editor a single report to review, with evidence for every book.",
+    "AutoScout",
+    "A nightly book scout for an acquisitions editor. AI agents search 40 sources in ten languages and compile a ranked list of nonfiction books with links to the evidence.",
     autoscout_main,
     [
         ("My role", f"{e(auto['role'])}. Discovery with the editor, system design, directing coding agents, and verifying results."),
@@ -375,8 +377,8 @@ The full story is in <a href="{tidy['links']['case_study']}">The plugin that cou
 tidy_html = case_study(
     tidy,
     f"Case study · Kido · {tidy['dates']}",
-    "Tidy DS Toolbox: internal tools for a design-system studio",
-    "A TypeScript and React suite of 12 Figma modules that the studio's designers used every day.",
+    "Tidy DS Toolbox",
+    "A suite of 12 Figma tools for a design systems studio. I worked with designers at Kido to automate the tasks they repeated every day.",
     tidy_main,
     [
         ("My role", "Full-stack developer at Kido (Matter Design Ltd.). Joined as UI/UX designer, moved into engineering; owned architecture, backend and releases alongside a UI engineer."),
@@ -411,7 +413,7 @@ em_main = """
 em_html = case_study(
     em,
     f"In progress · {em['dates']}",
-    "Editorial memory: retrieval over an editor's past decisions",
+    "Editorial memory",
     'A RAG component for AutoScout that answers "have we seen something like this, and what did she decide?"',
     em_main,
     [
@@ -447,7 +449,7 @@ I built it in two days to learn the Cloudflare platform properly, and I use it f
 bk_html = case_study(
     bk,
     f"Learning project · {bk['dates']} · {bk['status']}",
-    "Builder Kit: a remote MCP server on Cloudflare Workers",
+    "Builder Kit",
     bk["one_line"],
     bk_main,
     [
@@ -462,14 +464,14 @@ bk_html = case_study(
     next_proj="autoscout",
 )
 page("work/builder-kit", "Builder Kit | Dmitri Dmitriev", bk_html,
-     "Builder Kit: a remote MCP server on Cloudflare Workers with OAuth, per-user isolation and CI/CD.", "work/")
+     "Builder Kit with OAuth, per-user isolation and CI/CD.", "work/")
 
 # ---------------------------------------------------------------- how I build
 PRINCIPLES = [
     ("Start with the person, not the tool",
      "I watch the work being done and ask where it hurts. AutoScout started from an editor's voice notes, and the Toolbox from sitting beside designers. The first version is the smallest thing that removes one real step."),
     ("Write it down before building",
-     "Each piece of work starts as a written issue: what changes, why, and how we will know it worked. Decisions that shape the system go into architecture decision records. AutoScout has 21."),
+     "Each piece of work starts as a written issue: what changes, why, and how we will know it worked. Decisions that shape the system go into architecture decision records. AutoScout has 28."),
     ("Decide what must be deterministic",
      "A model writes descriptions and scores fit. Code does everything that has to be right every time: schema validation of model output, re-fetching cited pages, matching by ISBN, importing decisions. When a check cannot be sure, it fails closed and shows nothing."),
     ("Prove it offline",
@@ -515,9 +517,15 @@ blurb = ("Dmitri Dmitriev is a product engineer in Ramat Gan who builds AI agent
          "TypeScript, Node.js, Python. Portfolio: dmdz.dev")
 hire = f"""
 <div class="page-head">
-<p class="eyebrow">Availability &amp; brief</p>
-<h1>For recruiters and hiring managers</h1>
-<p class="lede">Everything you need in one minute.</p>
+<div id="contact">
+<p class="available"><span class="status-dot"></span>Available for work</p>
+<h1>Let’s work together.</h1>
+<p class="lede">I’m looking for a product engineering role in AI and automation. The fastest way to reach me is on LinkedIn. I’m happy to share my CV.</p>
+<div class="cta">
+<a class="btn primary" href="{L['linkedin']}">Message on LinkedIn {arrow("up-right")}</a>
+<a class="social" aria-label="GitHub" href="{L['github']}">{GITHUB} GitHub</a>
+</div>
+</div>
 </div>
 <div class="hire-layout">
 <div>
@@ -526,7 +534,7 @@ hire = f"""
 <dt>Location</dt><dd>{e(P['location'])}. {e(', '.join(P['work_modes']))}.</dd>
 <dt>Languages</dt><dd>{e(langs)}</dd>
 <dt>Core stack</dt><dd>TypeScript, Node.js, Python, React, PostgreSQL, MCP servers, LLM workflows and evals, Docker, CI/CD</dd>
-<dt>Available</dt><dd><span class="status-dot" aria-hidden="true"></span>Now</dd>
+
 </dl>
 
 <h2>Proof in three links</h2>
@@ -547,20 +555,11 @@ hire = f"""
 </div>
 
 <aside class="hire-aside">
-<div class="panel" id="contact">
-<h2>Contact</h2>
-<p>The fastest way is a message on <a href="{L['linkedin']}">LinkedIn</a> (linkedin.com/in/dmitridmitriev). My CV is available on request.</p>
-<div class="cta">
-<a class="btn primary" href="{L['linkedin']}">Message on LinkedIn</a>
-<a class="btn" href="{L['github']}">GitHub</a>
-</div>
-</div>
-
 <div class="panel">
 <h2>Referring me to someone?</h2>
-<p>Ready-to-paste intro:</p>
+<p>Here’s a short introduction you can use.</p>
 <div class="copybox" id="referral-blurb">{e(blurb)}</div>
-<button type="button" class="btn" id="copy-blurb">Copy blurb</button>
+<button type="button" class="btn" id="copy-blurb" aria-live="polite" hidden>Copy introduction</button>
 </div>
 </aside>
 </div>
@@ -569,11 +568,16 @@ hire = f"""
   var btn = document.getElementById('copy-blurb');
   var box = document.getElementById('referral-blurb');
   if (!btn || !box || !navigator.clipboard) return;
-  btn.addEventListener('click', function(){{
-    navigator.clipboard.writeText(box.textContent.trim()).then(function(){{
+  btn.hidden = false;
+  btn.addEventListener('click', async function(){{
+    try {{
+      await navigator.clipboard.writeText(box.textContent.trim());
       btn.textContent = 'Copied';
-      setTimeout(function(){{ btn.textContent = 'Copy blurb'; }}, 2000);
-    }});
+    }} catch {{
+      window.getSelection().selectAllChildren(box);
+      btn.textContent = 'Text selected. Copy manually.';
+    }}
+    setTimeout(function(){{ btn.textContent = 'Copy introduction'; }}, 3000);
   }});
 }})();
 </script>
@@ -583,6 +587,7 @@ page("hire", "Hire me | Dmitri Dmitriev", hire,
 
 for asset in ("style.css", "favicon.svg"):
     shutil.copy(HERE / asset, OUT / asset)
+shutil.copytree(HERE / "assets", OUT / "assets", dirs_exist_ok=True)
 public = json.loads(json.dumps({k: v for k, v in DATA.items() if k != "_about"}))
 for _p in public["projects"]:
     for _r in _p.get("results", []):

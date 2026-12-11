@@ -5,46 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work | Dmitri Dmitriev</title>
 <meta name="description" content="Case studies: AutoScout, Tidy DS Toolbox, editorial memory and Builder Kit.">
+<link rel="canonical" href="https://dmdz.dev/work/">
+<meta property="og:url" content="https://dmdz.dev/work/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dmdz.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitri Dmitriev, product engineer building AI agents and internal tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Work | Dmitri Dmitriev">
 <meta property="og:description" content="Case studies: AutoScout, Tidy DS Toolbox, editorial memory and Builder Kit.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
-<a class="wordmark" href="../">Dmitri Dmitriev</a>
-<nav aria-label="Main"><a href="../work/" aria-current="page">Work</a><a href="../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../hire/" class="nav-cta">Hire me</a></nav>
+<a class="wordmark" href="../"><img src="../favicon.svg" alt="" width="40" height="34">Dmitri Dmitriev</a>
+<nav aria-label="Main"><a href="../work/" aria-current="page">Work</a><a href="../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../hire/" class="nav-cta">Hire me<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
 </div></header>
-<main>
+<main id="content">
 <div class="wrap"><div class="page-shell">
 <div class="page-head">
-<p class="eyebrow">Portfolio</p>
 <h1>Work</h1>
-<p class="lede">Four projects, each with its code, its decisions and what I would change.</p>
+<p class="lede">What I built, the decisions behind it and what I’d change.</p>
 </div>
-<a class="feature-card" href="../work/autoscout/">
-<div class="feature-main">
-<div class="meta">In production, runs nightly</div>
-<h3>AutoScout</h3>
-<p>Agent-operated book scouting system built with an acquisitions editor at a publishing house.</p>
-<ul class="tags"><li>Python</li><li>LLM workflows</li><li>SQLite</li><li>REST</li><li>WireGuard</li></ul>
-<span class="more">Read the case study →</span>
+<div class="project-grid">
+<a class="project" href="../work/autoscout/">
+<div class="cover books">
+<h2>AutoScout<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2>
+<img class="line-art" src="../assets/books.webp" alt="" width="960" height="640">
 </div>
-<div class="feature-metrics" aria-label="Key metrics">
-<div><b>44 / 209</b><span>rights requests surfaced first</span></div>
-<div><b>0.61 → 0.75</b><span>ranking AUC in shadow eval</span></div>
-<div><b>40 sources</b><span>in 10 languages, nightly</span></div>
-<div><b>16,000+</b><span>offline tests &amp; 28 ADRs</span></div>
-</div>
+<p>I built a nightly book scout with an acquisitions editor. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first.</p>
+<span class="read">Read case study <svg class="arrow-icon right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
 </a>
-<div class="grid three">
-<a class="card" href="../work/tidy-ds-toolbox/"><div class="meta">Used daily at Kido, 2022 to 2026</div><h3>Tidy DS Toolbox (Kido)</h3><p>TypeScript/React suite of 12 Figma modules that removed manual work from a design-system studio&#x27;s workflow.</p><ul class="tags"><li>TypeScript</li><li>React</li><li>Node.js</li><li>Express</li></ul><span class="more">Read the case study →</span></a>
-<a class="card" href="../work/editorial-memory/"><div class="meta">In progress</div><h3>Editorial memory (RAG for AutoScout)</h3><p>Retrieval over the editor&#x27;s past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.</p><ul class="tags"><li>Python</li><li>LangChain</li><li>LangGraph</li><li>LangSmith</li></ul><span class="more">Read the case study →</span></a>
-<a class="card" href="../work/builder-kit/"><div class="meta">Deployed, used from Claude Code</div><h3>Builder Kit</h3><p>Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p><ul class="tags"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>R2</li></ul><span class="more">Read the case study →</span></a>
+<a class="project" href="../work/tidy-ds-toolbox/">
+<div class="cover tools">
+<h2>Tidy DS Toolbox<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h2>
+<img class="line-art" src="../assets/tools.webp" alt="" width="960" height="640">
 </div>
+<p>I built <strong>12 Figma tools</strong> that designers at Kido used every day to document components, tag spacing and audit files. I also built a release notes plugin for Palo Alto Networks.</p>
+<span class="read">Read case study <svg class="arrow-icon right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+</a></div>
+<a class="row" href="../work/editorial-memory/">
+<h2>Editorial memory</h2>
+<p>Retrieval over the editor&#x27;s past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.</p><svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+</a>
+<a class="row" href="../work/builder-kit/">
+<h2>Builder Kit</h2>
+<p>Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p><svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+</a>
 <div class="sub-section">
 <div class="section-head"><h2>Smaller projects</h2></div>
 <div class="mini-grid">

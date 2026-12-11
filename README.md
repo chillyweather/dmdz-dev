@@ -4,7 +4,7 @@ Portfolio site and the record it is built from.
 
 - `portfolio.json`: the single source of truth. Headline, target roles, projects with numbers and proof links, skills.
 - `brag/entries/`: one win per file.
-- `site-src/`: `build.py` and `style.css`. No dependencies.
+- `site-src/`: the Python builder, stylesheet, favicon and local assets. No dependencies.
 - `docs/`: the built site. GitHub Pages serves this folder at https://dmdz.dev.
 
 ## Update the site

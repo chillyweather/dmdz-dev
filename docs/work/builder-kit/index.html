@@ -4,31 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builder Kit | Dmitri Dmitriev</title>
-<meta name="description" content="Builder Kit: a remote MCP server on Cloudflare Workers with OAuth, per-user isolation and CI/CD.">
+<meta name="description" content="Builder Kit with OAuth, per-user isolation and CI/CD.">
+<link rel="canonical" href="https://dmdz.dev/work/builder-kit/">
+<meta property="og:url" content="https://dmdz.dev/work/builder-kit/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dmdz.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitri Dmitriev, product engineer building AI agents and internal tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Builder Kit | Dmitri Dmitriev">
-<meta property="og:description" content="Builder Kit: a remote MCP server on Cloudflare Workers with OAuth, per-user isolation and CI/CD.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:description" content="Builder Kit with OAuth, per-user isolation and CI/CD.">
+<link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
-<a class="wordmark" href="../../">Dmitri Dmitriev</a>
-<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing</a><a href="../../hire/" class="nav-cta">Hire me</a></nav>
+<a class="wordmark" href="../../"><img src="../../favicon.svg" alt="" width="40" height="34">Dmitri Dmitriev</a>
+<nav aria-label="Main"><a href="../../work/" aria-current="page">Work</a><a href="../../how-i-build/">How I build</a><a href="https://blog.dmdz.dev/">Writing<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../hire/" class="nav-cta">Hire me<svg class="arrow-icon up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
 </div></header>
-<main>
+<main id="content">
 <div class="wrap"><div class="page-shell">
-<div class="page-head">
+<div class="page-head case-head">
+<div>
 <a class="crumb" href="../">← All work</a>
 <p class="eyebrow">Learning project · Nov 2026 · Deployed, used from Claude Code</p>
-<h1>Builder Kit: a remote MCP server on Cloudflare Workers</h1>
+<h1>Builder Kit</h1>
 <p class="lede">Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p>
 <div class="meta-row"><a href="https://github.com/chillyweather/cloudflare-preparation">Code ↗</a></div>
 </div>
 
+</div>
+
 <div class="case-layout">
+<details class="aside-box contents" open><summary>On this page</summary><ul class="toc"><li><a href="#what">What it is</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#production">Before production</a></li></ul></details>
 <article class="case-main prose">
 
 <h2 id="what">What it is</h2>
@@ -47,13 +58,12 @@ I built it in two days to learn the Cloudflare platform properly, and I use it f
 </article>
 <aside class="case-aside">
 <div class="aside-box">
-<h3>Project details</h3>
+<h2>Project details</h2>
 <dl class="aside-kv">
 <dt>My role</dt><dd>Learning project, sole author</dd><dt>Status</dt><dd>Deployed, used from Claude Code</dd>
 <dt>Stack</dt><dd><ul class="tags"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>R2</li><li>KV</li><li>Zod</li><li>GitHub Actions</li></ul></dd>
 </dl>
 </div>
-<div class="aside-box"><h3>On this page</h3><ul class="toc"><li><a href="#what">What it is</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#production">Before production</a></li></ul></div>
 </aside>
 </div>
 <nav class="case-nav" aria-label="Case study navigation">
