@@ -20,6 +20,17 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- Convert the monochrome paper to transparency, retaining the original ink contrast. -->
+    <feColorMatrix values="0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           -.223 -.751 -.076 1.025 0"/>
+  </filter>
+</defs>
+</svg>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
 <a class="wordmark" href="../"><img src="../favicon.svg?v=dd" alt="" width="40" height="40">Dmitri Dmitriev</a>

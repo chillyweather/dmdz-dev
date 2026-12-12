@@ -48,6 +48,18 @@ def page(path, title, body, desc, current="", full=False):
         nav.append(f'<a href="{url}"{cur}{cls}>{label}{icon}</a>')
     if not full:
         body = f'<div class="wrap"><div class="page-shell">{body}</div></div>'
+    art_filter = """
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <filter id="ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- Convert the monochrome paper to transparency, retaining the original ink contrast. -->
+    <feColorMatrix values="0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           -.223 -.751 -.076 1.025 0"/>
+  </filter>
+</defs>
+</svg>""" if 'line-art' in body else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,7 +81,7 @@ def page(path, title, body, desc, current="", full=False):
 <link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=dd">
 <link rel="stylesheet" href="{root}style.css">
 </head>
-<body>
+<body>{art_filter}
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
 <a class="wordmark" href="{root or './'}"><img src="{root}favicon.svg?v=dd" alt="" width="40" height="40">{e(P['name'])}</a>

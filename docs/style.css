@@ -36,7 +36,7 @@
     --accent: #ff9569;
     --ok: #60d68a;
   }
-  :root .line-art { filter: contrast(1.05) invert(1); mix-blend-mode: screen; }
+  :root .line-art { filter: url("#ink") invert(1); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -166,7 +166,7 @@ nav .arrow-icon { width: 1em; }
 .hero-result:hover b { text-decoration: underline; }
 .intro .cta { margin-top: 2rem; gap: 1.6rem; }
 .intro .btn { padding: .92rem 1.45rem; gap: 1rem; }
-.line-art { display: block; height: auto; filter: contrast(1.04); mix-blend-mode: multiply; }
+.line-art { display: block; height: auto; filter: url("#ink"); }
 .computer { width: 100%; }
 
 /* Project covers and lists */
@@ -784,8 +784,31 @@ footer.site span { margin-right: auto; }
   .lede { font-size: 1.12rem; }
 }
 @media (max-width: 600px) {
-  .selection { grid-template-columns: 1fr; gap: 2.5rem; }
-  .drawing { margin-bottom: 1rem; aspect-ratio: 1.85; }
+  /* Let the next project peek past the page gutter on phones. */
+  #work { padding-bottom: 2.5rem; }
+  .selection {
+    --gutter: 1.25rem;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(88%, 22rem);
+    gap: .875rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+  .selection .project {
+    scroll-snap-align: start;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .selection .project:focus-visible { outline-offset: -3px; }
+  .selection .drawing { margin-bottom: 1.125rem; aspect-ratio: 1.85; border-radius: 0; }
+  .selection :is(h3, p, .read) { margin-inline: 1.125rem; }
+  .selection .read { padding-block: .25rem 1.125rem; color: var(--accent); }
   .drawing img { width: 67%; }
   .drawing.tools img { width: 75%; }
   .selection h3 { font-size: 1.5rem; }
