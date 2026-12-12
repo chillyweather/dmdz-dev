@@ -119,7 +119,7 @@ FEATURED = {
 def selected_work():
     projects = {
         "autoscout": ("books",
-            "Since July 2026, <strong>44 of one editor’s 209 foreign rights requests</strong> were for books this nightly scout showed her first."),
+            "Every night, AutoScout scans <strong>40 sources in 10 languages</strong> and ranks nonfiction books for an acquisitions editor."),
         "tidy-ds-toolbox": ("tools",
             "Kido’s designers used <strong>12 tools in one Figma plugin</strong> every day to review components, write docs and run audits."),
         "tidy-guide": ("map",
@@ -225,7 +225,11 @@ home = f"""
 <a class="available" href="hire/"><span class="status-dot"></span>Available for work</a>
 <h1>I build AI agents<br>&amp; <span>internal tools<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true">
 <path d="M3 16Q137 -3 314 4Q384 7 417 13Q421 14 418 16Q248 5 87 16L5 21Q-2 20 3 16Z"/></svg></span>.</h1>
-<p>I’m Dmitri, a product engineer in Israel. I work with editors and designers to automate the repetitive parts of their day.</p>
+<p>I’m Dmitri, a product engineer in Israel. I automate routine work for editors and designers.</p>
+<a class="hero-result" href="work/autoscout/#results">
+<strong>44 <small>of</small> 209</strong>
+<span>foreign rights requests were for books one editor first saw in <b>AutoScout {arrow()}</b></span>
+</a>
 <div class="cta">
 <a class="btn primary" href="#work">View my work {arrow("down")}</a>
 <a class="social" aria-label="GitHub" href="{L['github']}">{GITHUB} GitHub</a>
@@ -555,16 +559,21 @@ blurb = ("Dmitri Dmitriev is a product engineer in Ramat Gan who builds AI agent
          "were for books it surfaced first. Before that he built internal tools and Figma plugins at Kido for clients such as Palo Alto Networks. "
          "TypeScript, Node.js, Python. Portfolio: dmdz.dev")
 hire = f"""
-<div class="page-head">
+<div class="page-head hire-head">
 <div id="contact">
 <p class="available"><span class="status-dot"></span>Available for work</p>
 <h1>Let’s work together.</h1>
-<p class="lede">I’m looking for a product engineering role in AI and automation. The fastest way to reach me is on LinkedIn. I’m happy to share my CV.</p>
+<p class="lede">I’m looking for a product engineering role in AI and automation. <span>Email me at <a href="mailto:{L['email']}">{e(L['email'])}</a>.</span></p>
 <div class="cta">
-<a class="btn primary" href="{L['linkedin']}">Message on LinkedIn {arrow("up-right")}</a>
+<a class="btn primary" href="{L['cv']}" download="Dmitri-Dmitriev-CV.pdf">Download CV <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a>
 <a class="social" aria-label="GitHub" href="{L['github']}">{GITHUB} GitHub</a>
 </div>
 </div>
+<blockquote class="recommendation">
+<p>“What sets Dima apart is how closely he works with the people who use his tools.”</p>
+<footer><strong>Ido Zaifman</strong>Co-Founder &amp; Co-CEO, Kido</footer>
+</blockquote>
 </div>
 <div class="hire-layout">
 <div>
@@ -579,7 +588,7 @@ hire = f"""
 <h2>Proof in three links</h2>
 <div class="proof-links">
 <a class="proof-link" href="../work/autoscout/">
-<div><b>AutoScout case study</b><span>A system in nightly production with a real user and measured results.</span></div>
+<div><b>AutoScout case study</b><span>44 of 209 rights requests were for books the editor first saw in AutoScout.</span></div>
 <span class="arrow">→</span>
 </a>
 <a class="proof-link" href="{auto['links']['code']}">
@@ -587,7 +596,7 @@ hire = f"""
 <span class="arrow">↗</span>
 </a>
 <a class="proof-link" href="../work/tidy-ds-toolbox/">
-<div><b>Tidy DS Toolbox</b><span>A Figma plugin Kido’s designers used daily for design system work.</span></div>
+<div><b>Tidy DS Toolbox</b><span>One Figma plugin with 12 tools that Kido’s designers used daily.</span></div>
 <span class="arrow">→</span>
 </a>
 </div>

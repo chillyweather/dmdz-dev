@@ -19,9 +19,9 @@
       "Remote"
     ],
     "languages": {
-      "Russian": "native",
-      "English": "full working proficiency",
       "Hebrew": "full working proficiency",
+      "English": "full working proficiency",
+      "Russian": "native",
       "Czech": "B1"
     },
     "links": {
@@ -29,7 +29,9 @@
       "blog": "https://blog.dmdz.dev/",
       "github": "https://github.com/chillyweather",
       "linkedin": "https://www.linkedin.com/in/dmitridmitriev/",
-      "photography": "https://the.fotoapp.co/dmdz"
+      "photography": "https://the.fotoapp.co/dmdz",
+      "email": "d.dzmitryeu@gmail.com",
+      "cv": "https://github.com/chillyweather/dmdz-dev/releases/download/cv/Dmitri-Dmitriev-CV.pdf"
     }
   },
   "projects": [

@@ -14,3 +14,9 @@ Portfolio site and the record it is built from.
 3. Commit and push. The site updates in about a minute.
 
 Raw notes go in `brag/inbox/`, which is git-ignored. Resume files stay out of this repo.
+
+### Public CV
+
+The Hire page links to the `Dmitri-Dmitriev-CV.pdf` asset on the `cv` GitHub release.
+Publish the phone-free copy there before deploying a new download link.
+Keep the application CV, editable source and original reference letters outside Git.

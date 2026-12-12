@@ -141,6 +141,29 @@ nav .arrow-icon { width: 1em; }
 .hero h1 span { position: relative; white-space: nowrap; }
 .hero h1 svg { position: absolute; width: 102%; height: .26em; left: 0; bottom: -.015em; fill: var(--orange); }
 .intro p { max-width: 31rem; text-wrap: pretty; font-size: clamp(1.1rem, 1.55vw, 1.28rem); line-height: 1.5; letter-spacing: -.016em; }
+.hero-result {
+  display: flex;
+  gap: 1.15rem;
+  align-items: center;
+  margin-top: 1.65rem;
+  max-width: 31rem;
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+.hero-result strong {
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: clamp(1.65rem, 3.2vw, 2.8rem);
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.hero-result small { font-size: .65em; font-weight: 550; letter-spacing: normal; }
+.hero-result span { border-left: 2px solid var(--orange); padding-left: 1.15rem; }
+.hero-result b { color: var(--accent); white-space: nowrap; }
+.hero-result svg { vertical-align: -.2em; width: 1.1em; height: 1.1em; }
+.hero-result:hover b { text-decoration: underline; }
 .intro .cta { margin-top: 2rem; gap: 1.6rem; }
 .intro .btn { padding: .92rem 1.45rem; gap: 1rem; }
 .line-art { display: block; height: auto; filter: contrast(1.04); mix-blend-mode: multiply; }
@@ -270,9 +293,6 @@ nav .arrow-icon { width: 1em; }
 .page-head h1 { text-wrap: balance; }
 .case-head { display: flex; gap: 4%; align-items: center; }
 .case-art { width: 30%; flex: none; }
-#contact h1 { margin-top: 1rem; }
-#contact .lede { max-width: 56ch; }
-#contact .cta { margin-top: 1.5rem; gap: 1.5rem; }
 [hidden] { display: none; }
 @media (max-width: 780px) {
   .case-art { display: none; }
@@ -552,12 +572,33 @@ blockquote footer {
 .callout-bar p { margin: 0; font-weight: 500; color: var(--ink); }
 
 /* ---------------------------------------------------------------- hire page */
-.hire-layout {
+.hire-head, .hire-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 2.5rem;
-  align-items: start;
 }
+.hire-head { align-items: center; padding-block: 1rem 3.5rem; }
+#contact h1 { margin-top: 1rem; font-size: clamp(2.4rem, 4.75vw, 4rem); }
+#contact .lede { max-width: 46ch; }
+#contact .lede span { display: block; }
+#contact .lede a { white-space: nowrap; font-weight: 600; }
+#contact .cta { margin-top: 1.6rem; gap: 1.35rem; }
+.recommendation {
+  border: 0;
+  border-left: 3px solid var(--orange);
+  border-radius: 0;
+  margin: 0;
+  background: none;
+  padding: .3rem 0 .3rem clamp(1.25rem, 2.3vw, 2rem);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.34;
+  font-weight: 550;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.recommendation footer { margin-top: 1rem; letter-spacing: normal; }
+.recommendation strong { display: block; color: var(--ink); font-size: 1rem; }
+.hire-layout { align-items: start; }
 .hire-aside {
   position: sticky;
   top: 2rem;
@@ -566,7 +607,8 @@ blockquote footer {
   gap: 1.25rem;
 }
 @media (max-width: 860px) {
-  .hire-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .hire-head, .hire-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .hire-head { padding-block: 0 2rem; }
   .hire-aside { position: static; }
 }
 
@@ -595,6 +637,8 @@ dl.kv dt {
 }
 dl.kv dd { font-size: 0.96rem; color: var(--ink); }
 @media (max-width: 540px) {
+  #contact .cta { gap: 1rem; }
+  #contact .btn { font-size: .94rem; padding-inline: 1rem; }
   dl.kv { grid-template-columns: 1fr; }
   dl.kv dt { border-bottom: none; padding-bottom: 0.15rem; }
   dl.kv dd { padding-top: 0; }
@@ -701,6 +745,8 @@ footer.site span { margin-right: auto; }
   .mast nav { gap: 1rem; font-size: .93rem; }
   .wordmark { font-size: 1.15rem; gap: .5rem; }
   .wordmark img { width: 33px; }
+  .hero-result { font-size: .93rem; gap: .8rem; margin-top: 1.25rem; }
+  .hero-result span { padding-left: .8rem; }
   .intro .cta { gap: .8rem; }
   .social { font-size: .9rem; gap: .3rem; }
   .intro .btn { font-size: .9rem; }
@@ -757,8 +803,8 @@ footer.site span { margin-right: auto; }
   .wordmark img { width: 27px; }
   .mast .nav-cta { padding-inline: .75rem; }
   .intro .cta { gap: 1.25rem; }
-  .intro .social { font-size: 0; gap: 0; }
-  .intro .social svg { height: 22px; width: 22px; }
+  .intro .social, #contact .social { font-size: 0; gap: 0; }
+  .intro .social svg, #contact .social svg { height: 22px; width: 22px; }
   .page-head h1 { font-size: 2rem; }
   .facts b { font-size: 1.21rem; }
   .mini-card-head { flex-wrap: wrap; gap: .25rem; }
