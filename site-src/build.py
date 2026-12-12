@@ -115,6 +115,32 @@ FEATURED = {
 }
 
 
+def selected_work():
+    projects = {
+        "autoscout": ("books",
+            "Since July 2026, <strong>44 of one editor’s 209 foreign rights requests</strong> were for books this nightly scout showed her first."),
+        "tidy-ds-toolbox": ("tools",
+            "Designers at Kido used these <strong>12 Figma tools</strong> every day to document components, tag spacing and audit files."),
+        "editorial-memory": ("catalog",
+            "I’m building <strong>RAG for AutoScout</strong> so an editor can look up why she accepted or rejected similar books in the past."),
+    }
+    cards = []
+    for pid, (art, summary) in projects.items():
+        project = PROJ[pid]
+        title = e(project["name"].split(" (")[0])
+        in_progress = project["status"] == "In progress"
+        status = f'<span class="project-status">{e(project["status"])}</span>' if in_progress else ""
+        action = "Read project notes" if in_progress else "Read case study"
+        cards.append(f"""
+<a class="project" href="work/{pid}/">
+<div class="drawing {art}"><img class="line-art" src="assets/{art}.webp" alt="" width="960" height="640"></div>
+<h3>{title}{status}</h3>
+<p>{summary}</p>
+<span class="read">{action} {arrow()}</span>
+</a>""")
+    return "".join(cards)
+
+
 def featured(root, heading="h3"):
     cards = []
     for pid, (art, summary) in FEATURED.items():
@@ -208,22 +234,23 @@ home = f"""
 </div>
 <section id="work">
 <div class="section-head"><h2>Selected work</h2><a href="work/">All work {arrow()}</a></div>
-{featured('')}
-{project_row("builder-kit", "")}
+<div class="selection">{selected_work()}</div>
 </section>
-<section>
+</div>
+<section class="method">
+<div class="wrap">
 <div class="section-head"><h2>How I work</h2><a href="how-i-build/">The full method {arrow()}</a></div>
 <ol class="steps">
 <li><h3>Start with the person</h3><p>I watch the work being done and ask where it hurts. The first version removes one real step.</p></li>
 <li><h3>Make it dependable</h3><p>Schema validation and evidence checks around every model call, with offline tests behind them.</p></li>
 <li><h3>Measure before shipping</h3><p>New models run in shadow mode against real decisions and go live only when the numbers hold.</p></li>
 </ol>
+</div>
 </section>
-<section class="closing">
+<section class="wrap closing">
 <div><h2>Let’s work together.</h2><p>I’m looking for a product engineering role in AI and automation.</p></div>
 <div class="cta"><a class="btn primary" href="hire/">Hiring details {arrow()}</a><a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a></div>
 </section>
-</div>
 """
 page("", "Dmitri Dmitriev, Product Engineer", home,
      "Product engineer in Israel building AI agent workflows, internal tools and integrations. Case studies with code, evals and results.", full=True)
@@ -413,7 +440,7 @@ em_main = """
 em_html = case_study(
     em,
     f"In progress · {em['dates']}",
-    "Editorial memory",
+    "Editorial Memory",
     'A RAG component for AutoScout that answers "have we seen something like this, and what did she decide?"',
     em_main,
     [
@@ -427,8 +454,8 @@ em_html = case_study(
     ],
     next_proj="builder-kit",
 )
-page("work/editorial-memory", "Editorial memory | Dmitri Dmitriev", em_html,
-     "Editorial memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.", "work/")
+page("work/editorial-memory", "Editorial Memory | Dmitri Dmitriev", em_html,
+     "Editorial Memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.", "work/")
 
 # ---------------------------------------------------------------- builder kit
 bk = PROJ["builder-kit"]

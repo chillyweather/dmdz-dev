@@ -144,7 +144,7 @@
     },
     {
       "id": "editorial-memory",
-      "name": "Editorial memory (RAG for AutoScout)",
+      "name": "Editorial Memory (RAG for AutoScout)",
       "role": "Sole author, learning track built by hand",
       "dates": "Nov 2026 - present",
       "status": "In progress",
