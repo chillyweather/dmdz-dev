@@ -65,13 +65,13 @@ def page(path, title, body, desc, current="", full=False):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <link rel="preload" href="{root}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/svg+xml" href="{root}favicon.svg">
+<link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=dd">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
-<a class="wordmark" href="{root or './'}"><img src="{root}favicon.svg" alt="" width="40" height="34">{e(P['name'])}</a>
+<a class="wordmark" href="{root or './'}"><img src="{root}favicon.svg?v=dd" alt="" width="40" height="40">{e(P['name'])}</a>
 <nav aria-label="Main">{''.join(nav)}</nav>
 </div></header>
 <main id="content">
