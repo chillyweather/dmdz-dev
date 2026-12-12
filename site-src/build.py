@@ -459,7 +459,7 @@ em_main = """
 <h2 id="approach">Approach</h2>
 <ul>
 <li><b>Benchmark first.</b> A frozen set of questions with known relevant records, scored with recall@5 and MRR, exists before any retrieval is tuned.</li>
-<li><b>Written by hand.</b> I type the core code myself with LangChain, LangGraph and LangSmith, so I can defend every line of it.</li>
+<li><b>Written by hand.</b> I type the core code myself with LangChain, so I can defend every line of it. LangSmith evaluation and LangGraph orchestration are next.</li>
 <li><b>Private data stays private.</b> The editor's notes never go into the public repository. Public examples are invented.</li>
 </ul>
 <h2 id="status">Status</h2>
@@ -483,7 +483,7 @@ em_html = case_study(
     next_proj="builder-kit",
 )
 page("work/editorial-memory", "Editorial Memory | Dmitri Dmitriev", em_html,
-     "Editorial Memory: a benchmark-first RAG build for AutoScout with LangChain, LangGraph and LangSmith.", "work/")
+     "Editorial Memory: a benchmark-first RAG build for AutoScout with LangChain.", "work/")
 
 # ---------------------------------------------------------------- builder kit
 bk = PROJ["builder-kit"]

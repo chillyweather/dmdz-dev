@@ -143,12 +143,11 @@
       "dates": "Nov 2026 - present",
       "status": "In progress",
       "depth": 3,
-      "one_line": "Retrieval over the editor's past book decisions, built benchmark-first with LangChain, LangGraph and LangSmith.",
+      "one_line": "Retrieval over the editor's past book decisions, built benchmark-first with LangChain.",
       "results": [],
       "stack": [
         "Python",
         "LangChain",
-        "LangGraph",
         "LangSmith"
       ],
       "links": {
