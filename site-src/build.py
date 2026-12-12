@@ -118,7 +118,7 @@ def links_row(p):
              "scoring_post": "Scoring write-up", "article": "Article", "video": "Video"}
     out = [f'<a href="{u}">{names[k]} ↗</a>' for k, u in p.get("links", {}).items() if u and k in names]
     if p["id"] == "autoscout":
-        out[:0] = ['<a href="#demo">Watch demo · 1:15</a>', '<a href="../../assets/autoscout/">Try the review →</a>']
+        out[:0] = ['<a href="#demo">Watch demo · 1:15</a>', '<a href="../../assets/autoscout/">Open the review →</a>']
     return '<div class="meta-row">' + "".join(out) + "</div>" if out else ""
 
 
@@ -323,8 +323,9 @@ autoscout_main = f"""
 <source src="../../assets/autoscout/review.mp4" type="video/mp4">
 <a href="../../assets/autoscout/review.mp4">Download the walkthrough</a>
 </video>
-<p id="demo-summary">On December 12, AutoScout found 18 new books in 55 minutes. The video starts with excerpts from that run, then shows a recreated review with five real books and their editorial fit scores. The decisions are examples.</p>
-<p>With one source, <em>My Stroke of Insight</em> scored 3.92 out of 4 for editorial fit. <em>A World Appears</em> scored 3.72 with three sources. <a href="../../assets/autoscout/">Try the interactive review →</a></p>
+<p id="demo-summary">On December 12, AutoScout found 18 new books in 55 minutes. The video follows the server run into the editor’s weekly review. I translated the review into English and kept five books, leaving out private records and decisions.</p>
+<p>The fit score measures how closely a book matches the publisher’s preferences. <em>My Stroke of Insight</em> scored 3.9 out of 4 with one signal. <em>A World Appears</em> had three signals and scored 3.7.</p>
+<p><a href="../../assets/autoscout/">Explore the five-book review →</a></p>
 
 <h2 id="problem">The problem</h2>
 <p>Irina's search for books was neither systematic nor regular. Most of it was whatever arrived in her inbox.

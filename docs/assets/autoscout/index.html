@@ -1,84 +1,433 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>AutoScout · Sample review</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#172e2b;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#f4f5f0}
-button,summary{cursor:pointer;color:inherit;font:inherit}button{background:none;border:none;padding:0}button:hover,summary:hover{color:#007860}button:focus-visible,summary:focus-visible{outline:3px solid #cf8129;outline-offset:-3px}
-main{max-width:1260px;margin:auto;padding:0 4% 32px}header,.line,.actions,summary,.brand{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #ced6ce}
-.brand{font:bold 29px Georgia;letter-spacing:-1px}.brand svg{width:33px}small,.meta,#reset{font-size:14px;color:#536962}#reset{text-decoration:underline;text-underline-offset:4px}
-h1,h2{font:normal clamp(32px,3.2vw,46px)/1.1 Georgia;letter-spacing:-.04em;margin:0}h1{font-size:36px}.intro{margin:26px 0 20px;align-items:end}
-.grid{display:grid;grid-template-columns:36% 1fr;gap:20px;align-items:start}
-nav,article{background:white;border:1px solid #d6ded7;border-radius:14px;overflow:hidden}nav button{width:100%;display:flex;text-align:left;align-items:center;gap:14px;padding:17px 16px;border-top:1px solid #e4e9e4}nav button:first-child{border:0}nav button:hover{background:#f6f9f7}nav button[aria-pressed=true]{background:#e3efe8;box-shadow:inset 4px 0 #126351}
-.rank,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#506962}nav strong{display:block;font: bold 20px/1.25 Georgia;margin-bottom:4px}nav small{display:block}
-.cover{width:44px;flex:none;box-shadow:1px 2px 4px #18373529;border-radius:1px 4px 4px 1px}
-article{padding:clamp(20px,2.4vw,34px)}.hero{display:flex;align-items:center;gap:24px}.hero .cover{width:94px}.label{color:#126351}h2{margin:7px 0 9px}
-p{margin:20px 0;font:19px/1.5 Georgia}.flag{color:#804608;background:#fff0d4;padding:3px 8px;border-radius:5px;font-size:13px;display:inline-block;margin-top:6px}
-details{border-bottom:1px solid #dee6df}summary{list-style:none;padding:11px 0;color:#116150;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font-size:20px}details[open] summary:after{content:'−'}summary span{font-size:14px;font-weight:400;color:#536962}
-blockquote{margin:0 0 14px;padding:12px 16px;background:#f4f6f1;border-left:3px solid #629586;font:17px/1.45 Georgia}blockquote small{display:block;margin-top:6px;font:13px Arial}
-.actions{margin-top:12px;gap:8px;flex-wrap:wrap}.actions button{padding:10px 17px;border-radius:8px;border:1px solid #bdcec6;font-weight:600}.actions button:hover{background:#edf6f1}.actions button[aria-pressed=true]{background:#125e50;color:white;border-color:#125e50}
-.decision{margin-top:24px}#status{margin-top:12px;color:#116150;font-weight:600;font-size:14px}#status:empty{display:none}footer{margin-top:16px}
-@media(max-width:950px){.grid{grid-template-columns:1fr}nav{display:flex;overflow:auto;scroll-snap-type:x mandatory}nav button{min-width:240px;scroll-snap-align:start;border:0;padding:12px;gap:8px}nav strong{font-size:17px}.intro{flex-wrap:wrap;gap:6px;margin:18px 0}.hero{gap:16px}.hero .cover{width:72px}summary{flex-wrap:wrap;gap:4px 10px}summary span{order:3;width:100%}header{flex-wrap:wrap;gap:8px}.brand{font-size:23px}.brand svg{width:25px}header small{order:3;width:100%}h1{font-size:30px}.actions button{padding:9px 12px}}
-@media(min-width:951px){header{padding:13px 0}.intro{margin:16px 0}article{padding:22px 26px}.hero .cover{width:74px}p{margin:14px 0;font-size:18px}summary{padding:7px 0}.decision{margin-top:16px}nav button{padding:15px 14px}blockquote{margin-bottom:6px;padding:8px 12px}}
-@media(min-width:951px) and (max-height:780px){header{padding:8px 0}.intro{margin:10px 0}h1{font-size:30px}.hero .cover{width:56px}h2{font-size:34px}article{padding:16px 22px}summary{padding:5px 0}p{font-size:17px;margin:10px 0}nav button{padding:12px}.actions{margin-top:6px}}
-.score{margin-left:auto;flex:none;font-size:23px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#115e4e;width:60px;text-align:right;background:linear-gradient(#cddcd4,#cddcd4) bottom/100% 5px no-repeat}.score span{display:block;background:#15765f;border-radius:4px;height:5px;margin-top:3px}
-@media(max-width:950px){nav button{min-width:min(330px,90vw)}.score{font-size:20px;width:48px}}
-</style></head><body><main>
-<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#126351" stroke-width="3"><path d="M3 6Q12 5 18 11Q24 5 33 6V27Q24 26 18 31Q12 26 3 27ZM18 11V31"/></svg>AutoScout</div><small>Real books · Real fit scores · Sample decisions</small><button id="reset">Reset demo</button></header>
-<div class="line intro"><h1>Editorial fit · 0–4</h1><div class="meta" id="count"></div></div>
-<div class="grid"><nav aria-label="Ranked books"></nav><article aria-label="Book review"></article></div>
-<footer class="meta">Higher scores indicate a closer fit with the publisher’s preferences. Decisions stay in this browser. Source links open in a new tab.</footer>
-</main>
-<script>
-const audible=(slug)=>'https://www.audible.com/pd/'+slug
-const chart='Science & engineering chart'
-const books=[
-['A World Appears','Michael Pollan','English','Consciousness','#133c43','#f8c35a','How does a brain give rise to a point of view? Michael Pollan takes that question to scientists and philosophers, then looks at his own experience of consciousness.',
-[['Kirkus Reviews','Nonfiction review','Pollan explores how perception shapes our experience of the world and asks whether other living things are conscious.','https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/'],['Goodreads','Readers’ choice list','AutoScout picked up this title on the Goodreads nonfiction list.','https://www.goodreads.com/book/show/241471051-a-world-appears'],['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('A-World-Appears-Audiobook/B0FQT9VX7K')]]],
-['My Stroke of Insight','Jill Bolte Taylor','English','Neuroscience','#ac4129','#ffd7a1','When a stroke disrupted her ability to speak and read, neuroanatomist Jill Bolte Taylor recognized what was happening inside her brain. She describes the experience and her long recovery.',
-[['Audible',chart,'AutoScout found the audiobook on the science and engineering chart.',audible('My-Stroke-of-Insight-Audiobook/B002UZKLFW')]], 'Мой инсульт был мне наукой · Джилл Болти Тейлор · Москва, Астрель / Corpus, 2012.'],
-['Braiding Sweetgrass','Robin Wall Kimmerer','English','Botany','#315038','#d7e775','Botanist Robin Wall Kimmerer draws on Indigenous knowledge and plant science to explore what people owe the living world.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('Braiding-Sweetgrass-Audiobook/B01H478VR0')],['Independent presses','Nonfiction Top 40','The book appeared on the independent press nonfiction list.','https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv']]],
-['The Gales of November','John U. Bacon','English','Maritime history','#43335a','#fab6aa','John U. Bacon reconstructs the final voyage of the Edmund Fitzgerald and the storm that sank it on Lake Superior.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('The-Gales-of-November-Audiobook/B0FFCPCSR3')],['Independent presses','Nonfiction Top 40','The book appeared on the independent press nonfiction list.','https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv']]],
-['Sapiens','Yuval Noah Harari','English edition','History','#215781','#b2e1db','Yuval Noah Harari traces how humans came to cooperate in large groups, from early hunting societies to modern states.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('Sapiens-Audiobook/B0741G911Q')],['Amazon Germany','Nonfiction chart','AutoScout also found the German edition.','https://www.amazon.de/dp/3328111247']]]
-]
-const fit={'My Stroke of Insight':3.92,'Sapiens':3.87,'A World Appears':3.72,'Braiding Sweetgrass':3.46,'The Gales of November':2.24}
-books.sort((a,b)=>fit[b[0]]-fit[a[0]])
-const nav=document.querySelector('nav'),article=document.querySelector('article'),key='autoscout-fit-v1',choices=['Shortlist','Already known','Reject']
-let current=0,saved={}
-try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
-function cover(i){
-const [, , , ,bg,fg]=books[i]
-return `<svg aria-hidden="true" class="cover" viewBox="0 0 90 126" style="background:${bg}" fill="${fg}">
-${Array.from({length:13},(_,j)=>[
-`<path d="M${j*8} 126L${20+j*4} 45L${j*8} 0" stroke="${fg}" fill="none"/>`,
-`<path d="M${j*8} 0Q${j*8-65} 43 ${j*8} 63T${j*8} 126" fill="none" stroke="${fg}" stroke-width="3"/>`,
-`<circle cx="${14+j%3*31}" cy="${15+Math.floor(j/3)*32}" r="13"/>`,
-`<rect x="8" y="${j*10}" width="${75-Math.abs(j-6)*10}" height="7"/>`,
-`<circle cx="45" cy="112" r="${j*10}" fill="none" stroke="${fg}" stroke-width="4"/>`][i]).join('')}
-${i===0?'<circle cx="45" cy="45" r="17"/>':''}<path stroke="#0003" stroke-width="4" d="M3 0V126"/></svg>`
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoScout weekly review</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23164e4a%22%2F%3E%3Cpath%20d%3D%22M5%208c4-1%207%200%2011%202%204-2%207-3%2011-2v17c-4-1-7%200-11%202-4-2-7-3-11-2Z%22%20fill%3D%22%23fff4d6%22%2F%3E%3Cpath%20d%3D%22M16%2010v17%22%20stroke%3D%22%23164e4a%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<style>:root {
+  color-scheme: light;
+  --ink: #1a2326; --ink-2: #47545a; --ink-3: #62707a;
+  --page: #edf1f0; --surface: #fff; --soft: #f5f8f7;
+  --line: #d6dedb; --line-2: #e7ecea;
+  --teal: #164e4a; --teal-2: #0f6b63; --teal-tint: #e2efec;
+
+  --serif: Charter, "Sitka Text", Cambria, Georgia, "PT Serif", "Noto Serif", serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bar: 3rem;
 }
-function update(){
-document.querySelector('#count').textContent='5 selected books · 12 Dec 2026 · '+books.filter((_,i)=>saved[i]).length+' of 5 reviewed'
-nav.innerHTML=books.map(([title,author,,,,,,signals,edition],i)=>`<button aria-pressed="${i===current}">${cover(i)}<span><strong>${title}</strong><small>${signals.length} signal${signals.length===1?'':'s'} · ${saved[i]?'✓ '+saved[i]:author}</small>${edition?'<span class="flag">Russian edition found</span>':''}</span><span class="score" aria-label="Editorial fit ${fit[title]} out of 4">${fit[title].toFixed(2)}<span style="width:${fit[title]*25}%"></span></span></button>`).join('')
-Array.from(nav.children).forEach((b,i)=>b.onclick=()=>{current=i;render();nav.children[i].focus({preventScroll:true});nav.children[i].scrollIntoView({block:'nearest',inline:'nearest'})})
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 1.75rem 1.5rem 4rem;
+  font: 15px/1.5 var(--sans);
+  color: var(--ink); background: var(--page);
 }
-function render(){
-update()
-const [title,author,lang,topic,,,desc,signals,edition]=books[current]
-const evidence=([name,type,quote,url])=>`<details><summary>${name}<span>${type}</span></summary><blockquote>${quote}<small><a href="${url}" target="_blank" rel="noopener noreferrer">Open ${edition && type==="View catalog match"?"Russian State Library record":"source"} ↗</a></small></blockquote></details>`
-article.innerHTML=`<div class="hero">${cover(current)}<div><div class="label">Fit ${fit[title].toFixed(2)} of 4 &nbsp; / &nbsp; ${topic}</div><h2>${title}</h2><div class="meta">${author} · ${lang}</div></div></div>
-<p>${desc}</p>${edition?evidence(['<b class="flag">Russian edition found</b>','View catalog match',edition,'https://search.rsl.ru/ru/record/01005479766']):''}
-<div class="label" style="margin-top:16px">Independent signals (${signals.length})</div>${signals.map(evidence).join('')}
-<div class="label decision">Editorial decision</div><div class="actions">${choices.map(c=>`<button aria-pressed="${saved[current]===c}">${c}</button>`).join('')}</div><div id="status" role="status"></div>`
-article.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-saved[current]=b.textContent
-let message='Saved locally'
-try{localStorage.setItem(key,JSON.stringify(saved))}catch{message='Saved for this session'}
-update()
-article.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
-document.querySelector('#status').textContent='✓ '+message+' · '+title+' · '+saved[current]
-})
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1 { font: 600 1.7rem/1.2 var(--serif); margin: 0 0 .9rem; }
+a { color: var(--teal-2); }
+:focus-visible { outline: 2px solid var(--teal-2); outline-offset: 2px; }
+.banner {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 1rem 1.25rem; margin: 0 0 1.25rem;
 }
-document.querySelector('#reset').onclick=()=>{saved={};current=0;try{localStorage.removeItem(key)}catch{}nav.scrollLeft=0;render()}
-render()
-</script></body></html>
+.banner .run-date { color: var(--ink-2); font-size: .875rem; }
+.banner .week { font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin-top: .15rem; }
+
+.banner .alerts {
+  margin-top: .85rem; background: #fff8e6; border: 1px solid #f1dca4;
+  border-left: 4px solid #d99b16; border-radius: 6px;
+  color: #5c4206; font-size: .9rem; line-height: 1.45;
+}
+.banner .reuse, .banner .sources, .banner .incomplete { margin: 0; }
+.banner .reuse { padding: .55rem .8rem; }
+.banner .reuse:has(> .alert) { padding: 0; }
+.banner .alerts > * + *, .banner .sources > .alert + .alert { border-top: 1px solid #f1dca4; }
+.banner .alert {
+  display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .35rem;
+  padding: .55rem .8rem;
+}
+.banner .alert .ico { color: #8a5800; }
+.banner .more-alerts > summary { cursor: pointer; padding: .55rem .8rem; font-weight: 600; }
+.banner .more-alerts[open] > summary { border-bottom: 1px solid #f1dca4; }
+.banner .more-alerts > * + * { border-top: 1px solid #f1dca4; }
+.banner .more-alerts > summary + * { border-top: 0; }
+
+.banner .totals { margin-top: .85rem; padding-top: .7rem; border-top: 1px solid var(--line-2); }
+.banner .totals > summary { cursor: pointer; color: var(--teal-2); font-size: .9rem; font-weight: 600; }
+.banner .totals-lines {
+  color: var(--ink-2); font-size: .875rem; line-height: 1.5; max-width: 80ch;
+  margin-top: .6rem; display: grid; gap: .5rem;
+}
+
+.tabbar {
+  position: sticky; top: 0; z-index: 3; min-height: var(--bar);
+  display: flex; align-items: stretch; gap: 1rem;
+  margin: 0 0 1.5rem; background: var(--page); border-bottom: 1px solid var(--line);
+}
+.tabs { display: flex; align-items: stretch; gap: .25rem; min-width: 0; overflow-x: auto; }
+.tab {
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  padding: 0 .9rem; color: var(--ink-2); text-decoration: none; font-size: .95rem;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab:hover { color: var(--ink); }
+.tab .n { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.tab.on { color: var(--teal); font-weight: 650; border-bottom-color: var(--teal); }
+.tab.on .n { color: var(--teal); }
+.tab-panel { margin: 0 0 3rem; scroll-margin-top: calc(var(--bar) + 1rem); }
+.tab-title { font: 600 1.35rem/1.25 var(--serif); margin: 0 0 .5rem; }
+.tab-title .count { color: var(--ink-3); font: 500 .95rem var(--sans); }
+.tab-note { margin: 0 0 1.25rem; max-width: 76ch; color: var(--ink-2); font-size: .92rem; }
+.js .tabbar ~ .tab-panel:not(.on) { display: none; }
+.js .tabbar ~ .tab-panel > .tab-title { display: none; }
+
+.tab--filter, .count--undecided { display: none; }
+.js .tab--filter { display: inline-flex; }
+.tab-panel[data-filter="undecided"] .cand[data-decided="yes"],
+.tab-panel[data-filter="undecided"] .group[data-n-undecided="0"],
+.tab-panel[data-filter="undecided"] .group h2 .count:not(.count--undecided) { display: none; }
+.tab-panel[data-filter="undecided"] .count--undecided { display: inline; }
+.group { margin: 0 0 2rem; }
+.group h2 {
+  font-size: 1.05rem; font-weight: 650; margin: 0 0 .6rem; display: flex; align-items: baseline; gap: .5rem;
+  padding-left: .7rem; border-left: 4px solid #9aa1a9;
+}
+.group h2 .count { color: var(--ink-3); font-weight: 500; font-size: .9rem; }
+.group-note { margin: 0 0 .6rem; padding-left: .95rem; max-width: 76ch; color: var(--ink-2); font-size: .9rem; }
+.group h2 { flex-wrap: wrap; }
+
+.group h2 .latest {
+  font-size: .78rem; font-weight: 600; padding: .1rem .5rem;
+  border-radius: 999px; background: var(--teal); color: #fff;
+}
+.group[data-group="archive"] h2 { border-left-color: #8a5a00; }
+.group + .group { margin-top: 2.5rem; }
+.table { border: 1px solid var(--line); border-radius: 8px; overflow: clip; background: var(--surface); }
+.thead, .cand > summary {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(160px, 3fr) minmax(110px, 2fr) 5.5rem 4.5rem minmax(8rem, 11.5rem) 6.5rem 8rem;
+  align-items: start; gap: .75rem;
+  padding: .6rem .9rem;
+}
+.thead {
+  font-size: .8rem; font-weight: 600; padding-top: .45rem; padding-bottom: .45rem;
+  color: var(--ink-3); background: var(--soft); border-bottom: 1px solid var(--line-2);
+  align-items: center;
+
+  position: sticky; top: 0; z-index: 1;
+}
+.tabbar ~ .tab-panel .thead { top: var(--bar); }
+.thead .sortable {
+  cursor: pointer; user-select: none; display: inline-flex; align-items: baseline; gap: .15rem;
+}
+.thead .sortable:hover { color: var(--ink); }
+.thead .sortable.active { color: var(--ink); }
+.thead .ind { font-size: .9em; width: .6em; }
+.cand { border-bottom: 1px solid var(--line-2); }
+.cand:last-child { border-bottom: 0; }
+.cand > summary { cursor: pointer; list-style: none; position: relative; }
+.cand > summary::-webkit-details-marker { display: none; }
+.cand > summary::before {
+  content: "▸"; color: var(--ink-3); font-size: .8rem;
+  position: absolute; left: .2rem; top: .8rem;
+}
+.cand[open] > summary::before { content: "▾"; }
+.cand > summary:hover { background: var(--soft); }
+.cand[open] > summary { background: var(--teal-tint); }
+.cand .title { font: 400 1.06rem/1.35 var(--serif); overflow-wrap: anywhere; }
+.cand[open] .title { font-weight: 700; }
+.title-cell {
+  min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
+}
+.title-cell .title { width: 100%; min-width: 0; }
+.title-cell .sub { color: var(--ink-3); font-size: .82rem; line-height: 1.35; overflow-wrap: anywhere; }
+
+.title-cell .upd {
+  display: inline-block; padding: .05rem .5rem; border-radius: 999px; white-space: nowrap;
+  font-size: .78rem; font-weight: 600; color: #1e4f9c; background: #e8f0fd;
+}
+
+.title-cell .ru-ed {
+  display: inline-block; padding: .05rem .5rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; overflow-wrap: anywhere;
+}
+.title-cell .ru-ed--confirmed { color: #8a4b0f; background: #fdf0dd; border: 1px solid #e5b84b; }
+.title-cell .ru-ed--unconfirmed { color: #4b5563; background: #eceef1; border: 1px dashed #9ca3af; }
+
+.title-cell .alp-req {
+  display: inline-block; padding: .05rem .5rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; overflow-wrap: anywhere;
+  color: #8a4b0f; background: #fdf0dd; border: 1px solid #e5b84b;
+}
+.title-cell .alp-req--12 { color: #166534; background: #dcfce7; border-color: #86efac; }
+.cand .author { color: var(--ink-2); font-size: .92rem; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.cand .num { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.cand .c-added { font-size: .875rem; }
+.cand .cid { font-family: ui-monospace, monospace; user-select: all; }
+.ellip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title-evidence { display: inline-block; padding: .12rem .45rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.title-evidence--published { color: #155e75; background: #e0f2fe; border: 1px solid #7dd3fc; }
+.title-evidence--rendering { color: #6b4a00; background: #fff4d6; border: 1px solid #e5b84b; }
+.title-evidence--original { color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; }
+.title-evidence--unverified { color: #7f1d1d; background: #fef2f2; border: 1px solid #fecaca; }
+.badge {
+  display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 700; white-space: nowrap;
+  justify-self: start;
+}
+.badge--prio-A { background: #e3f4e9; color: #146c3f; }
+.badge--prio-B { background: #e8f0fd; color: #1e4f9c; }
+.badge--prio-C { background: #fdf0dd; color: #8a4b0f; }
+.badge--prio-D { background: #eceef1; color: #4b5563; }
+.pill { font-size: .875rem; color: var(--ink-2); }
+.source-cell { min-width: 0; display: inline-flex; align-items: baseline; gap: .35rem; font-size: .9rem; line-height: 1.35; }
+.source-cell .source-flag { flex: 0 0 auto; font-size: 1rem; line-height: 1; }
+.source-cell a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.source-cell a:hover { text-decoration: underline; }
+
+.source-cell--trial, .source-cell--trial a { color: #6d28d9; }
+.tag {
+  display: inline-block; font-size: .8rem; font-weight: 600;
+  padding: .05rem .5rem; border-radius: 6px;
+  justify-self: start;
+}
+
+.cand--decision-1 { background: #f2fbf5; }
+.cand--decision-1 .tag { background: #e3f4e9; color: #146c3f; }
+.cand--decision-2 .tag { background: #fdf0dd; color: #8a4b0f; }
+.cand--decision-4 { opacity: .8; }
+.cand--decision-4 .tag { background: #eceef1; color: #3d434a; }
+.cand--decision-5 .tag { background: #e8f0fd; color: #1e4f9c; }
+.cand--decision-3 { opacity: .6; }
+.cand--decision-3 .title { text-decoration: line-through; }
+.cand--decision-3 .tag { background: #fdecea; color: #9b1c13; }
+.detail { padding: .5rem 1.4rem 1.2rem 3.4rem; background: var(--soft); border-top: 1px solid var(--line-2); }
+.detail dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .45rem 1rem; margin: .5rem 0; }
+.detail dt { color: var(--ink-3); font-size: .85rem; padding-top: .12rem; }
+.detail dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.detail dd { max-width: 76ch; }
+
+.detail dl > dd:first-of-type:has(> .note) { font: 400 1.04rem/1.6 var(--serif); max-width: 70ch; padding-bottom: .35rem; }
+.detail dl > dt:first-of-type:has(+ dd > .note) { padding-top: .3rem; }
+.detail .note { white-space: pre-wrap; }
+.detail a { color: var(--teal-2); overflow-wrap: anywhere; }
+.detail a.shop { display: inline-block; padding: .15rem .6rem; border-radius: 6px; font-size: .875rem; text-decoration: none; }
+.detail a.shop--isbn { color: #fff; background: var(--teal); border: 1px solid var(--teal); font-weight: 600; }
+.detail a.shop--isbn:hover { background: #0f3b38; }
+.detail a.shop--search { color: var(--ink-2); background: transparent; border: 1px dashed #9aa3ad; }
+.detail a.shop--search:hover { color: var(--teal-2); border-color: var(--teal-2); }
+.detail a.shop + a.shop { margin-left: .4rem; }
+.shop__isbn { font-variant-numeric: tabular-nums; }
+.shop__hint { margin-left: .5rem; color: var(--ink-3); font-size: .8rem; }
+.feedback { margin-top: .8rem; }
+.feedback code {
+  display: block; background: #1c2024; color: #e8eaed; border-radius: 6px;
+  padding: .55rem .7rem; font-size: .8rem; overflow-x: auto; white-space: pre;
+}
+footer { color: var(--ink-2); font-size: .85rem; margin-top: 2.5rem; }
+
+@media (max-width: 1000px) {
+  body { padding: 1rem .6rem 3rem; }
+
+  .tabbar { display: contents; }
+  .tabs {
+    position: sticky; top: 0; z-index: 3; min-height: var(--bar); margin: 0 -.6rem .7rem; padding: 0 .6rem;
+    background: var(--page); border-bottom: 1px solid var(--line);
+  }
+  .tab { padding: 0 .7rem; }
+  .thead, .tabbar ~ .tab-panel .thead { position: static; }
+  .banner .alerts { font-size: .85rem; line-height: 1.4; }
+  .banner .totals-lines { font-size: .8rem; line-height: 1.45; gap: .4rem; }
+  h1 { font-size: 1.4rem; }
+  .banner { padding: .75rem .75rem; margin-bottom: 1rem; }
+  .banner .week { font-size: 1rem; }
+  .banner .alert { padding: .45rem .55rem; gap: .25rem; }
+  .thead {
+    display: flex; flex-wrap: wrap; gap: .2rem .9rem; padding: .5rem .75rem;
+    font-size: .8rem; color: var(--ink-2);
+  }
+  .thead .sortable { padding: .1rem 0; text-decoration: underline dotted #9aa1a9; text-underline-offset: 3px; }
+
+  .thead .plain { display: none; }
+  .cand .c-added { font-size: .8rem; }
+  .cand > summary > .pill:last-child { display: none; }
+  .cand > summary {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
+    padding: .7rem .75rem .7rem 1.4rem;
+  }
+  .cand > summary::before { left: .45rem; top: .85rem; }
+  .cand .c-num { flex: 0 0 auto; min-width: 1.6rem; align-self: flex-start; }
+  .cand .title-cell { flex: 1 1 calc(100% - 2.6rem); }
+  .cand .c-author { flex: 1 1 100%; padding-left: 2.2rem; }
+  .cand .badge { margin-left: 2.2rem; }
+  .cand .source-cell { flex: 1 1 100%; order: 1; padding-left: 2.2rem; }
+  .cand .source-cell a { white-space: normal; overflow-wrap: anywhere; }
+  .cand .badge, .cand .c-sig, .cand .c-added, .cand > summary > .tag { order: 2; }
+
+  .cand .c-sig::before { content: "Signals: "; color: var(--ink-3); }
+  .cand .c-added::before { content: "Added: "; }
+  .detail { padding: .4rem .9rem 1rem 1.4rem; }
+  .detail dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+  .detail dt { font-size: .78rem; font-weight: 600; color: var(--ink-3); margin-top: .85rem; padding-top: 0; }
+  .detail dd { margin-top: .15rem; line-height: 1.5; }
+}
+.thead, .cand > summary {
+  grid-template-columns: 2.5rem minmax(130px, 3fr) minmax(90px, 2fr) 5.5rem 3.5rem 4.5rem minmax(6.5rem, 11.5rem) 6.5rem 8rem;
+}
+.banner .order-note { color: var(--ink-2); font-size: .9rem; margin-top: .35rem; }
+@media (max-width: 1000px) {
+  .cand .c-fit { order: 2; }
+  .cand .c-fit::before { content: "Fit: "; color: var(--ink-3); }
+}
+.group[data-group="flat"] { display: none; }
+.tab-panel[data-flat] .group[data-group="flat"] { display: block; }
+.tab-panel[data-flat] .group:not([data-group="flat"]) { display: none; }</style>
+</head>
+<body>
+<div class="wrap"><h1>AutoScout weekly review</h1><div class="banner"><div class='run-date' data-run-date='2026-12-12'>December 12, 2026</div><div class="week">Full run · 18 new, 13 updated, 54 unchanged, 17 hidden by rules.</div><div class="order-note">English sample · Five books from the production review. Editorial fit runs from 0 to 4, with higher scores indicating a closer match. Private records and decisions are omitted.</div><details class="totals"><summary>Review summary</summary><div class="totals-lines"><div class="totals-line">Five selected books. The editor sends decisions in chat. This page is read-only.</div></div></details></div><nav class="tabbar" aria-label="Review sections"><div class="tabs"><a class="tab" href="#tab-all" data-tab="all">All books <span class="n">5</span></a><a class="tab tab--filter" href="#tab-undecided" data-tab="undecided">Undecided <span class="n">5</span></a><a class="tab" href="#tab-updated" data-tab="updated">Updated <span class="n">4</span></a></div></nav><section class="tab-panel" id="tab-all" data-tab="all"><h2 class="tab-title">All books <span class="count">(5)</span></h2><section class="group" data-group="flat"><h2>Awaiting a decision <span class="count count--undecided">(5)</span></h2><p class="group-note">Sorted by fit across all dates. Scores display to one decimal place. Select a title to see its sources or a column heading to sort.</p><div class="table"><div class="thead"><span class="sortable" data-key="num" data-type="num">#<span class="ind"></span></span><span class="sortable" data-key="title" data-type="text">Title<span class="ind"></span></span><span class="sortable" data-key="author" data-type="text">Author<span class="ind"></span></span><span class="sortable" data-key="priority" data-type="num">Priority<span class="ind"></span></span><span class="sortable" data-key="fit" data-type="num">Fit<span class="ind"></span></span><span class="sortable" data-key="signal" data-type="num">Signals<span class="ind"></span></span><span class="sortable" data-key="source" data-type="text">Source<span class="ind"></span></span><span class="plain" data-key="added">Added</span><span class="sortable" data-key="editor" data-type="num">Decision<span class="ind"></span></span></div></div></section><section class="group" data-group="date" data-date="2026-12-12" data-n-undecided="1"><h2>Dec 12 2026 <span class="latest">latest run</span> <span class="count">(1)</span><span class="count count--undecided">(1)</span></h2><div class="table"><div class="thead"><span class="sortable" data-key="num" data-type="num">#<span class="ind"></span></span><span class="sortable" data-key="title" data-type="text">Title<span class="ind"></span></span><span class="sortable" data-key="author" data-type="text">Author<span class="ind"></span></span><span class="sortable" data-key="priority" data-type="num">Priority<span class="ind"></span></span><span class="sortable" data-key="fit" data-type="num">Fit<span class="ind"></span></span><span class="sortable" data-key="signal" data-type="num">Signals<span class="ind"></span></span><span class="sortable" data-key="source" data-type="text">Source<span class="ind"></span></span><span class="plain" data-key="added">Added</span><span class="sortable" data-key="editor" data-type="num">Decision<span class="ind"></span></span></div><details class="cand" data-num="3680" data-pos="" data-title="my stroke of insight" data-author="jill bolte taylor" data-priority="2" data-fit="-3.9200" data-signal="1" data-source="audible" data-added="2026-12-12" data-editor="9" data-decided="no"><summary><span class="num c-num">3680</span><span class="title-cell"><span class="title">My Stroke of Insight</span><span class="ru-ed ru-ed--confirmed">Russian edition found</span></span><span class="author c-author">Jill Bolte Taylor</span><span class="badge badge--prio-C">C</span><span class="num c-fit">3.9</span><span class="pill c-sig">1</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/My-Stroke-of-Insight-Audiobook/B002UZKLFW" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-12-12</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">On December 10, 1996, Harvard-trained neuroanatomist Jill Bolte Taylor suffered a massive stroke in the left hemisphere of her brain. She was 37. Over four hours, she watched herself lose the ability to walk, speak, read, write and recall her life. She describes moving between a sense of calm and the analytical awareness that helped her recognize the stroke and call for help. Her recovery took eight years.</span></dd><dt>Description status</dt><dd>⚠ Based on one source</dd><dt>Full title</dt><dd>My Stroke of Insight</dd><dt>Author</dt><dd>Jill Bolte Taylor</dd><dt>Russian edition</dt><dd>Мой инсульт был мне наукой · Astrel, 2012 · <a href="https://search.rsl.ru/ru/record/01005479766" target="_blank" rel="noopener noreferrer">Russian State Library</a></dd><dt>Why it appeared</dt><dd>Captured chart row 13 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>1 independent signal: audiobook ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/My-Stroke-of-Insight-Audiobook/B002UZKLFW" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/My-Stroke-of-Insight-Audiobook/B002UZKLFW" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/My-Stroke-of-Insight-Audiobook/B002UZKLFW</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div></dd></dl></div></details></div></section><section class="group" data-group="date" data-date="2026-07-17" data-n-undecided="2"><h2>Jul 17 2026 <span class="count">(2)</span><span class="count count--undecided">(2)</span></h2><div class="table"><div class="thead"><span class="sortable" data-key="num" data-type="num">#<span class="ind"></span></span><span class="sortable" data-key="title" data-type="text">Title<span class="ind"></span></span><span class="sortable" data-key="author" data-type="text">Author<span class="ind"></span></span><span class="sortable" data-key="priority" data-type="num">Priority<span class="ind"></span></span><span class="sortable" data-key="fit" data-type="num">Fit<span class="ind"></span></span><span class="sortable" data-key="signal" data-type="num">Signals<span class="ind"></span></span><span class="sortable" data-key="source" data-type="text">Source<span class="ind"></span></span><span class="plain" data-key="added">Added</span><span class="sortable" data-key="editor" data-type="num">Decision<span class="ind"></span></span></div><details class="cand" data-num="870" data-pos="" data-title="sapiens: a brief history of humankind" data-author="yuval noah harari" data-priority="1" data-fit="-3.8700" data-signal="2" data-source="audible" data-added="2026-07-17" data-editor="9" data-decided="no"><summary><span class="num c-num">870</span><span class="title-cell"><span class="title">Sapiens: A Brief History of Humankind</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">Yuval Noah Harari</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.9</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-07-17</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">Yuval Noah Harari follows Homo sapiens from our evolutionary origins through the rise of farming, money, empires, capitalism and biotechnology. Drawing on history, biology, philosophy and economics, he asks how our species came to dominate. His central claim is that shared fictions let strangers cooperate on a vast scale. He also asks whether technology could bring our species to an end.</span></dd><dt>Description status</dt><dd>⚠ Based on one source</dd><dt>Full title</dt><dd>Sapiens: A Brief History of Humankind</dd><dt>Author</dt><dd>Yuval Noah Harari</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 7 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.amazon.de/dp/3328111247" target="_blank" rel="noopener noreferrer">https://www.amazon.de/dp/3328111247</a></div><div class="link-line"><a href="https://www.amazon.de/charts/2026-12-06/mostread/nonfiction" target="_blank" rel="noopener noreferrer">https://www.amazon.de/charts/2026-12-06/mostread/nonfiction</a></div></dd></dl></div></details><details class="cand" data-num="843" data-pos="" data-title="the gales of november: the untold story of the edmund fitzgerald" data-author="john u bacon" data-priority="1" data-fit="-2.2400" data-signal="2" data-source="audible" data-added="2026-07-17" data-editor="9" data-decided="no"><summary><span class="num c-num">843</span><span class="title-cell"><span class="title">The Gales of November: The Untold Story of the Edmund Fitzgerald</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">John U Bacon</span><span class="badge badge--prio-B">B</span><span class="num c-fit">2.2</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-07-17</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">John U. Bacon reconstructs the loss of the freighter Edmund Fitzgerald in a storm on Lake Superior and tells the stories of its 29 crew members. He examines possible causes of the disaster, the Great Lakes’ role in the US economy, daily life on board and the loss the families endured. The mystery of the wreck gives way to a story of memory and grief.</span></dd><dt>Description status</dt><dd>⚠ Based on one source</dd><dt>Full title</dt><dd>The Gales of November: The Untold Story of the Edmund Fitzgerald</dd><dt>Author</dt><dd>John U Bacon</dd><dt>Publisher / year</dt><dd>Liveright / 2026</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 10 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv</a></div><div class="link-line"><a href="https://www.indiepubs.org/top40" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/top40</a></div></dd></dl></div></details></div></section><section class="group" data-group="date" data-date="2026-06-10" data-n-undecided="2"><h2>Jun 10 2026 <span class="count">(2)</span><span class="count count--undecided">(2)</span></h2><div class="table"><div class="thead"><span class="sortable" data-key="num" data-type="num">#<span class="ind"></span></span><span class="sortable" data-key="title" data-type="text">Title<span class="ind"></span></span><span class="sortable" data-key="author" data-type="text">Author<span class="ind"></span></span><span class="sortable" data-key="priority" data-type="num">Priority<span class="ind"></span></span><span class="sortable" data-key="fit" data-type="num">Fit<span class="ind"></span></span><span class="sortable" data-key="signal" data-type="num">Signals<span class="ind"></span></span><span class="sortable" data-key="source" data-type="text">Source<span class="ind"></span></span><span class="plain" data-key="added">Added</span><span class="sortable" data-key="editor" data-type="num">Decision<span class="ind"></span></span></div><details class="cand" data-num="563" data-pos="" data-title="a world appears" data-author="michael pollan" data-priority="1" data-fit="-3.7200" data-signal="3" data-source="audible" data-added="2026-06-10" data-editor="9" data-decided="no"><summary><span class="num c-num">563</span><span class="title-cell"><span class="title">A World Appears</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">Michael Pollan</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.7</span><span class="pill c-sig">3</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-06-10</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">What does it feel like to be conscious, and who or what can have that experience? Michael Pollan explores the sense of self through neuroscience, philosophy, literature, Buddhist practice and psychedelics. He extends the question to plants and artificial intelligence, leaving room for uncertainty.</span></dd><dt>Description status</dt><dd>Verified against two sources</dd><dt>Full title</dt><dd>A World Appears</dd><dt>Author</dt><dd>Michael Pollan</dd><dt>Publisher / year</dt><dd>2026</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 15 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>3 independent signals: media/curated list, reader-interest, audiobook ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/" target="_blank" rel="noopener noreferrer">https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/</a></div><div class="link-line"><a href="https://www.kirkusreviews.com/best-of/2026/nonfiction/books/" target="_blank" rel="noopener noreferrer">https://www.kirkusreviews.com/best-of/2026/nonfiction/books/</a></div><div class="link-line"><a href="https://www.goodreads.com/book/show/241471051-a-world-appears" target="_blank" rel="noopener noreferrer">https://www.goodreads.com/book/show/241471051-a-world-appears</a></div><div class="link-line"><a href="https://www.goodreads.com/choiceawards/readers-favorite-nonfiction-books-2026" target="_blank" rel="noopener noreferrer">https://www.goodreads.com/choiceawards/readers-favorite-nonfiction-books-2026</a></div><div class="link-line"><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div></dd></dl></div></details><details class="cand" data-num="486" data-pos="" data-title="braiding sweetgrass" data-author="robin wall kimmerer" data-priority="1" data-fit="-3.4600" data-signal="2" data-source="audible" data-added="2026-06-10" data-editor="9" data-decided="no"><summary><span class="num c-num">486</span><span class="title-cell"><span class="title">Braiding Sweetgrass</span><span class="upd">⬆ updated Dec 12</span><span class="ru-ed ru-ed--confirmed">Russian edition found</span></span><span class="author c-author">Robin Wall Kimmerer</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.5</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-06-10</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">In these essays, botanist and Citizen Potawatomi Nation member Robin Wall Kimmerer brings plant science into conversation with Indigenous ways of knowing. She explores reciprocity between people and the living world, ecological responsibility and gratitude.</span></dd><dt>Description status</dt><dd>Research summary · Sources were not automatically verified</dd><dt>Full title</dt><dd>Braiding Sweetgrass</dd><dt>Author</dt><dd>Robin Wall Kimmerer</dd><dt>Russian edition</dt><dd>Голос земли · Eksmo / Bombora, 2022 · <a href="https://search.rsl.ru/ru/record/01010973378" target="_blank" rel="noopener noreferrer">Russian State Library</a></dd><dt>Publisher / year</dt><dd>Milkweed Editions / 2013</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 11 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv</a></div><div class="link-line"><a href="https://www.indiepubs.org/top40" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/top40</a></div></dd></dl></div></details></div></section></section><section class="tab-panel" id="tab-updated" data-tab="updated"><h2 class="tab-title">Updated <span class="count">(4)</span></h2><p class="tab-note">Books updated in the past 14 days, grouped by the date of the change.</p><section class="group" data-group="changed" data-date="2026-12-12"><h2>Dec 12 2026 <span class="count">(4)</span></h2><div class="table"><div class="thead"><span class="sortable" data-key="num" data-type="num">#<span class="ind"></span></span><span class="sortable" data-key="title" data-type="text">Title<span class="ind"></span></span><span class="sortable" data-key="author" data-type="text">Author<span class="ind"></span></span><span class="sortable" data-key="priority" data-type="num">Priority<span class="ind"></span></span><span class="sortable" data-key="fit" data-type="num">Fit<span class="ind"></span></span><span class="sortable" data-key="signal" data-type="num">Signals<span class="ind"></span></span><span class="sortable" data-key="source" data-type="text">Source<span class="ind"></span></span><span class="plain" data-key="added">Added</span><span class="sortable" data-key="editor" data-type="num">Decision<span class="ind"></span></span></div><details class="cand" data-num="870" data-pos="" data-title="sapiens: a brief history of humankind" data-author="yuval noah harari" data-priority="1" data-fit="-3.8700" data-signal="2" data-source="audible" data-added="2026-07-17" data-editor="9" data-decided="no"><summary><span class="num c-num">870</span><span class="title-cell"><span class="title">Sapiens: A Brief History of Humankind</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">Yuval Noah Harari</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.9</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-07-17</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">Yuval Noah Harari follows Homo sapiens from our evolutionary origins through the rise of farming, money, empires, capitalism and biotechnology. Drawing on history, biology, philosophy and economics, he asks how our species came to dominate. His central claim is that shared fictions let strangers cooperate on a vast scale. He also asks whether technology could bring our species to an end.</span></dd><dt>Description status</dt><dd>⚠ Based on one source</dd><dt>Full title</dt><dd>Sapiens: A Brief History of Humankind</dd><dt>Author</dt><dd>Yuval Noah Harari</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 7 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/Sapiens-Audiobook/B0741G911Q</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.amazon.de/dp/3328111247" target="_blank" rel="noopener noreferrer">https://www.amazon.de/dp/3328111247</a></div><div class="link-line"><a href="https://www.amazon.de/charts/2026-12-06/mostread/nonfiction" target="_blank" rel="noopener noreferrer">https://www.amazon.de/charts/2026-12-06/mostread/nonfiction</a></div></dd></dl></div></details><details class="cand" data-num="843" data-pos="" data-title="the gales of november: the untold story of the edmund fitzgerald" data-author="john u bacon" data-priority="1" data-fit="-2.2400" data-signal="2" data-source="audible" data-added="2026-07-17" data-editor="9" data-decided="no"><summary><span class="num c-num">843</span><span class="title-cell"><span class="title">The Gales of November: The Untold Story of the Edmund Fitzgerald</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">John U Bacon</span><span class="badge badge--prio-B">B</span><span class="num c-fit">2.2</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-07-17</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">John U. Bacon reconstructs the loss of the freighter Edmund Fitzgerald in a storm on Lake Superior and tells the stories of its 29 crew members. He examines possible causes of the disaster, the Great Lakes’ role in the US economy, daily life on board and the loss the families endured. The mystery of the wreck gives way to a story of memory and grief.</span></dd><dt>Description status</dt><dd>⚠ Based on one source</dd><dt>Full title</dt><dd>The Gales of November: The Untold Story of the Edmund Fitzgerald</dd><dt>Author</dt><dd>John U Bacon</dd><dt>Publisher / year</dt><dd>Liveright / 2026</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 10 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/The-Gales-of-November-Audiobook/B0FFCPCSR3</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv</a></div><div class="link-line"><a href="https://www.indiepubs.org/top40" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/top40</a></div></dd></dl></div></details><details class="cand" data-num="563" data-pos="" data-title="a world appears" data-author="michael pollan" data-priority="1" data-fit="-3.7200" data-signal="3" data-source="audible" data-added="2026-06-10" data-editor="9" data-decided="no"><summary><span class="num c-num">563</span><span class="title-cell"><span class="title">A World Appears</span><span class="upd">⬆ updated Dec 12</span></span><span class="author c-author">Michael Pollan</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.7</span><span class="pill c-sig">3</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-06-10</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">What does it feel like to be conscious, and who or what can have that experience? Michael Pollan explores the sense of self through neuroscience, philosophy, literature, Buddhist practice and psychedelics. He extends the question to plants and artificial intelligence, leaving room for uncertainty.</span></dd><dt>Description status</dt><dd>Verified against two sources</dd><dt>Full title</dt><dd>A World Appears</dd><dt>Author</dt><dd>Michael Pollan</dd><dt>Publisher / year</dt><dd>2026</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 15 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>3 independent signals: media/curated list, reader-interest, audiobook ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/" target="_blank" rel="noopener noreferrer">https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/</a></div><div class="link-line"><a href="https://www.kirkusreviews.com/best-of/2026/nonfiction/books/" target="_blank" rel="noopener noreferrer">https://www.kirkusreviews.com/best-of/2026/nonfiction/books/</a></div><div class="link-line"><a href="https://www.goodreads.com/book/show/241471051-a-world-appears" target="_blank" rel="noopener noreferrer">https://www.goodreads.com/book/show/241471051-a-world-appears</a></div><div class="link-line"><a href="https://www.goodreads.com/choiceawards/readers-favorite-nonfiction-books-2026" target="_blank" rel="noopener noreferrer">https://www.goodreads.com/choiceawards/readers-favorite-nonfiction-books-2026</a></div><div class="link-line"><a href="https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/A-World-Appears-Audiobook/B0FQT9VX7K</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div></dd></dl></div></details><details class="cand" data-num="486" data-pos="" data-title="braiding sweetgrass" data-author="robin wall kimmerer" data-priority="1" data-fit="-3.4600" data-signal="2" data-source="audible" data-added="2026-06-10" data-editor="9" data-decided="no"><summary><span class="num c-num">486</span><span class="title-cell"><span class="title">Braiding Sweetgrass</span><span class="upd">⬆ updated Dec 12</span><span class="ru-ed ru-ed--confirmed">Russian edition found</span></span><span class="author c-author">Robin Wall Kimmerer</span><span class="badge badge--prio-B">B</span><span class="num c-fit">3.5</span><span class="pill c-sig">2</span><span class="source-cell" title="Audible Bestselling Science &amp; Engineering Audiobooks"><span class="source-flag" aria-hidden="true">🌐</span><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">Audible</a></span><span class="num c-added">2026-06-10</span><span class="pill">—</span></summary><div class="detail"><dl><dt>Description</dt><dd><span class="note">In these essays, botanist and Citizen Potawatomi Nation member Robin Wall Kimmerer brings plant science into conversation with Indigenous ways of knowing. She explores reciprocity between people and the living world, ecological responsibility and gratitude.</span></dd><dt>Description status</dt><dd>Research summary · Sources were not automatically verified</dd><dt>Full title</dt><dd>Braiding Sweetgrass</dd><dt>Author</dt><dd>Robin Wall Kimmerer</dd><dt>Russian edition</dt><dd>Голос земли · Eksmo / Bombora, 2022 · <a href="https://search.rsl.ru/ru/record/01010973378" target="_blank" rel="noopener noreferrer">Russian State Library</a></dd><dt>Publisher / year</dt><dd>Milkweed Editions / 2013</dd><dt>Updated</dt><dd>2026-12-12</dd><dt>Why it appeared</dt><dd>Captured chart row 11 in the Science &amp; Engineering bestsellers list.</dd><dt>Signal summary</dt><dd>2 independent signals: audiobook ranking, bestseller/ranking. Links from the same source family count once.</dd><dt>Primary source</dt><dd><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">Audible Bestselling Science &amp; Engineering Audiobooks</a></dd><dt>Links</dt><dd><div class="link-line"><a href="https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0" target="_blank" rel="noopener noreferrer">https://www.audible.com/pd/Braiding-Sweetgrass-Audiobook/B01H478VR0</a></div><div class="link-line"><a href="https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011" target="_blank" rel="noopener noreferrer">https://www.audible.com/charts/best/science-engineering-audiobooks/18580540011</a></div><div class="link-line"><a href="https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv</a></div><div class="link-line"><a href="https://www.indiepubs.org/top40" target="_blank" rel="noopener noreferrer">https://www.indiepubs.org/top40</a></div></dd></dl></div></details></div></section></section><footer>This review is read-only. The editor sends decisions in chat.</footer></div>
+<script>(function () {
+  document.documentElement.classList.add("js");
+  // Sorting works on the tab that is open. A page with no tabs is one scope:
+  // the whole document.
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  var tabbar = document.querySelector(".tabbar");
+  var active = null;
+  function scope() { return active || document; }
+  function compare(a, b, key, type, dir) {
+    var av = a.dataset[key] || "", bv = b.dataset[key] || "";
+    if (type === "num") {
+      var ndiff = (parseFloat(av) || 0) - (parseFloat(bv) || 0);
+      return dir === "desc" ? -ndiff : ndiff;
+    }
+    var cmp = String(av).localeCompare(String(bv));
+    return dir === "desc" ? -cmp : cmp;
+  }
+  function sortRows(rows, specs) {
+    rows.sort(function (a, b) {
+      for (var i = 0; i < specs.length; i++) {
+        var s = specs[i], c = compare(a, b, s.key, s.type, s.dir);
+        if (c !== 0) return c;
+      }
+      // A tab with its own order (the watch tab) keeps it; every other card keeps page order.
+      return (parseFloat(a.dataset.order) || 0) - (parseFloat(b.dataset.order) || 0)
+        || (parseFloat(a.dataset.pos) || 0) - (parseFloat(b.dataset.pos) || 0);
+    });
+  }
+  function sortPerGroup(specs) {
+    // Sort the rows within each section's table; the sections keep their order.
+    scope().querySelectorAll(".table").forEach(function (table) {
+      var rows = Array.prototype.slice.call(table.querySelectorAll(":scope > details.cand"));
+      sortRows(rows, specs);
+      rows.forEach(function (r) { table.appendChild(r); });
+    });
+  }
+  function mark(activeKey, dir) {
+    document.querySelectorAll(".thead .sortable").forEach(function (h) {
+      var ind = h.querySelector(".ind"), on = h.dataset.key === activeKey;
+      h.classList.toggle("active", on);
+      if (ind) ind.textContent = on ? (dir === "desc" ? "\u25BC" : "\u25B2") : "";
+    });
+  }
+  function resetSort() {
+    window._piSortState = { key: null, dir: "asc" };
+    sortPerGroup([]);
+    mark(null, "asc");
+  }
+  // The undecided tab shows the timeline panel, filtered by CSS.
+  var FILTERS = { undecided: 1 };
+  var links = Array.prototype.slice.call(document.querySelectorAll(".tabbar .tab"));
+  function showTab(name, byEditor) {
+    if (!links.some(function (a) { return a.dataset.tab === name; })) name = links.length ? links[0].dataset.tab : "";
+    var key = FILTERS[name] ? "all" : name, panel = null;
+    panels.forEach(function (p) { if (p.dataset.tab === key) panel = p; });
+    panel = panel || panels[0];
+    if (!panel) return;
+    // The tab being left returns to page order, so a tab always opens the same way.
+    if (active && active !== panel) resetSort();
+    active = panel;
+    if (panel.dataset.tab === "all") panel.dataset.filter = name;
+    panels.forEach(function (p) { p.classList.toggle("on", p === panel); });
+    links.forEach(function (a) {
+      var on = a.dataset.tab === name;
+      a.classList.toggle("on", on);
+      if (on) { a.setAttribute("aria-current", "true"); } else { a.removeAttribute("aria-current"); }
+    });
+    if (!byEditor) return;
+    try { history.replaceState(null, "", "#tab-" + name); } catch (e) {  }
+    // A tab opens at its top, not at the scroll position of the tab before it.
+    var top = panel.getBoundingClientRect().top + window.scrollY - (tabbar ? tabbar.querySelector(".tabs").offsetHeight : 0) - 16;
+    if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+  }
+  window._piSortState = { key: null, dir: "asc" };
+  if (tabbar && panels.length) {
+    var wanted = /^#tab-(.+)$/.exec(window.location.hash || "");
+    showTab(wanted ? wanted[1] : "undecided", false);
+    tabbar.addEventListener("click", function (e) {
+      var a = e.target.closest(".tab");
+      if (!a) return;
+      e.preventDefault();
+      showTab(a.dataset.tab, true);
+    });
+  }
+  document.querySelectorAll(".thead .sortable").forEach(function (h) {
+    h.addEventListener("click", function () {
+      var key = h.dataset.key, type = h.dataset.type || "text";
+      var dir = (window._piSortState && window._piSortState.key === key && window._piSortState.dir === "asc") ? "desc" : "asc";
+      window._piSortState = { key: key, dir: dir };
+      sortPerGroup([{ key: key, type: type, dir: dir }]);
+      mark(key, dir);
+    });
+  });
+})();</script>
+<script>(function () {
+  var panel = document.querySelector('.tab-panel[data-tab="all"]');
+  var flat = panel && panel.querySelector('.group[data-group="flat"] .table');
+  if (!flat || !window.MutationObserver) return;
+  var UNSCORED = "9";
+  // The card's place in the page; the # column holds the book's permanent number (#1246).
+  function pos(card) { return parseFloat(card.dataset.pos) || 0; }
+  function byPos(a, b) { return pos(a) - pos(b); }
+  function added(card) { return card.dataset.added === "__blank__" ? "" : (card.dataset.added || ""); }
+  // The highest score first; the books with no score after them, the newest date first.
+  // Priority D books come after all the others, in the same order among themselves.
+  function priorityD(card) { return card.dataset.priority === "3" ? 1 : 0; }
+  function byFit(a, b) {
+    var last = priorityD(a) - priorityD(b);
+    if (last) return last;
+    var diff = (parseFloat(a.dataset.fit) || 0) - (parseFloat(b.dataset.fit) || 0);
+    if (diff) return diff;
+    if (a.dataset.fit === UNSCORED && added(a) !== added(b)) return added(a) < added(b) ? 1 : -1;
+    return byPos(a, b);
+  }
+  function cards(root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); }
+  function clearSort() {
+    window._piSortState = { key: null, dir: "asc" };
+    cards(document, ".thead .sortable").forEach(function (h) {
+      var ind = h.querySelector(".ind");
+      h.classList.remove("active");
+      if (ind) ind.textContent = "";
+    });
+  }
+  function apply() {
+    var undecided = cards(panel, 'details.cand[data-decided="no"]');
+    if (panel.dataset.filter === "undecided") {
+      undecided.forEach(function (card) { if (!card._home) card._home = card.parentNode; });
+      undecided.sort(byFit).forEach(function (card) { flat.appendChild(card); });
+      panel.dataset.flat = "1";
+      clearSort();
+    } else if (panel.dataset.flat) {
+      undecided.forEach(function (card) { if (card._home) card._home.appendChild(card); });
+      cards(panel, ".table").forEach(function (table) {
+        cards(table, ":scope > details.cand").sort(byPos).forEach(function (card) { table.appendChild(card); });
+      });
+      delete panel.dataset.flat;
+      clearSort();
+    }
+  }
+  new MutationObserver(apply).observe(panel, { attributes: true, attributeFilter: ["data-filter"] });
+  apply();
+})();</script>
+</body>
+</html>
