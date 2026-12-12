@@ -169,7 +169,7 @@
           "proof": "repo tests"
         },
         {
-          "claim": "19 integration tests in the Workers runtime, GitHub Actions CI/CD with automated D1 migrations",
+          "claim": "18 integration tests in the Workers runtime, GitHub Actions CI/CD with automated D1 migrations",
           "proof": "repo"
         }
       ],

@@ -50,7 +50,7 @@ I built it in two days to learn the Cloudflare platform properly, and I use it f
 <li><b>Sign-in through Cloudflare Access with OAuth and PKCE,</b> and the Worker verifies the Access JWT itself instead of trusting the edge.</li>
 <li><b>Every query is scoped to its owner.</b> A test tries to delete another user's app and must fail.</li>
 <li><b>Zod schemas on every tool input.</b></li>
-<li><b>19 integration tests run in the Workers runtime,</b> and GitHub Actions type-checks, lints, tests and deploys on merge, including D1 migrations with a scoped API token.</li>
+<li><b>18 integration tests run in the Workers runtime,</b> and GitHub Actions type-checks, lints, tests and deploys on merge, including D1 migrations with a scoped API token.</li>
 </ul>
 <h2 id="production">What I would add before calling it production</h2>
 <p>An audit log, rate limiting with Durable Objects in place of the simple KV counter, a staging environment and alerts.</p>
