@@ -53,11 +53,11 @@
 <div><b>44 of 209</b><span>of the editor's rights requests since July 2026 were for books AutoScout surfaced first</span></div>
 <div><b>0.61 → 0.75</b><span>within-run AUC after the fit model, measured over 14 production runs</span></div>
 <div><b>40</b><span>sources in ten languages, scanned every night</span></div>
-<div><b>16,000+</b><span>offline tests and 28 recorded architecture decisions</span></div>
+<div><b>16,000+</b><span>offline tests and 29 recorded architecture decisions</span></div>
 </div>
 
 <div class="case-layout">
-<details class="aside-box contents" open><summary>On this page</summary><ul class="toc"><li><a href="#problem">The problem</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#results">Results</a></li><li><a href="#changes">What I would change</a></li><li><a href="#code">Code</a></li></ul></details>
+<details class="aside-box contents" open><summary>On this page</summary><ul class="toc"><li><a href="#problem">The problem</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#operations">Running it every night</a></li><li><a href="#results">Results</a></li><li><a href="#changes">What I would change</a></li><li><a href="#code">Code</a></li></ul></details>
 <article class="case-main prose">
 
 <h2 id="problem">The problem</h2>
@@ -101,6 +101,28 @@ and when it finds an edition it puts a mark on the card with the evidence. It ne
 <h3>Fail closed on outside data</h3>
 <p>The Amazon Best Sellers tracker keeps a time series in SQLite and matches books by print ISBN.
 If a match is uncertain, the card shows nothing rather than a guess.</p>
+<p>Three of the decision records are worth reading in full:</p>
+<ul>
+<li><a href="https://github.com/chillyweather/as-snapshot/blob/main/docs/adr/0006-agent-extraction-default-collector.md">Why agents read the sources instead of custom parsers</a></li>
+<li><a href="https://github.com/chillyweather/as-snapshot/blob/main/docs/adr/0022-the-scan-runs-every-night.md">Why it runs every night</a></li>
+<li><a href="https://github.com/chillyweather/as-snapshot/blob/main/docs/adr/0024-russian-edition-finding-is-a-mark.md">Why a Russian edition is marked, not hidden</a></li>
+</ul>
+
+<h2 id="operations">Running it every night</h2>
+<h3>Cost and time</h3>
+<p>A typical night takes about 49 minutes, and its model calls cost about $0.67 at list price. Across 17 runs from 27 November to 12 December 2026,
+the cost ranged from $0.62 to $1.23. That doesn't include web searches, paid sources or the server.</p>
+<h3>Choosing the model</h3>
+<p>I tested DeepSeek V4.1 Flash and Claude Haiku 5.5 on the same 27 saved sources. Each gave 73 valid results out of 81.
+I estimated Haiku at $3.50–4 a night for reading the sources alone, so I chose DeepSeek. The model is set in a config file, so I can switch without rewriting the pipeline.</p>
+<h3>When something fails</h3>
+<p>One broken source doesn't stop the night. A failed extraction can be retried once, and a book is dropped if its evidence link isn't on the source page.
+If the 1:00 run doesn't finish, a second attempt starts at 3:00. If new code fails its checks, the server can run the last version that passed,
+as long as the data and settings are still compatible. I get a report each morning.</p>
+<h3>What the models see</h3>
+<p>The nightly models get public source pages, book details and some trade news I have permission to use. They don't get the editor's notes, her decisions
+or the publisher's rights requests. A separate tool, which I run by hand, sends her notes and verdicts to a model to group her recurring reasons.
+It doesn't attach the title or author.</p>
 
 <h2 id="results">Results</h2>
 <p>Since July 2026, 44 of the editor's 209 foreign rights requests, about one in five, were for books AutoScout had surfaced to her first.
