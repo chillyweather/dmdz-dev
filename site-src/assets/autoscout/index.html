@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AutoScout · Sample review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e2b;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#f4f5f0}
+button,summary{cursor:pointer;color:inherit;font:inherit}button{background:none;border:none;padding:0}button:hover,summary:hover{color:#007860}button:focus-visible,summary:focus-visible{outline:3px solid #cf8129;outline-offset:-3px}
+main{max-width:1260px;margin:auto;padding:0 4% 32px}header,.line,.actions,summary,.brand{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #ced6ce}
+.brand{font:bold 29px Georgia;letter-spacing:-1px}.brand svg{width:33px}small,.meta,#reset{font-size:14px;color:#536962}#reset{text-decoration:underline;text-underline-offset:4px}
+h1,h2{font:normal clamp(32px,3.2vw,46px)/1.1 Georgia;letter-spacing:-.04em;margin:0}h1{font-size:36px}.intro{margin:26px 0 20px;align-items:end}
+.grid{display:grid;grid-template-columns:36% 1fr;gap:20px;align-items:start}
+nav,article{background:white;border:1px solid #d6ded7;border-radius:14px;overflow:hidden}nav button{width:100%;display:flex;text-align:left;align-items:center;gap:14px;padding:17px 16px;border-top:1px solid #e4e9e4}nav button:first-child{border:0}nav button:hover{background:#f6f9f7}nav button[aria-pressed=true]{background:#e3efe8;box-shadow:inset 4px 0 #126351}
+.rank,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#506962}nav strong{display:block;font: bold 20px/1.25 Georgia;margin-bottom:4px}nav small{display:block}
+.cover{width:44px;flex:none;box-shadow:1px 2px 4px #18373529;border-radius:1px 4px 4px 1px}
+article{padding:clamp(20px,2.4vw,34px)}.hero{display:flex;align-items:center;gap:24px}.hero .cover{width:94px}.label{color:#126351}h2{margin:7px 0 9px}
+p{margin:20px 0;font:19px/1.5 Georgia}.flag{color:#804608;background:#fff0d4;padding:3px 8px;border-radius:5px;font-size:13px;display:inline-block;margin-top:6px}
+details{border-bottom:1px solid #dee6df}summary{list-style:none;padding:11px 0;color:#116150;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font-size:20px}details[open] summary:after{content:'−'}summary span{font-size:14px;font-weight:400;color:#536962}
+blockquote{margin:0 0 14px;padding:12px 16px;background:#f4f6f1;border-left:3px solid #629586;font:17px/1.45 Georgia}blockquote small{display:block;margin-top:6px;font:13px Arial}
+.actions{margin-top:12px;gap:8px;flex-wrap:wrap}.actions button{padding:10px 17px;border-radius:8px;border:1px solid #bdcec6;font-weight:600}.actions button:hover{background:#edf6f1}.actions button[aria-pressed=true]{background:#125e50;color:white;border-color:#125e50}
+.decision{margin-top:24px}#status{margin-top:12px;color:#116150;font-weight:600;font-size:14px}#status:empty{display:none}footer{margin-top:16px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}nav{display:flex;overflow:auto;scroll-snap-type:x mandatory}nav button{min-width:240px;scroll-snap-align:start;border:0;padding:12px;gap:8px}nav strong{font-size:17px}.intro{flex-wrap:wrap;gap:6px;margin:18px 0}.hero{gap:16px}.hero .cover{width:72px}summary{flex-wrap:wrap;gap:4px 10px}summary span{order:3;width:100%}header{flex-wrap:wrap;gap:8px}.brand{font-size:23px}.brand svg{width:25px}header small{order:3;width:100%}h1{font-size:30px}.actions button{padding:9px 12px}}
+@media(min-width:951px){header{padding:13px 0}.intro{margin:16px 0}article{padding:22px 26px}.hero .cover{width:74px}p{margin:14px 0;font-size:18px}summary{padding:7px 0}.decision{margin-top:16px}nav button{padding:15px 14px}blockquote{margin-bottom:6px;padding:8px 12px}}
+@media(min-width:951px) and (max-height:780px){header{padding:8px 0}.intro{margin:10px 0}h1{font-size:30px}.hero .cover{width:56px}h2{font-size:34px}article{padding:16px 22px}summary{padding:5px 0}p{font-size:17px;margin:10px 0}nav button{padding:12px}.actions{margin-top:6px}}
+.score{margin-left:auto;flex:none;font-size:23px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#115e4e;width:60px;text-align:right;background:linear-gradient(#cddcd4,#cddcd4) bottom/100% 5px no-repeat}.score span{display:block;background:#15765f;border-radius:4px;height:5px;margin-top:3px}
+@media(max-width:950px){nav button{min-width:min(330px,90vw)}.score{font-size:20px;width:48px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#126351" stroke-width="3"><path d="M3 6Q12 5 18 11Q24 5 33 6V27Q24 26 18 31Q12 26 3 27ZM18 11V31"/></svg>AutoScout</div><small>Real books · Real fit scores · Sample decisions</small><button id="reset">Reset demo</button></header>
+<div class="line intro"><h1>Editorial fit · 0–4</h1><div class="meta" id="count"></div></div>
+<div class="grid"><nav aria-label="Ranked books"></nav><article aria-label="Book review"></article></div>
+<footer class="meta">Higher scores indicate a closer fit with the publisher’s preferences. Decisions stay in this browser. Source links open in a new tab.</footer>
+</main>
+<script>
+const audible=(slug)=>'https://www.audible.com/pd/'+slug
+const chart='Science & engineering chart'
+const books=[
+['A World Appears','Michael Pollan','English','Consciousness','#133c43','#f8c35a','How does a brain give rise to a point of view? Michael Pollan takes that question to scientists and philosophers, then looks at his own experience of consciousness.',
+[['Kirkus Reviews','Nonfiction review','Pollan explores how perception shapes our experience of the world and asks whether other living things are conscious.','https://www.kirkusreviews.com/book-reviews/michael-pollan/a-world-appears/'],['Goodreads','Readers’ choice list','AutoScout picked up this title on the Goodreads nonfiction list.','https://www.goodreads.com/book/show/241471051-a-world-appears'],['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('A-World-Appears-Audiobook/B0FQT9VX7K')]]],
+['My Stroke of Insight','Jill Bolte Taylor','English','Neuroscience','#ac4129','#ffd7a1','When a stroke disrupted her ability to speak and read, neuroanatomist Jill Bolte Taylor recognized what was happening inside her brain. She describes the experience and her long recovery.',
+[['Audible',chart,'AutoScout found the audiobook on the science and engineering chart.',audible('My-Stroke-of-Insight-Audiobook/B002UZKLFW')]], 'Мой инсульт был мне наукой · Джилл Болти Тейлор · Москва, Астрель / Corpus, 2012.'],
+['Braiding Sweetgrass','Robin Wall Kimmerer','English','Botany','#315038','#d7e775','Botanist Robin Wall Kimmerer draws on Indigenous knowledge and plant science to explore what people owe the living world.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('Braiding-Sweetgrass-Audiobook/B01H478VR0')],['Independent presses','Nonfiction Top 40','The book appeared on the independent press nonfiction list.','https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv']]],
+['The Gales of November','John U. Bacon','English','Maritime history','#43335a','#fab6aa','John U. Bacon reconstructs the final voyage of the Edmund Fitzgerald and the storm that sank it on Lake Superior.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('The-Gales-of-November-Audiobook/B0FFCPCSR3')],['Independent presses','Nonfiction Top 40','The book appeared on the independent press nonfiction list.','https://www.indiepubs.org/s/independentpresstop40nonfiction-a7nf.csv']]],
+['Sapiens','Yuval Noah Harari','English edition','History','#215781','#b2e1db','Yuval Noah Harari traces how humans came to cooperate in large groups, from early hunting societies to modern states.',[['Audible',chart,'The audiobook appeared on the science and engineering chart.',audible('Sapiens-Audiobook/B0741G911Q')],['Amazon Germany','Nonfiction chart','AutoScout also found the German edition.','https://www.amazon.de/dp/3328111247']]]
+]
+const fit={'My Stroke of Insight':3.92,'Sapiens':3.87,'A World Appears':3.72,'Braiding Sweetgrass':3.46,'The Gales of November':2.24}
+books.sort((a,b)=>fit[b[0]]-fit[a[0]])
+const nav=document.querySelector('nav'),article=document.querySelector('article'),key='autoscout-fit-v1',choices=['Shortlist','Already known','Reject']
+let current=0,saved={}
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function cover(i){
+const [, , , ,bg,fg]=books[i]
+return `<svg aria-hidden="true" class="cover" viewBox="0 0 90 126" style="background:${bg}" fill="${fg}">
+${Array.from({length:13},(_,j)=>[
+`<path d="M${j*8} 126L${20+j*4} 45L${j*8} 0" stroke="${fg}" fill="none"/>`,
+`<path d="M${j*8} 0Q${j*8-65} 43 ${j*8} 63T${j*8} 126" fill="none" stroke="${fg}" stroke-width="3"/>`,
+`<circle cx="${14+j%3*31}" cy="${15+Math.floor(j/3)*32}" r="13"/>`,
+`<rect x="8" y="${j*10}" width="${75-Math.abs(j-6)*10}" height="7"/>`,
+`<circle cx="45" cy="112" r="${j*10}" fill="none" stroke="${fg}" stroke-width="4"/>`][i]).join('')}
+${i===0?'<circle cx="45" cy="45" r="17"/>':''}<path stroke="#0003" stroke-width="4" d="M3 0V126"/></svg>`
+}
+function update(){
+document.querySelector('#count').textContent='5 selected books · 12 Dec 2026 · '+books.filter((_,i)=>saved[i]).length+' of 5 reviewed'
+nav.innerHTML=books.map(([title,author,,,,,,signals,edition],i)=>`<button aria-pressed="${i===current}">${cover(i)}<span><strong>${title}</strong><small>${signals.length} signal${signals.length===1?'':'s'} · ${saved[i]?'✓ '+saved[i]:author}</small>${edition?'<span class="flag">Russian edition found</span>':''}</span><span class="score" aria-label="Editorial fit ${fit[title]} out of 4">${fit[title].toFixed(2)}<span style="width:${fit[title]*25}%"></span></span></button>`).join('')
+Array.from(nav.children).forEach((b,i)=>b.onclick=()=>{current=i;render();nav.children[i].focus({preventScroll:true});nav.children[i].scrollIntoView({block:'nearest',inline:'nearest'})})
+}
+function render(){
+update()
+const [title,author,lang,topic,,,desc,signals,edition]=books[current]
+const evidence=([name,type,quote,url])=>`<details><summary>${name}<span>${type}</span></summary><blockquote>${quote}<small><a href="${url}" target="_blank" rel="noopener noreferrer">Open ${edition && type==="View catalog match"?"Russian State Library record":"source"} ↗</a></small></blockquote></details>`
+article.innerHTML=`<div class="hero">${cover(current)}<div><div class="label">Fit ${fit[title].toFixed(2)} of 4 &nbsp; / &nbsp; ${topic}</div><h2>${title}</h2><div class="meta">${author} · ${lang}</div></div></div>
+<p>${desc}</p>${edition?evidence(['<b class="flag">Russian edition found</b>','View catalog match',edition,'https://search.rsl.ru/ru/record/01005479766']):''}
+<div class="label" style="margin-top:16px">Independent signals (${signals.length})</div>${signals.map(evidence).join('')}
+<div class="label decision">Editorial decision</div><div class="actions">${choices.map(c=>`<button aria-pressed="${saved[current]===c}">${c}</button>`).join('')}</div><div id="status" role="status"></div>`
+article.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+saved[current]=b.textContent
+let message='Saved locally'
+try{localStorage.setItem(key,JSON.stringify(saved))}catch{message='Saved for this session'}
+update()
+article.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+document.querySelector('#status').textContent='✓ '+message+' · '+title+' · '+saved[current]
+})
+}
+document.querySelector('#reset').onclick=()=>{saved={};current=0;try{localStorage.removeItem(key)}catch{}nav.scrollLeft=0;render()}
+render()
+</script></body></html>
