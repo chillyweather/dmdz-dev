@@ -5,6 +5,7 @@ Usage: python3 build.py [output_dir]   (default: ../docs, which GitHub Pages ser
 No dependencies. Facts (numbers, links, roles) come from portfolio.json;
 the longer prose for each page lives in this file.
 """
+import hashlib
 import html
 import json
 import shutil
@@ -113,12 +114,23 @@ def tags(items):
     return '<ul class="tags">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
 
 
+def autoscout_asset(filename):
+    digest = hashlib.sha256((HERE / "assets" / "autoscout" / filename).read_bytes()).hexdigest()[:12]
+    path = "" if filename == "index.html" else filename
+    return f"../../assets/autoscout/{path}?v={digest}"
+
+
+autoscout_review = autoscout_asset("index.html")
+autoscout_poster = autoscout_asset("poster.jpg")
+autoscout_video = autoscout_asset("review.mp4")
+
+
 def links_row(p):
     names = {"code": "Code", "documentation": "Documentation", "architecture": "Architecture", "case_study": "Case study",
              "scoring_post": "Scoring write-up", "article": "Article", "video": "Video"}
     out = [f'<a href="{u}">{names[k]} ↗</a>' for k, u in p.get("links", {}).items() if u and k in names]
     if p["id"] == "autoscout":
-        out[:0] = ['<a href="#demo">Watch demo · 1:15</a>', '<a href="../../assets/autoscout/">Open the review →</a>']
+        out[:0] = ['<a href="#demo">Watch demo · 1:15</a>', f'<a href="{autoscout_review}">Open the review →</a>']
     return '<div class="meta-row">' + "".join(out) + "</div>" if out else ""
 
 
@@ -319,13 +331,13 @@ autoscout_facts = """
 autoscout_main = f"""
 <h2 id="demo">From nightly scan to editorial review</h2>
 <video controls playsinline preload="none" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;margin-bottom:1rem"
-       poster="../../assets/autoscout/poster.jpg" aria-label="AutoScout walkthrough, 75 seconds with on-screen text" aria-describedby="demo-summary">
-<source src="../../assets/autoscout/review.mp4" type="video/mp4">
-<a href="../../assets/autoscout/review.mp4">Download the walkthrough</a>
+       poster="{autoscout_poster}" aria-label="AutoScout walkthrough, 75 seconds with on-screen text" aria-describedby="demo-summary">
+<source src="{autoscout_video}" type="video/mp4">
+<a href="{autoscout_video}">Download the walkthrough</a>
 </video>
 <p id="demo-summary">On December 12, AutoScout found 18 new books in 55 minutes. The video follows the server run into the editor’s weekly review. I translated the review into English and kept five books, leaving out private records and decisions.</p>
 <p>The fit score measures how closely a book matches the publisher’s preferences. <em>My Stroke of Insight</em> scored 3.9 out of 4 with one signal. <em>A World Appears</em> had three signals and scored 3.7.</p>
-<p><a href="../../assets/autoscout/">Explore the five-book review →</a></p>
+<p><a href="{autoscout_review}">Explore the five-book review →</a></p>
 
 <h2 id="problem">The problem</h2>
 <p>Irina's search for books was neither systematic nor regular. Most of it was whatever arrived in her inbox.
