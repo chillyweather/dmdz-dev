@@ -101,7 +101,7 @@ def tags(items):
 
 
 def links_row(p):
-    names = {"code": "Code", "architecture": "Architecture", "case_study": "Case study",
+    names = {"code": "Code", "documentation": "Documentation", "architecture": "Architecture", "case_study": "Case study",
              "scoring_post": "Scoring write-up", "article": "Article", "video": "Video"}
     out = [f'<a href="{u}">{names[k]} ↗</a>' for k, u in p.get("links", {}).items() if u and k in names]
     return '<div class="meta-row">' + "".join(out) + "</div>" if out else ""
@@ -111,7 +111,7 @@ FEATURED = {
     "autoscout": ("books",
         "I built a nightly book scout with an acquisitions editor. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first."),
     "tidy-ds-toolbox": ("tools",
-        "I built <strong>12 Figma tools</strong> that designers at Kido used every day to document components, tag spacing and audit files. I also built a release notes plugin for Palo Alto Networks."),
+        "My largest project at Kido brought <strong>12 tools into one Figma plugin</strong>. Designers used it every day to check components, build documentation and turn audit notes into reports."),
 }
 
 
@@ -120,23 +120,23 @@ def selected_work():
         "autoscout": ("books",
             "Since July 2026, <strong>44 of one editor’s 209 foreign rights requests</strong> were for books this nightly scout showed her first."),
         "tidy-ds-toolbox": ("tools",
-            "Designers at Kido used these <strong>12 Figma tools</strong> every day to document components, tag spacing and audit files."),
-        "editorial-memory": ("catalog",
-            "I’m building <strong>RAG for AutoScout</strong> so an editor can look up why she accepted or rejected similar books in the past."),
+            "Kido’s designers used <strong>12 tools in one Figma plugin</strong> every day to review components, write docs and run audits."),
+        "tidy-guide": ("map",
+            "I simplified my earlier Kido plugin so designers could save and rebuild <strong>component documentation</strong> inside the Figma file."),
     }
     cards = []
     for pid, (art, summary) in projects.items():
         project = PROJ[pid]
         title = e(project["name"].split(" (")[0])
-        in_progress = project["status"] == "In progress"
-        status = f'<span class="project-status">{e(project["status"])}</span>' if in_progress else ""
-        action = "Read project notes" if in_progress else "Read case study"
+        article = project["links"].get("article")
+        href = article or f"work/{pid}/"
+        action = "Read the story" if article else "Read case study"
         cards.append(f"""
-<a class="project" href="work/{pid}/">
+<a class="project" href="{e(href)}">
 <div class="drawing {art}"><img class="line-art" src="assets/{art}.webp" alt="" width="960" height="640"></div>
-<h3>{title}{status}</h3>
+<h3>{title}</h3>
 <p>{summary}</p>
-<span class="read">{action} {arrow()}</span>
+<span class="read">{action} {arrow("up-right") if article else arrow()}</span>
 </a>""")
     return "".join(cards)
 
@@ -159,7 +159,8 @@ def featured(root, heading="h3"):
 
 def project_row(pid, root, heading="h3"):
     p = PROJ[pid]
-    return f"""<a class="row" href="{root}work/{pid}/">
+    href = p["links"].get("article") or f"{root}work/{pid}/"
+    return f"""<a class="row" href="{e(href)}">
 <{heading}>{e(p['name'].split(' (')[0])}</{heading}>
 <p>{e(p['one_line'])}</p>{arrow("up-right")}
 </a>"""
@@ -266,6 +267,7 @@ work = f"""
 {featured('../', 'h2')}
 {project_row('editorial-memory', '../', 'h2')}
 {project_row('builder-kit', '../', 'h2')}
+{project_row('tidy-guide', '../', 'h2')}
 <div class="sub-section">
 <div class="section-head"><h2>Smaller projects</h2></div>
 <div class="mini-grid">
@@ -383,45 +385,54 @@ page("work/autoscout", "AutoScout case study | Dmitri Dmitriev", autoscout,
 
 # ---------------------------------------------------------------- tidy
 tidy = PROJ["tidy-ds-toolbox"]
+toolbox_docs = tidy["links"]["documentation"]
+toolbox_code = tidy["links"]["code"]
 tidy_main = f"""
-<h2 id="problem">The problem</h2>
-<p>Design-system work is full of repeated manual steps: documenting components, tagging spacing, writing release notes, auditing files.
-Each one is small, and together they took the designers hours a week.</p>
-<h2 id="built">What I built</h2>
-<ul>
-<li><b>The Toolbox.</b> Twelve modules in one plugin, each fixing one manual step I had watched a designer do.</li>
-<li><b>A release-notes plugin for Palo Alto Networks.</b> I worked through the release process with the client's design-system lead first. The plugin was still in use in spring 2026.</li>
-<li><b>An MCP server and Figma bridge.</b> Twelve typed, individually tested operations that let coding agents read and change design files, with timeouts, response-size limits and network restrictions.</li>
-<li><b>An analytics service.</b> Node.js and Express on PostgreSQL, with event validation, access controls, migrations and SQL views, built to measure which modules were really used.</li>
-</ul>
-<h2 id="decision">A decision I am glad about</h2>
-<p>Tidy Guide began as a full documentation platform: Figma plugins, a React viewer and an Express and MongoDB backend that I owned.
-Watching how it was used showed that people needed a small part of it. I cut it down to a Lite version, and that is the one the studio adopted.
-The full story is in <a href="{tidy['links']['case_study']}">The plugin that could have been</a>.</p>
-<h2 id="change">What I would change</h2>
-<p>I built the analytics service late. Had it shipped with the first modules, the decision to simplify Tidy Guide would have come months earlier and with numbers behind it.</p>
+<h2 id="problem">Reviewing a button</h2>
+<p>A button looks fine with “Save” on it. What happens when the label becomes “Save and continue” and the button has to fit a narrower space?</p>
+<p>At Kido, that question was part of just one item on our 19-point component checklist. Designers also had to check every variant, verify colors across themes and keep the documentation up to date.</p>
+<p>I worked with the designers to figure out which checks the plugin could run for them and which decisions they wanted to keep.</p>
+
+<h2 id="built">Testing the layout in Figma</h2>
+<p><a href="{toolbox_docs}modules/tidy-qa/">Tidy QA</a> automates all or part of <strong>16 of the 19 checks</strong>. The other three, including checking the design against Storybook, stay on the list for a person to review. Designers can put the results beside the component in Figma and see which layer caused each finding.</p>
+<p>Back to the button. Figma tells me how wide it is now. To find out what happens at a different width, I have to try it.</p>
+<p>I built a <a href="{toolbox_code}/blob/main/src/plugins/qa/resize-probe.ts">resize check</a> that creates a temporary instance off the canvas, changes its width, gives it longer text and measures where the layers end up. It removes the instance afterwards. The original component stays untouched.</p>
+<p>If the frame clips the label, the check reports a defect. If two layers start to overlap, it shows the designer the measurements. A stack of avatars, for example, might overlap on purpose.</p>
+
+<h2 id="decision">Where Claude fits</h2>
+<p>I built a local <a href="{toolbox_docs}setup/how-it-connects/">MCP server and Figma bridge</a> so Claude Code could call specific operations in the open file. Each operation has typed inputs and a test of its own.</p>
+<p>One of the modules, <a href="{toolbox_docs}modules/tidy-doc/">Tidy Doc</a>, builds a documentation page from a component. A designer can run it from the panel for a page of variants, examples and measurements, or ask Claude to draft the usage guidance too.</p>
+<p>A model could tell me the button was 48 pixels tall. That would pass a type check even if the button was 40 pixels tall. So I <a href="{toolbox_code}/blob/main/docs/adr/0008-facts-re-resolved-at-build.md">kept measurements out of Claude’s draft</a>. The plugin reads them from Figma when it builds the page. If the draft refers to a variant someone has since deleted, the build stops and identifies the missing variant.</p>
+
+<h2 id="audit">From notes to a client report</h2>
+<p>For a design audit, the reviewer decides what needs fixing and how serious it is. The repetitive part comes afterwards, when every finding needs a screenshot, an explanation and a link back to the design.</p>
+<p>With <a href="{toolbox_docs}modules/audit/">Audit</a>, the reviewer writes each note once, beside the relevant layer. The plugin collects the notes across the file and builds a report with screenshots and links. The team can export a PDF for the client or a CSV for a tracker.</p>
+
+<h2 id="change">What I’d measure earlier</h2>
+<p>I added a Node.js and PostgreSQL analytics service late in the project. It could tell me how often someone ran a tool. The question I wanted to answer was how much work it saved them.</p>
+<p>Next time I’d start by timing a manual component review and recording the issues the designer found. That would give me two things to compare after shipping the first checks. Did the review get faster? Did we still catch the same problems?</p>
 """
 tidy_html = case_study(
     tidy,
-    f"Case study · Kido · {tidy['dates']}",
+    "Case study · Kido",
     "Tidy DS Toolbox",
-    "A suite of 12 Figma tools for a design systems studio. I worked with designers at Kido to automate the tasks they repeated every day.",
+    "My largest project at Kido was a Figma plugin that brought 12 tools into one place. Designers used it daily to review components, document them and report issues to clients.",
     tidy_main,
     [
-        ("My role", "Full-stack developer at Kido (Matter Design Ltd.). Joined as UI/UX designer, moved into engineering; owned architecture, backend and releases alongside a UI engineer."),
-        ("Clients", e(", ".join(tidy["clients"]))),
+        ("My role", "I joined Kido as a UI/UX designer and moved into full-stack development. I owned the Toolbox architecture, backend and releases, working with a UI engineer."),
         ("Status", e(tidy["status"])),
     ],
     toc=[
-        ("problem", "The problem"),
-        ("built", "What I built"),
-        ("decision", "A decision I am glad about"),
-        ("change", "What I would change"),
+        ("problem", "Reviewing a button"),
+        ("built", "Testing the layout in Figma"),
+        ("decision", "Where Claude fits"),
+        ("audit", "From notes to a client report"),
+        ("change", "What I’d measure earlier"),
     ],
     next_proj="editorial-memory",
 )
 page("work/tidy-ds-toolbox", "Tidy DS Toolbox case study | Dmitri Dmitriev", tidy_html,
-     "Tidy DS Toolbox: 12 Figma tools, an MCP server and client plugins built at Kido.", "work/")
+     "How I built a Figma plugin at Kido to test component layouts, generate documentation from live designs and turn audit notes into client reports.", "work/")
 
 # ---------------------------------------------------------------- editorial memory
 em = PROJ["editorial-memory"]
@@ -575,7 +586,7 @@ hire = f"""
 <span class="arrow">↗</span>
 </a>
 <a class="proof-link" href="../work/tidy-ds-toolbox/">
-<div><b>Tidy DS Toolbox</b><span>Internal tools and enterprise client delivery at Kido.</span></div>
+<div><b>Tidy DS Toolbox</b><span>A Figma plugin Kido’s designers used daily for design system work.</span></div>
 <span class="arrow">→</span>
 </a>
 </div>

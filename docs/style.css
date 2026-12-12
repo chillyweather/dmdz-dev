@@ -211,15 +211,7 @@ nav .arrow-icon { width: 1em; }
 }
 .drawing img { width: 76%; transition: transform .3s ease; }
 .drawing.tools img { width: 86%; }
-.drawing.catalog img { width: 69%; }
-.selection h3 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .2rem .5rem;
-  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
-}
-.project-status { font-size: .8125rem; font-weight: 600; color: var(--accent); letter-spacing: normal; }
+.selection h3 { font-size: clamp(1.35rem, 2.1vw, 1.7rem); }
 .selection p { margin: .55rem 0 1.1rem; font-size: 1rem; text-wrap: pretty; }
 
 .method {
@@ -750,7 +742,6 @@ footer.site span { margin-right: auto; }
   .drawing { margin-bottom: 1rem; aspect-ratio: 1.85; }
   .drawing img { width: 67%; }
   .drawing.tools img { width: 75%; }
-  .drawing.catalog img { width: 62%; }
   .selection h3 { font-size: 1.5rem; }
   .selection p { margin-block: .4rem .75rem; }
   .method .section-head { gap: .6rem; }

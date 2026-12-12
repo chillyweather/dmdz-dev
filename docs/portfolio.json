@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "person": {
     "name": "Dmitri Dmitriev",
     "location": "Ramat Gan, Israel",
@@ -95,22 +95,21 @@
       "id": "tidy-ds-toolbox",
       "name": "Tidy DS Toolbox (Kido)",
       "role": "Full-Stack Developer, Internal Tools and Design Automation at Kido (Matter Design Ltd.)",
-      "dates": "Jun 2022 - Sep 2026",
-      "status": "Used daily at Kido, 2022 to 2026",
+      "status": "Used daily by designers at Kido",
       "depth": 4,
-      "one_line": "TypeScript/React suite of 12 Figma modules that removed manual work from a design-system studio's workflow.",
+      "one_line": "My largest project at Kido, a Figma plugin for reviewing, documenting and handing off design systems.",
       "results": [
         {
-          "claim": "12 modules used daily across the studio; owned architecture, backend and releases alongside a UI engineer",
+          "claim": "Designers at Kido used 12 modules in one Figma plugin. I owned the architecture, backend and releases, working with a UI engineer.",
           "proof": "reference: Kido co-founder and co-CEO"
         },
         {
-          "claim": "Figma release-notes plugin built with the design system lead at Palo Alto Networks, still in use in spring 2026",
-          "proof": "reference"
+          "claim": "Tidy QA automates all or part of 16 of the 19 checks on the component review checklist.",
+          "proof": "https://tidy-ds-toolbox-documentation.vercel.app/modules/tidy-qa/"
         },
         {
-          "claim": "Tidy Guide documentation platform simplified into a Lite version the studio adopted",
-          "proof": "https://blog.dmdz.dev/posts/tidy-guide/"
+          "claim": "Tidy Doc reads component measurements directly from Figma and validates references when it builds a documentation page.",
+          "proof": "https://tidy-ds-toolbox-documentation.vercel.app/modules/tidy-doc/"
         },
         {
           "claim": "TypeScript MCP server and Figma bridge with 12 typed, individually tested operations, with timeouts, response limits and network restrictions",
@@ -121,25 +120,18 @@
           "proof": "repo"
         }
       ],
-      "clients": [
-        "Palo Alto Networks",
-        "Prisma",
-        "AppsFlyer",
-        "Atera"
-      ],
       "stack": [
         "TypeScript",
         "React",
         "Node.js",
         "Express",
         "PostgreSQL",
-        "MongoDB",
         "Figma API",
         "MCP"
       ],
       "links": {
         "code": "https://github.com/tidy-dev-team/tidy-ds-toolbox",
-        "case_study": "https://blog.dmdz.dev/posts/tidy-guide/"
+        "documentation": "https://tidy-ds-toolbox-documentation.vercel.app/"
       }
     },
     {
@@ -221,6 +213,29 @@
         "code": "https://github.com/chillyweather/field-guide",
         "article": "https://blog.dmdz.dev/posts/field-guide/",
         "linkedin_article": "https://www.linkedin.com/pulse/ui-component-identification-jev-alone-dmitri-dmitriev-ntgxf/"
+      }
+    },
+    {
+      "id": "tidy-guide",
+      "name": "Tidy Guide (Kido)",
+      "role": "Plugin logic and backend development at Kido",
+      "dates": "2022 - 2024",
+      "depth": 2,
+      "one_line": "An earlier Figma plugin I built at Kido. In Tidy Guide Lite, designers could save and rebuild component documentation inside the file without an account.",
+      "results": [
+        {
+          "claim": "Tidy Guide documentation platform simplified into a Lite version the studio adopted",
+          "proof": "https://blog.dmdz.dev/posts/tidy-guide/"
+        }
+      ],
+      "stack": [
+        "React",
+        "Express",
+        "MongoDB",
+        "Figma API"
+      ],
+      "links": {
+        "article": "https://blog.dmdz.dev/posts/tidy-guide/"
       }
     }
   ],
@@ -307,6 +322,24 @@
       "title": "The plugin that could have been",
       "date": "2026-09-15",
       "url": "https://blog.dmdz.dev/posts/tidy-guide/"
+    }
+  ],
+  "employment": [
+    {
+      "company": "Kido (Matter Design Ltd.)",
+      "dates": "Jun 2022 - Sep 2026",
+      "clients": [
+        "Palo Alto Networks",
+        "Prisma",
+        "AppsFlyer",
+        "Atera"
+      ],
+      "results": [
+        {
+          "claim": "Figma release-notes plugin built with the design system lead at Palo Alto Networks, still in use in spring 2026",
+          "proof": "reference"
+        }
+      ]
     }
   ]
 }
