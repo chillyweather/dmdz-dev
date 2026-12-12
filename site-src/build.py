@@ -10,6 +10,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urljoin
 
 HERE = Path(__file__).resolve().parent
 DATA = json.loads((HERE.parent / "portfolio.json").read_text())
@@ -385,7 +386,7 @@ page("work/autoscout", "AutoScout case study | Dmitri Dmitriev", autoscout,
 
 # ---------------------------------------------------------------- tidy
 tidy = PROJ["tidy-ds-toolbox"]
-toolbox_docs = tidy["links"]["documentation"]
+toolbox_docs = urljoin(tidy["links"]["documentation"], "/")
 toolbox_code = tidy["links"]["code"]
 tidy_main = f"""
 <h2 id="problem">Reviewing a button</h2>
