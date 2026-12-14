@@ -36,13 +36,13 @@
 <rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
 <path d="M16 7l9 9-9 9-9-9Z" fill="none" />
 </g>
-<g transform="matrix(1 -.25 .48 .78 130 75)">
-<rect x="0" y="0" width="32" height="33" rx="0" fill="none"/>
-<path d="M0 0l22 -48M32 0l22 -48M32 33l22 -48M0 33l22 -48" fill="none" stroke-dasharray="3 3"/>
-</g>
 <g transform="matrix(1 -.25 .48 .78 169 65)">
 <rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
 <path d="M8 16h16M16 8v16" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 130 75)">
+<rect x="0" y="0" width="32" height="33" rx="0" fill="none"/>
+<path d="M0 0l22 -48M32 0l22 -48M32 33l22 -48M0 33l22 -48" fill="none" stroke-dasharray="3 3"/>
 </g>
 <g transform="matrix(1 -.25 .48 .78 71 130)">
 <rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
