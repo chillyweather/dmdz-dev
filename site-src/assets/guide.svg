@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 165">
+<style>
+@media (prefers-color-scheme: dark) {
+  [fill="#f7f5ed"] { fill: #1b1a18 }
+  [stroke="#242520"], [stroke="#232725"], [stroke="#222"] { stroke: #faf8f2 }
+  [fill="#242520"], [fill="#232725"] { fill: #faf8f2 }
+}
+</style>
+<defs>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 4L4 0" stroke="#242520" stroke-width=".8"/>
+</pattern>
+</defs>
+<g fill="#f7f5ed" stroke="#242520" stroke-width="1.5" stroke-linejoin="round">
+<g transform="matrix(1 -.24 .35 .78 29 41)">
+<rect x="0" y="0" width="116" height="89" rx="0" fill="#f7f5ed"/>
+<path d="M0 15H116M7 8h4m3 0h4m3 0h4" fill="none" />
+<rect x="8" y="23" width="100" height="56" rx="0" fill="url(#h)"/>
+</g>
+<g transform="matrix(1 -.24 .35 .78 56 61)">
+<rect x="0" y="0" width="116" height="89" rx="0" fill="#f7f5ed"/>
+<path d="M0 15H116M7 8h4m3 0h4m3 0h4" fill="none" />
+<path d="M9 25H90M9 32H75M9 39H99M9 46H97M9 53H74" fill="none" />
+</g>
+<g transform="matrix(1 -.24 .35 .78 83 81)">
+<rect x="0" y="0" width="116" height="89" rx="0" fill="#f7f5ed"/>
+<path d="M0 15H116M7 8h4m3 0h4m3 0h4" fill="none" />
+<rect x="10" y="26" width="33" height="36" rx="0" fill="#ff591c"/>
+<path d="M16 54l10-20 10 20Z" fill="#f7f5ed" />
+<path d="M52 30h51M52 37h36M52 44h45M52 51h51M52 58h30M10 71h86M10 77h70" fill="none" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 165">
+<style>
+@media (prefers-color-scheme: dark) {
+  [fill="#f7f5ed"] { fill: #1b1a18 }
+  [stroke="#242520"], [stroke="#232725"], [stroke="#222"] { stroke: #faf8f2 }
+  [fill="#242520"], [fill="#232725"] { fill: #faf8f2 }
+}
+</style>
+<defs>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 4L4 0" stroke="#242520" stroke-width=".8"/>
+</pattern>
+</defs>
+<g fill="#f7f5ed" stroke="#242520" stroke-width="1.5" stroke-linejoin="round">
+<g transform="matrix(1 -.25 .48 .78 33 60)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M8 16h16M16 8v16" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 72 50)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<rect x="9" y="9" width="14" height="14" rx="0" fill="#242520"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 111 40)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M16 7l9 9-9 9-9-9Z" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 150 30)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<circle cx="16" cy="16" r="7" fill="url(#h)"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 52 95)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<rect x="9" y="9" width="14" height="14" rx="0" fill="#242520"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 91 85)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M16 7l9 9-9 9-9-9Z" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 130 75)">
+<rect x="0" y="0" width="32" height="33" rx="0" fill="none"/>
+<path d="M0 0l22 -48M32 0l22 -48M32 33l22 -48M0 33l22 -48" fill="none" stroke-dasharray="3 3"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 169 65)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M8 16h16M16 8v16" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 71 130)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M16 7l9 9-9 9-9-9Z" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 110 120)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<circle cx="16" cy="16" r="7" fill="url(#h)"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 149 110)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<path d="M8 16h16M16 8v16" fill="none" />
+</g>
+<g transform="matrix(1 -.25 .48 .78 188 100)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#f7f5ed"/>
+<rect x="9" y="9" width="14" height="14" rx="0" fill="#242520"/>
+</g>
+<g transform="matrix(1 -.25 .48 .78 130 34)">
+<rect x="0" y="0" width="32" height="33" rx="3" fill="#ff591c"/>
+<path d="M7 17l6 6 13-15" fill="none" stroke-width="3"/>
+</g>
+</g>
+</svg>

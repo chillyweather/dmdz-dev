@@ -49,18 +49,6 @@ def page(path, title, body, desc, current="", full=False):
         nav.append(f'<a href="{url}"{cur}{cls}>{label}{icon}</a>')
     if not full:
         body = f'<div class="wrap"><div class="page-shell">{body}</div></div>'
-    art_filter = """
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-  <filter id="ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <!-- Convert the monochrome paper to transparency, retaining the original ink contrast. -->
-    <feColorMatrix values="0 0 0 0 0
-                           0 0 0 0 0
-                           0 0 0 0 0
-                           -.223 -.751 -.076 1.025 0"/>
-  </filter>
-</defs>
-</svg>""" if 'line-art' in body else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +70,7 @@ def page(path, title, body, desc, current="", full=False):
 <link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=dd">
 <link rel="stylesheet" href="{root}style.css">
 </head>
-<body>{art_filter}
+<body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap mast">
 <a class="wordmark" href="{root or './'}"><img src="{root}favicon.svg?v=dd" alt="" width="40" height="40">{e(P['name'])}</a>
@@ -135,35 +123,34 @@ def links_row(p):
 
 
 FEATURED = {
-    "autoscout": ("books",
+    "autoscout": ("scout",
         "I built a nightly book scout with an acquisitions editor. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first."),
-    "tidy-ds-toolbox": ("tools",
+    "tidy-ds-toolbox": ("toolbox",
         "My largest project at Kido brought <strong>12 tools into one Figma plugin</strong>. Designers used it every day to check components, build documentation and turn audit notes into reports."),
 }
 
 
 def selected_work():
     projects = {
-        "autoscout": ("books",
-            "Every night, AutoScout scans <strong>40 sources in 10 languages</strong> and ranks nonfiction books for an acquisitions editor."),
-        "tidy-ds-toolbox": ("tools",
-            "Kido’s designers used <strong>12 tools in one Figma plugin</strong> every day to review components, write docs and run audits."),
-        "tidy-guide": ("map",
-            "I simplified my earlier Kido plugin so designers could save and rebuild <strong>component documentation</strong> inside the Figma file."),
+        "autoscout": ("scout", "Publishing",
+            "Of one editor’s 209 foreign rights requests, 44 were for books she first saw in AutoScout."),
+        "tidy-ds-toolbox": ("toolbox", "Design systems",
+            "I combined 12 tools in one Figma plugin so designers could check components, write docs and run audits."),
+        "tidy-guide": ("guide", "Documentation",
+            "Designers could save and rebuild component docs inside their Figma file without creating an account."),
     }
     cards = []
-    for pid, (art, summary) in projects.items():
+    for number, (pid, (art, category, summary)) in enumerate(projects.items(), 1):
         project = PROJ[pid]
         title = e(project["name"].split(" (")[0])
         article = project["links"].get("article")
         href = article or f"work/{pid}/"
-        action = "Read the story" if article else "Read case study"
         cards.append(f"""
 <a class="project" href="{e(href)}">
-<div class="drawing {art}"><img class="line-art" src="assets/{art}.webp" alt="" width="960" height="640"></div>
-<h3>{title}</h3>
+<span class="project-label">{number:02}　/　{category}</span>
+<img class="line-art" src="assets/{art}.svg" alt="" width="260" height="165">
+<h3>{title} {arrow("up-right")}</h3>
 <p>{summary}</p>
-<span class="read">{action} {arrow("up-right") if article else arrow()}</span>
 </a>""")
     return "".join(cards)
 
@@ -176,7 +163,7 @@ def featured(root, heading="h3"):
 <a class="project" href="{root}work/{pid}/">
 <div class="cover {art}">
 <{heading}>{e(title)}{arrow("up-right")}</{heading}>
-<img class="line-art" src="{root}assets/{art}.webp" alt="" width="960" height="640">
+<img class="line-art" src="{root}assets/{art}.svg" alt="" width="260" height="165">
 </div>
 <p>{summary}</p>
 <span class="read">Read case study {arrow()}</span>
@@ -207,7 +194,7 @@ def case_study(p, eyebrow, title, lede, main_html, kv_items, facts_html="", toc=
     illustration = ""
     if p["id"] in FEATURED:
         art = FEATURED[p["id"]][0]
-        illustration = f'<img class="case-art line-art" src="../../assets/{art}.webp" width="960" height="640" alt="">'
+        illustration = f'<img class="case-art line-art" src="../../assets/{art}.svg" width="260" height="165" alt="">'
     return f"""
 <div class="page-head case-head">
 <div>
@@ -249,20 +236,15 @@ home = f"""
 <div class="hero">
 <div class="intro">
 <a class="available" href="hire/"><span class="status-dot"></span>Available for work</a>
-<h1>I build AI agents<br>&amp; <span>internal tools<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true">
-<path d="M3 16Q137 -3 314 4Q384 7 417 13Q421 14 418 16Q248 5 87 16L5 21Q-2 20 3 16Z"/></svg></span>.</h1>
+<h1>I build AI agents<br>&amp; internal tools<span>.</span></h1>
 <p>I’m Dmitri, a product engineer in Israel. I automate routine work for editors and designers.</p>
-<a class="hero-result" href="work/autoscout/#results">
-<strong>44 <small>of</small> 209</strong>
-<span>foreign rights requests were for books one editor first saw in <b>AutoScout {arrow()}</b></span>
-</a>
 <div class="cta">
 <a class="btn primary" href="#work">View my work {arrow("down")}</a>
-<a class="social" aria-label="GitHub" href="{L['github']}">{GITHUB} GitHub</a>
-<a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a>
+<a class="social" aria-label="GitHub" href="{L['github']}">GitHub {arrow("up-right")}</a>
+<a class="social" aria-label="LinkedIn" href="{L['linkedin']}">LinkedIn {arrow("up-right")}</a>
 </div>
 </div>
-<img class="computer line-art" src="assets/hero.webp" width="1100" height="881" alt="Line drawing of a retro computer with a pixelated smile" fetchpriority="high">
+<img class="computer line-art" src="assets/adm.svg" width="760" height="668" alt="ADM-5 terminal displaying an amber waveform" fetchpriority="high">
 </div>
 <section id="work">
 <div class="section-head"><h2>Selected work</h2><a href="work/">All work {arrow()}</a></div>
