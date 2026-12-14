@@ -124,20 +124,20 @@ def links_row(p):
 
 FEATURED = {
     "autoscout": ("scout",
-        "I built a nightly book scout with an acquisitions editor. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first."),
+        "I built a book scout for an acquisitions editor and keep it running every night. Since July 2026, <strong>44 of her 209 foreign rights requests</strong> were for books AutoScout showed her first."),
     "tidy-ds-toolbox": ("toolbox",
-        "My largest project at Kido brought <strong>12 tools into one Figma plugin</strong>. Designers used it every day to check components, build documentation and turn audit notes into reports."),
+        "I owned the architecture, backend and releases for a Figma plugin that combined <strong>12 tools</strong> at Kido. Designers used it every day to check components, build documentation and turn audit notes into reports."),
 }
 
 
 def selected_work():
     projects = {
         "autoscout": ("scout", "Publishing",
-            "Of one editor’s 209 foreign rights requests, 44 were for books she first saw in AutoScout."),
+            "I built a nightly book scout for an editor. Of her 209 foreign rights requests, 44 were for books she first saw in AutoScout."),
         "tidy-ds-toolbox": ("toolbox", "Design systems",
-            "I combined 12 tools in one Figma plugin so designers could check components, write docs and run audits."),
+            "I designed the architecture and built the backend for a Figma plugin that brought 12 tools together for designers."),
         "tidy-guide": ("guide", "Documentation",
-            "Designers could save and rebuild component docs inside their Figma file without creating an account."),
+            "I simplified a Figma plugin so designers could save and rebuild component docs inside their files without creating an account."),
     }
     cards = []
     for number, (pid, (art, category, summary)) in enumerate(projects.items(), 1):
@@ -180,7 +180,7 @@ def project_row(pid, root, heading="h3"):
 </a>"""
 
 
-def case_study(p, eyebrow, title, lede, main_html, kv_items, facts_html="", toc=None, next_proj=None):
+def case_study(p, eyebrow, title, lede, main_html, contribution, kv_items, facts_html="", toc=None, next_proj=None):
     kv_rows = "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in kv_items)
     stack_html = f'<dt>Stack</dt><dd>{tags(p.get("stack", []))}</dd>' if p.get("stack") else ""
     toc_box = ""
@@ -202,6 +202,7 @@ def case_study(p, eyebrow, title, lede, main_html, kv_items, facts_html="", toc=
 <p class="eyebrow">{e(eyebrow)}</p>
 <h1>{e(title)}</h1>
 <p class="lede">{e(lede)}</p>
+<p class="contribution"><strong>My role.</strong> {e(contribution)}</p>
 {links_row(p)}
 </div>
 {illustration}
@@ -237,7 +238,7 @@ home = f"""
 <div class="intro">
 <a class="available" href="hire/"><span class="status-dot"></span>Available for work</a>
 <h1>I build AI agents<br>&amp; internal tools<span>.</span></h1>
-<p>I’m Dmitri, a product engineer in Israel. I automate routine work for editors and designers.</p>
+<p>I’m Dmitri, a product engineer in Israel. I work directly with people to understand how they do their jobs. Then I build tools they can trust with the repetitive parts.</p>
 <div class="cta">
 <a class="btn primary" href="#work">View my work {arrow("down")}</a>
 <a class="social" aria-label="GitHub" href="{L['github']}">GitHub {arrow("up-right")}</a>
@@ -255,9 +256,9 @@ home = f"""
 <div class="wrap">
 <div class="section-head"><h2>How I work</h2><a href="how-i-build/">The full method {arrow()}</a></div>
 <ol class="steps">
-<li><h3>Start with the person</h3><p>I watch the work being done and ask where it hurts. The first version removes one real step.</p></li>
-<li><h3>Make it dependable</h3><p>Schema validation and evidence checks around every model call, with offline tests behind them.</p></li>
-<li><h3>Measure before shipping</h3><p>New models run in shadow mode against real decisions and go live only when the numbers hold.</p></li>
+<li><h3>Start with the person</h3><p>I ask people to walk me through a real task. Together we pick a step they’d happily hand over and a decision they want to keep.</p></li>
+<li><h3>Make it dependable</h3><p>I decide where a model can help and where a rule is safer. AutoScout uses a model to describe books and code to check the sources.</p></li>
+<li><h3>Measure before shipping</h3><p>I tested a new ranking model against the editor’s choices over 14 runs before letting it order her shortlist.</p></li>
 </ol>
 </div>
 </section>
@@ -407,10 +408,10 @@ autoscout = case_study(
     auto,
     f"Case study · {auto['dates']} · {auto['status']}",
     "AutoScout",
-    "A nightly book scout for an acquisitions editor. AI agents search 40 sources in ten languages and compile a ranked list of nonfiction books with links to the evidence.",
+    "Every morning, an acquisitions editor gets a ranked shortlist of nonfiction books from 40 sources in ten languages. She can check the evidence behind each recommendation.",
     autoscout_main,
+    "I built AutoScout from scratch and run it in production. I worked with the editor to turn her criteria into ranking rules, designed the review interface and tested the rankings against her decisions.",
     [
-        ("My role", f"{e(auto['role'])}. Discovery with the editor, system design, directing coding agents, and verifying results."),
         ("Built with", f'<a href="{partner["linkedin"]}">{e(partner["name"])}</a>, acquisitions editor (adult nonfiction).'),
         ("Status", e(auto["status"])),
     ],
@@ -463,10 +464,11 @@ tidy_html = case_study(
     tidy,
     "Case study · Kido",
     "Tidy DS Toolbox",
-    "My largest project at Kido was a Figma plugin that brought 12 tools into one place. Designers used it daily to review components, document them and report issues to clients.",
+    "Kido’s designers used this Figma plugin daily to check components, write documentation and turn audit notes into client reports.",
     tidy_main,
+    "I sat with designers to see where reviews slowed them down. I designed the plugin’s architecture, built the backend and managed releases, working with a UI engineer.",
     [
-        ("My role", "I joined Kido as a UI/UX designer and moved into full-stack development. I owned the Toolbox architecture, backend and releases, working with a UI engineer."),
+        ("At Kido", "I joined as a UI/UX designer and moved into full-stack development."),
         ("Status", e(tidy["status"])),
     ],
     toc=[
@@ -489,7 +491,7 @@ em_main = """
 <h2 id="approach">Approach</h2>
 <ul>
 <li><b>Benchmark first.</b> A frozen set of questions with known relevant records, scored with recall@5 and MRR, exists before any retrieval is tuned.</li>
-<li><b>Written by hand.</b> I type the core code myself with LangChain, so I can defend every line of it. LangSmith evaluation and LangGraph orchestration are next.</li>
+<li><b>Implementation.</b> I’m using LangChain for retrieval. LangSmith evaluation and LangGraph orchestration are next.</li>
 <li><b>Private data stays private.</b> The editor's notes never go into the public repository. Public examples are invented.</li>
 </ul>
 <h2 id="status">Status</h2>
@@ -501,8 +503,8 @@ em_html = case_study(
     "Editorial Memory",
     'A RAG component for AutoScout that answers "have we seen something like this, and what did she decide?"',
     em_main,
+    "I’m building this on my own and writing the core code by hand. I built the benchmark and tests first so I can compare how well different approaches find relevant decisions.",
     [
-        ("My role", e(em["role"])),
         ("Status", e(em["status"])),
     ],
     toc=[
@@ -520,7 +522,7 @@ bk = PROJ["builder-kit"]
 bk_main = """
 <h2 id="what">What it is</h2>
 <p>Six tools behind one MCP endpoint over Streamable HTTP: list and fetch app templates from R2, register, list and delete apps in D1, and a feature flag in KV.
-I built it in two days to learn the Cloudflare platform properly, and I use it from Claude Code.</p>
+I use it from Claude Code.</p>
 <h2 id="decisions">Decisions</h2>
 <ul>
 <li><b>Sign-in through Cloudflare Access with OAuth and PKCE,</b> and the Worker verifies the Access JWT itself instead of trusting the edge.</li>
@@ -537,8 +539,8 @@ bk_html = case_study(
     "Builder Kit",
     bk["one_line"],
     bk_main,
+    "I built the server myself in two days to learn Cloudflare Workers. I implemented sign-in, isolated each user’s data and set up automated tests and deployment.",
     [
-        ("My role", e(bk["role"])),
         ("Status", e(bk["status"])),
     ],
     toc=[
@@ -553,8 +555,8 @@ page("work/builder-kit", "Builder Kit | Dmitri Dmitriev", bk_html,
 
 # ---------------------------------------------------------------- how I build
 PRINCIPLES = [
-    ("Start with the person, not the tool",
-     "I watch the work being done and ask where it hurts. AutoScout started from an editor's voice notes, and the Toolbox from sitting beside designers. The first version is the smallest thing that removes one real step."),
+    ("Start with the person",
+     "An editor’s voice notes helped me understand why she missed promising books. She wanted the search to happen every night and the final choice to stay with her. That shaped what I built."),
     ("Write it down before building",
      "Each piece of work starts as a written issue: what changes, why, and how we will know it worked. Decisions that shape the system go into architecture decision records. AutoScout has 28."),
     ("Decide what must be deterministic",
@@ -563,8 +565,8 @@ PRINCIPLES = [
      "AutoScout has more than 16,000 tests that run without network access, plus a check that two runs on the same fixtures produce identical output. That is what lets agents change the code quickly without breaking the nightly run."),
     ("Measure model changes before they go live",
      "A new model or prompt runs in shadow mode beside the current one and is compared against real decisions. The fit model went live only after 14 runs showed AUC moving from 0.61 to 0.75."),
-    ("Two agents, one human",
-     "One agent takes an issue, works in an isolated directory, runs the checks and opens a pull request. A different agent reviews it independently. Agreed findings are fixed and reviewed again. Clean pull requests merge on their own, and unresolved findings and product decisions come back to me."),
+    ("How I direct coding agents",
+     "I define the change and the tests it must pass. One agent implements it and runs the tests. A second reviews the change independently. On AutoScout, clean changes merge automatically after checks pass. I resolve disagreements and make the product decisions."),
     ("Keep the user in charge",
      "The editor makes every editorial choice. The system shows its evidence, marks what is weak and records what she decided."),
 ]
@@ -581,7 +583,7 @@ how = f"""
 <div class="page-head">
 <p class="eyebrow">Methodology</p>
 <h1>How I build</h1>
-<p class="lede">Coding agents write most of my code. These are the rules that make the result dependable.</p>
+<p class="lede">I work with users to decide what to build, design the system and take responsibility for what ships. Coding agents write most of my code and review each other’s changes.</p>
 </div>
 <div class="principles">
 {principle_rows}
@@ -596,16 +598,16 @@ page("how-i-build", "How I build | Dmitri Dmitriev", how,
 
 # ---------------------------------------------------------------- hire
 langs = ", ".join(f"{k} ({v})" for k, v in P["languages"].items())
-blurb = ("Dmitri Dmitriev is a product engineer in Ramat Gan who builds AI agent workflows and internal tools. "
-         "His book scouting system AutoScout runs nightly for an acquisitions editor: 44 of her 209 rights requests since July 2026 "
-         "were for books it surfaced first. Before that he built internal tools and Figma plugins at Kido for clients such as Palo Alto Networks. "
-         "TypeScript, Node.js, Python. Portfolio: dmdz.dev")
+blurb = ("Dmitri Dmitriev is a product engineer who works directly with teams to understand their day-to-day work and build tools they can trust. "
+         "He built AutoScout for an acquisitions editor and runs it every night. Of her 209 foreign rights requests, 44 were for books she first saw in AutoScout. "
+         "At Kido, he owned the architecture, backend and releases for a Figma plugin that designers used daily. "
+         "He works with TypeScript, Node.js and Python. See dmdz.dev")
 hire = f"""
 <div class="page-head hire-head">
 <div id="contact">
 <p class="available"><span class="status-dot"></span>Available for work</p>
 <h1>Let’s work together.</h1>
-<p class="lede">I’m looking for a product engineering role in AI and automation. <span>Email me at <a href="mailto:{L['email']}">{e(L['email'])}</a>.</span></p>
+<p class="lede">I’m looking for a product engineering role where I can work directly with users and take an AI or automation project from the first conversation through launch and ongoing support. <span>Email me at <a href="mailto:{L['email']}">{e(L['email'])}</a>.</span></p>
 <div class="cta">
 <a class="btn primary" href="{L['cv']}" download="Dmitri-Dmitriev-CV.pdf">Download CV <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
 <a class="social" aria-label="LinkedIn" href="{L['linkedin']}">{LINKEDIN} LinkedIn</a>

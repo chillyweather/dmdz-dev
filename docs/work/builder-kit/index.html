@@ -33,6 +33,7 @@
 <p class="eyebrow">Learning project · Nov 2026 · Deployed, used from Claude Code</p>
 <h1>Builder Kit</h1>
 <p class="lede">Remote MCP server on Cloudflare Workers that gives non-developer builders approved app templates and a registry of the apps they shipped.</p>
+<p class="contribution"><strong>My role.</strong> I built the server myself in two days to learn Cloudflare Workers. I implemented sign-in, isolated each user’s data and set up automated tests and deployment.</p>
 <div class="meta-row"><a href="https://github.com/chillyweather/builder-kit">Code ↗</a></div>
 </div>
 
@@ -44,7 +45,7 @@
 
 <h2 id="what">What it is</h2>
 <p>Six tools behind one MCP endpoint over Streamable HTTP: list and fetch app templates from R2, register, list and delete apps in D1, and a feature flag in KV.
-I built it in two days to learn the Cloudflare platform properly, and I use it from Claude Code.</p>
+I use it from Claude Code.</p>
 <h2 id="decisions">Decisions</h2>
 <ul>
 <li><b>Sign-in through Cloudflare Access with OAuth and PKCE,</b> and the Worker verifies the Access JWT itself instead of trusting the edge.</li>
@@ -60,7 +61,7 @@ I built it in two days to learn the Cloudflare platform properly, and I use it f
 <div class="aside-box">
 <h2>Project details</h2>
 <dl class="aside-kv">
-<dt>My role</dt><dd>Learning project, sole author</dd><dt>Status</dt><dd>Deployed, used from Claude Code</dd>
+<dt>Status</dt><dd>Deployed, used from Claude Code</dd>
 <dt>Stack</dt><dd><ul class="tags"><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>R2</li><li>KV</li><li>Zod</li><li>GitHub Actions</li></ul></dd>
 </dl>
 </div>

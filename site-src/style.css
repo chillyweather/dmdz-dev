@@ -135,7 +135,7 @@ nav .arrow-icon { width: 1em; }
   font-size: min(6.4vw, 5.15rem);
   font-weight: 680;
   line-height: .98;
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
 }
 .hero h1 span { color: var(--orange); }
 .intro p { max-width: 23em; text-wrap: pretty; font-size: clamp(1.125rem, 2vw, 1.6rem); line-height: 1.4; letter-spacing: -.016em; }
@@ -259,6 +259,8 @@ nav .arrow-icon { width: 1em; }
 }
 .page-head .lede { margin-top: 1rem; text-wrap: pretty; }
 .page-head h1 { text-wrap: balance; }
+.contribution { margin-top: 1rem; max-width: 65ch; text-wrap: pretty; }
+.contribution strong { color: var(--ink); }
 .case-head { display: flex; gap: 4%; align-items: center; }
 .case-art { width: 30%; flex: none; }
 [hidden] { display: none; }
@@ -762,6 +764,8 @@ footer.site span { margin-right: auto; }
   .wordmark { font-size: 1rem; }
   .wordmark img { width: 27px; }
   .intro .cta { gap: .65rem; }
+  .intro .social svg { display: none; }
+  .intro .btn { padding-inline: .65rem; }
   #contact .social { font-size: 0; gap: 0; }
   #contact .social svg { height: 22px; width: 22px; }
   .page-head h1 { font-size: 2rem; }
