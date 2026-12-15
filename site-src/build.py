@@ -23,6 +23,8 @@ PROJ = {p["id"]: p for p in DATA["projects"]}
 L = P["links"]
 e = html.escape
 
+STYLE_VERSION = hashlib.sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
+
 NAV = [("Work", "work/"), ("How I build", "how-i-build/"), ("Writing", L["blog"]), ("Hire me", "hire/")]
 
 
@@ -70,7 +72,7 @@ def page(path, title, body, desc, current="", full=False):
 <meta property="og:description" content="{e(desc)}">
 <link rel="preload" href="{root}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=dd">
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}style.css?v={STYLE_VERSION}">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -285,7 +287,7 @@ home = f"""
 </div>
 <picture class="computer">
 <source media="(prefers-reduced-motion: no-preference)" srcset="assets/adm-motion.svg">
-<img class="line-art" src="assets/adm.svg?v=still" width="760" height="668" alt="ADM-5 terminal displaying an amber waveform" fetchpriority="high">
+<img class="line-art" src="assets/adm.svg?v=still" width="760" height="668" style="max-width: 100%; height: auto" alt="ADM-5 terminal displaying an amber waveform" fetchpriority="high">
 </picture>
 </div>
 <section id="work">
