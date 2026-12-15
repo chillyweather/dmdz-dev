@@ -8,6 +8,8 @@ the longer prose for each page lives in this file.
 import hashlib
 import html
 import json
+import math
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -230,6 +232,42 @@ def case_study(p, eyebrow, title, lede, main_html, contribution, kv_items, facts
 """
 
 
+def animated_terminal():
+    """Use native SVG path animation for WebKit, keeping the original still for reduced motion."""
+    def wave(phase):
+        # Sample a sine wave with a Gaussian envelope, interpolating with cubic tangents.
+        def sample(x):
+            u = (x - 140) / 120
+            amplitude = -65 * math.exp(-5 * u * u)
+            angle = 5 * u + phase
+            slope = amplitude * (5 * math.cos(angle) - 10 * u * math.sin(angle)) / 120
+            return amplitude * math.sin(angle), slope
+
+        y, slope = sample(20)
+        points = [f"M20 {y:.2f} C"]
+        for x in range(32, 261, 12):
+            end, tangent = sample(x)
+            points.append(f"{x-8} {y+4*slope:.2f} {x-4} {end-4*tangent:.2f} {x} {end:.2f}")
+            y, slope = end, tangent
+        return " ".join(points)
+
+    frames = [wave(0.8 - math.tau * i / 16) for i in range(16)]
+    values = ";".join(frames + frames[:1])
+    still = (HERE / "assets/adm.svg").read_text()
+    traces = re.finditer(r'<path class="trace" [^>]+/>', still)
+    animated = still
+    for i, match in enumerate(traces):
+        # Start each trace at its original phase, stepping back through the loop.
+        offset = (1 - i * 0.23 / math.tau) * 10
+        animation = (
+            f'<animate attributeName="d" begin="-{offset:.4f}s" dur="10s" '
+            f'repeatCount="indefinite" values="{values}"/>'
+        )
+        path = match.group()
+        animated = animated.replace(path, path[:-2] + ">" + animation + "</path>")
+    return animated
+
+
 # ---------------------------------------------------------------- home
 auto = PROJ["autoscout"]
 home = f"""
@@ -245,7 +283,10 @@ home = f"""
 <a class="social" aria-label="LinkedIn" href="{L['linkedin']}">LinkedIn {arrow("up-right")}</a>
 </div>
 </div>
-<img class="computer line-art" src="assets/adm.svg" width="760" height="668" alt="ADM-5 terminal displaying an amber waveform" fetchpriority="high">
+<picture class="computer">
+<source media="(prefers-reduced-motion: no-preference)" srcset="assets/adm-motion.svg">
+<img class="line-art" src="assets/adm.svg?v=still" width="760" height="668" alt="ADM-5 terminal displaying an amber waveform" fetchpriority="high">
+</picture>
 </div>
 <section id="work">
 <div class="section-head"><h2>Selected work</h2><a href="work/">All work {arrow()}</a></div>
@@ -680,6 +721,7 @@ page("hire", "Hire me | Dmitri Dmitriev", hire,
 for asset in ("style.css", "favicon.svg"):
     shutil.copy(HERE / asset, OUT / asset)
 shutil.copytree(HERE / "assets", OUT / "assets", dirs_exist_ok=True)
+(OUT / "assets/adm-motion.svg").write_text(animated_terminal())
 public = json.loads(json.dumps({k: v for k, v in DATA.items() if k != "_about"}))
 for _p in public["projects"]:
     for _r in _p.get("results", []):
